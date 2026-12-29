@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwoClocks: paired nights</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --muted: #666666; --grid: #e7e7e7; --axis: #c2c2c2; --edge: rgba(11,11,11,.10);
+  --blue: #257de0; --orange: #f47230; --pale: #dfe3e8; --pick: #eef4fc; --good: #0aac23; --warn: #fbb315; --stop: #dc3c3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c; --grid: #303030; --axis: #474747; --edge: rgba(255,255,255,.10);
+    --blue: #338ced; --orange: #e76624; --pale: #333841; --pick: #1d2938;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c; --grid: #303030; --axis: #474747; --edge: rgba(255,255,255,.10);
+  --blue: #338ced; --orange: #e76624; --pale: #333841; --pick: #1d2938;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--plane); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1280px; margin: 0 auto; padding: 28px 16px 48px; }
+h1 { font-size: 27px; line-height: 1.2; margin: 0 0 8px; font-weight: 680; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 16px; margin: 0; font-weight: 640; }
+h3 { font-size: 13.5px; margin: 18px 0 2px; font-weight: 620; }
+p { margin: 0; max-width: 78ch; }
+.lead { font-size: 17px; } .muted { color: var(--muted); } .small { font-size: 13px; }
+.num, td, th { font-variant-numeric: tabular-nums; }
+.card { background: var(--surface); border: 1px solid var(--edge); border-radius: 14px; padding: 16px 18px; min-width: 0; }
+.top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: end; margin-bottom: 16px; }
+.two { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.between { justify-content: space-between; }
+button { font: inherit; font-size: 13.5px; color: var(--ink); background: none; border: 1px solid var(--axis); border-radius: 8px; padding: 4px 11px; cursor: pointer; }
+button:hover { border-color: var(--ink); }
+button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+button:focus-visible, tr:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.scroll { height: 742px; overflow: auto; margin: 10px -18px -16px; border-top: 1px solid var(--grid); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th { position: sticky; top: 0; background: var(--surface); text-align: right; font-weight: 560; color: var(--muted); padding: 7px 10px; font-size: 12.5px; white-space: nowrap; z-index: 1; border-bottom: 1px solid var(--grid); }
+td { padding: 5px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { padding-left: 18px; } th:last-child, td:last-child { padding-right: 18px; }
+.left { text-align: left; }
+tbody tr { cursor: pointer; } tbody tr:hover { background: var(--pick); } tbody tr[aria-selected="true"] { background: var(--pick); box-shadow: inset 3px 0 var(--blue); }
+.chip { display: inline-flex; align-items: center; gap: 6px; }
+.chip i { font-style: normal; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; font-size: 11px; font-weight: 700; line-height: 1; color: #fff; }
+.ready i { background: var(--good); } .question i { background: var(--warn); color: #0b0b0b; } .stopped i { background: var(--stop); border-radius: 4px; }
+svg { display: block; width: 100%; overflow: visible; } svg text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 3px 16px; font-size: 12.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; } .legend b { width: 11px; height: 11px; border-radius: 3px; } .legend .line { height: 3px; width: 16px; }
+.letter { border-left: 3px solid var(--warn); padding: 2px 0 2px 12px; margin-top: 10px; } .letter.stop { border-color: var(--stop); } .letter.fixed { border-color: var(--axis); }
+.letter p + p { margin-top: 2px; }
+#read { min-height: 20px; }
+.hit { fill: transparent; }
+@media (max-width: 960px) { .top, .two { grid-template-columns: minmax(0, 1fr); gap: 14px; } .scroll { height: 330px; } }
+</style>
+</head>
+<body class="viz-root">
+<main>
+<div class="top">
+  <header><h1 id="title"></h1><p class="lead" id="summary"></p><p class="muted small" id="about" style="margin-top:6px"></p></header>
+  <section aria-label="Nights by month"><div class="row between"><h2>Nights recorded per month</h2><div class="legend" id="key"></div></div><svg id="months" height="104" role="img"></svg></section>
+</div>
+<div class="two">
+  <section class="card"><div class="row between"><h2>Nights</h2><div class="row" id="filters" role="group" aria-label="Show"></div></div>
+    <div class="scroll"><table><thead><tr><th class="left">night</th><th class="left">status</th><th>clocks apart</th><th>jumps</th><th>good signal</th><th>hours</th></tr></thead><tbody id="list"></tbody></table></div></section>
+  <section class="card" id="detail" aria-live="polite"></section>
+</div>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id);
+const MARK = { ready: ["✓", "ready"], question: ["?", "question"], stopped: ["!", "stopped"] };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const chip = s => `<span class="chip ${s}"><i aria-hidden="true">${MARK[s][0]}</i>${MARK[s][1]}</span>`;
+const clock = h => { const m = Math.round(h * 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`; };
+const ms = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0) + " ms";
+const apart = n => { const v = Math.abs(n.clock.largest) * 1000; return v < 1000 ? v.toFixed(0) + " ms" : v < 60000 ? (v / 1000).toFixed(1) + " s" : (v / 60000).toFixed(1) + " min"; };
+const headband = n => D.pairs.map(p => n.good[p[1]]), S = { filter: "all", night: null, repaired: false };
+
+// ---------------------------------------------------------------- the whole program
+const count = s => D.nights.filter(n => n.status === s).length, some = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+$("title").textContent = D.name;
+$("summary").textContent = `${some(D.nights.length, "night")} received: ${count("ready")} ready to use, ${count("question")} with a question to the site, ${count("stopped")} stopped.`;
+const jumps = D.nights.filter(n => n.jumps && n.jumps.length).length, largest = D.nights.filter(n => n.clock).map(n => Math.abs(n.clock.largest) * 1000).sort((a, b) => a - b);
+$("about").textContent = `${D.purpose} Reference: ${D.devices[0]}. Device: ${D.devices[1]}. In half of the nights the clocks were more than ${largest.length ? largest[largest.length >> 1].toFixed(0) : 0} ms apart at some moment, and in ${jumps} a clock jumped. All of this is corrected in the stored data.`;
+$("key").innerHTML = Object.entries({ ready: "--good", question: "--warn", stopped: "--stop" }).map(([k, v]) => `<span><b style="background:var(${v})"></b>${MARK[k][1]}</span>`).join("");
+
+function months() {
+  const all = D.nights.map(n => n.month).filter(m => /^\d{4}-\d\d$/.test(m)).sort(), box = $("months"); if (!all.length) { box.parentElement.hidden = true; return; }
+  const list = []; for (let [y, m] = all[0].split("-").map(Number); `${y}-${String(m).padStart(2, "0")}` <= all[all.length - 1]; m === 12 ? (y++, m = 1) : m++) list.push(`${y}-${String(m).padStart(2, "0")}`);
+  const W = box.clientWidth || 480, H = 104, L = 26, top = 12, base = H - 20, step = (W - L) / list.length, wide = Math.min(24, step - 2);
+  const stacks = list.map(m => ["ready", "question", "stopped"].map(s => D.nights.filter(n => n.month === m && n.status === s).length)), most = Math.max(...stacks.map(s => s[0] + s[1] + s[2])), y = v => base - v / most * (base - top);
+  let out = `<line x1="${L}" x2="${W}" y1="${base}" y2="${base}" stroke="var(--axis)"/><text x="${L - 6}" y="${y(most) + 4}" text-anchor="end">${most}</text><line x1="${L}" x2="${W}" y1="${y(most)}" y2="${y(most)}" stroke="var(--grid)"/>`;
+  list.forEach((m, i) => {
+    let at = 0; const x = L + i * step + (step - wide) / 2;
+    stacks[i].forEach((v, k) => { if (v) { out += `<rect x="${x}" y="${y(at + v)}" width="${wide}" height="${Math.max(1, y(at) - y(at + v) - (at ? 2 : 0))}" rx="${k === 0 ? 3 : 2}" fill="var(${["--good", "--warn", "--stop"][k]})"/>`; at += v; } });
+    out += `<rect class="hit" x="${L + i * step}" y="${top}" width="${step}" height="${base - top}"><title>${m}: ${stacks[i][0]} ready, ${stacks[i][1]} question, ${stacks[i][2]} stopped</title></rect>`;
+    if (m.endsWith("-01") || i === 0 && !list.slice(1, 3).some(v => v.endsWith("-01"))) out += `<text x="${x + wide / 2}" y="${H - 4}" text-anchor="${i ? "middle" : "start"}">${m.endsWith("-01") ? m.slice(0, 4) : m}</text>`;
+  });
+  box.setAttribute("viewBox", `0 0 ${W} ${H}`); box.setAttribute("aria-label", `Nights recorded per month from ${list[0]} to ${list[list.length - 1]}`); box.innerHTML = out;
+}
+
+const FILTERS = { all: ["all", () => true], question: ["questions", n => n.status !== "ready"], jump: ["clock jumps", n => n.jumps && n.jumps.length] };
+function list() {
+  $("filters").innerHTML = Object.entries(FILTERS).map(([k, [word, f]]) => `<button type="button" data-filter="${k}" aria-pressed="${S.filter === k}">${word} ${D.nights.filter(f).length}</button>`).join("");
+  $("list").innerHTML = D.nights.filter(FILTERS[S.filter][1]).map(n => `<tr tabindex="0" data-night="${esc(n.night)}" aria-selected="${n.night === S.night}"><td class="left">${esc(n.night)}</td><td class="left">${chip(n.status)}</td>` + (n.clock ? `<td>${apart(n)}</td><td>${n.jumps.length || "–"}</td><td>${headband(n).map(v => Math.round(v * 100) + " %").join(" / ")}</td><td>${n.hours.toFixed(1)}</td>` : `<td>–</td><td>–</td><td>–</td><td>–</td>`) + "</tr>").join("");
+}
+
+// ---------------------------------------------------------------- one night
+function nice(low, high, n) { const raw = (high - low) / n, p = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 5, 10].map(v => v * p).find(v => v >= raw), out = []; for (let v = Math.ceil(low / s) * s; v <= high + 1e-9; v += s) out.push(Math.abs(v) < 1e-9 ? 0 : v); return out; }
+const path = (pts, x, y) => pts.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join("");
+
+function detail() {
+  const n = D.nights.find(v => v.night === S.night), box = $("detail"); if (!n) { box.innerHTML = ""; return; }
+  const words = { stop: "stop", ask: "", fixed: "fixed" }, letters = [...n.findings].sort((a, b) => ["stop", "ask", "fixed"].indexOf(a.level) - ["stop", "ask", "fixed"].indexOf(b.level));
+  let out = `<div class="row between"><div class="row"><h2 style="font-size:20px">${esc(n.night)}</h2>${chip(n.status)}</div><span class="muted small">recorded ${esc(n.month)}</span></div>`;
+  out += letters.map(f => `<div class="letter ${words[f.level]}"><p><b>${esc(f.where)}</b>: ${esc(f.what)}</p>${f.do ? `<p>${esc(f.do)}</p>` : ""}<p class="muted small">${f.level === "fixed" ? "corrected automatically" : f.level === "ask" ? "question to the site" : "cannot be used yet"}, check ${esc(f.check)}</p></div>`).join("") || `<p class="muted" style="margin-top:6px">Nothing to correct and nothing to ask.</p>`;
+  if (n.clock) {
+    const drift = n.clock.drift;
+    out += `<h3>How far the clocks are apart</h3><div class="legend"><span><b style="background:var(--blue);border-radius:50%;width:7px;height:7px"></b>measured, every half minute</span><span><b class="line" style="background:var(--ink)"></b>time map: ${Math.abs(drift).toFixed(1)} ppm drift${n.jumps.length ? ", " + some(n.jumps.length, "jump") : ""}</span></div><svg id="curve" height="196" role="img" aria-label="Difference between the two clocks over the night"></svg>`;
+    out += `<h3>Sleep stages from the expert</h3><svg id="hypno" height="104" role="img" aria-label="Sleep stages over the night"></svg>`;
+    out += `<h3>Signal of each channel</h3><div class="legend"><span><b style="background:var(--pale)"></b>good</span><span><b style="background:var(--orange)"></b>not usable (point at it for the reason)</span></div><svg id="strips" height="96" role="img" aria-label="Signal quality of each channel over the night"></svg><p class="small muted num" id="read">Point at the charts to read a moment of the night.</p>`;
+    if (n.excerpt) out += `<div class="row between" style="margin-top:18px"><h3 style="margin:0">Four seconds from ${clock(n.excerpt.at / 3600)} h</h3><div class="row" role="group" aria-label="Clock"><button type="button" data-repaired="0" aria-pressed="${!S.repaired}">as delivered</button><button type="button" data-repaired="1" aria-pressed="${S.repaired}">on one clock</button></div></div><div class="legend"><span><b class="line" style="background:var(--axis)"></b>sleep lab, ${esc(n.excerpt.channels[0])}</span><span><b class="line" style="background:var(--blue)"></b>headband, ${esc(n.excerpt.channels[1])}</span></div><svg id="wave" height="130" role="img" aria-label="Brain signal of both devices"></svg>`;
+    out += `<p class="muted small" style="margin-top:14px">Record: ${Object.entries(n.files).map(([k, v]) => `${esc(k)} SHA-256 ${esc(v)}…`).join("; ")}. Checked with TwoClocks ${esc(n.record.code)}, agreement version ${esc(n.record.spec)}, ${esc(n.record.time.slice(0, 16).replace("T", " "))} UTC.</p>`;
+  }
+  box.innerHTML = out; if (n.clock) charts(n);
+}
+
+function charts(n) {
+  const W = $("curve").clientWidth || 700, L = 52, R = 8, x = h => L + h / n.hours * (W - L - R), hours = nice(0, n.hours, 8);
+  const axis = (H, label) => hours.map(h => `<line x1="${x(h)}" x2="${x(h)}" y1="0" y2="${H}" stroke="var(--grid)"/>` + (label ? `<text x="${x(h)}" y="${H + 15}" text-anchor="middle">${h}${h === hours[hours.length - 1] ? " h" : ""}</text>` : "")).join("");
+  const cross = H => `<line class="cross" y1="0" y2="${H}" stroke="var(--ink)" stroke-opacity=".45" visibility="hidden"/><rect class="hit" x="${L}" y="0" width="${W - L - R}" height="${H}"/>`;
+  const put = (id, H, inside) => { const s = $(id); s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.innerHTML = inside; };
+  { // clocks
+    const H = 196, h = 172, v = n.curve.map(p => p[1]).concat(n.line.map(p => p[1])).sort((a, b) => a - b), pad = Math.max(4, (v[v.length - 1] - v[0]) * .08), low = v[0] - pad, high = v[v.length - 1] + pad, y = u => h - (u - low) / (high - low) * h;
+    let s = axis(h, true) + nice(low, high, 4).map(u => `<line x1="${L}" x2="${W - R}" y1="${y(u)}" y2="${y(u)}" stroke="${u === 0 ? "var(--axis)" : "var(--grid)"}"/><text x="${L - 7}" y="${y(u) + 4}" text-anchor="end">${u.toLocaleString("en")}${u === 0 ? " ms" : ""}</text>`).join("");
+    s += n.jumps.map(j => `<rect x="${x(j[0] - j[2] / 3600)}" y="0" width="${Math.max(2, j[2] / 3600 / n.hours * (W - L - R))}" height="${h}" fill="var(--orange)" fill-opacity=".28"/>`).join("");
+    s += n.curve.map(p => `<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="2" fill="var(--blue)" fill-opacity=".5"/>`).join("");
+    for (let i = 0; i < n.line.length; i += 2) s += `<path d="${path(n.line.slice(i, i + 2), x, y)}" stroke="var(--ink)" stroke-width="1.6" fill="none"/>`;
+    s += n.jumps.map(j => { const right = x(j[0]) < W * .7, up = y(n.line.find(p => p[0] >= j[0] - 1e-6)[1]) > h / 2; return `<text x="${x(j[0]) + (right ? 8 : -12)}" y="${up ? 14 : h - 8}" text-anchor="${right ? "start" : "end"}" style="fill:var(--ink);font-weight:600">jump ${ms(j[1])}</text>`; }).join("");
+    put("curve", H, s + cross(h));
+  }
+  { // stages: from awake (top) to deep sleep
+    const H = 104, h = 96, order = [0, 4, 1, 2, 3], y = k => 10 + order.indexOf(k) * 19; let s = axis(h, false) + order.map(k => `<text x="${L - 7}" y="${y(k) + 4}" text-anchor="end">${D.stages[k]}</text>`).join(""), d = "", bold = "", last = null;
+    [...n.stages].forEach((c, i) => { const a = x(i / 120).toFixed(1), b = x((i + 1) / 120).toFixed(1); if (c === "-") { last = null; return; } const v = y(+c); d += (last === null ? `M${a} ${v}` : `L${a} ${v}`) + `L${b} ${v}`; if (c === "4") bold += `M${a} ${v}L${b} ${v}`; last = v; });
+    put("hypno", H, s + `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="${bold}" stroke="var(--blue)" stroke-width="4" fill="none"/>` + cross(h));
+  }
+  { // quality
+    const names = Object.keys(n.quality), H = 96, h = names.length * 22; let s = "";
+    names.forEach((c, i) => { const w = n.quality[c], y = i * 22 + 4; s += `<text x="${L - 7}" y="${y + 11}" text-anchor="end" style="font-size:11px">${esc(c.replace("PSG_", ""))}</text><rect x="${L}" y="${y}" width="${W - L - R}" height="14" rx="3" fill="var(--pale)"/>`; for (let a = 0; a < w.length;) { let b = a; while (b < w.length && (w[b] === "0") === (w[a] === "0")) b++; if (w[a] !== "0") s += `<rect x="${x(a / 120)}" y="${y}" width="${Math.max(1, x(b / 120) - x(a / 120))}" height="14" fill="var(--orange)"/>`; a = b; } });
+    put("strips", H, s + cross(h));
+  }
+  const say = e => { // the same moment in all three charts
+    const box = e.currentTarget.getBoundingClientRect(), h = Math.min(n.hours - 1e-6, Math.max(0, ((e.clientX - box.left) * W / box.width - L) / (W - L - R) * n.hours)), k = Math.floor(h * 120);
+    let best = null; for (const p of n.curve) if (!best || Math.abs(p[0] - h) < Math.abs(best[0] - h)) best = p;
+    document.querySelectorAll(".cross").forEach(c => { c.setAttribute("x1", x(h)); c.setAttribute("x2", x(h)); c.setAttribute("visibility", "visible"); });
+    const stage = n.stages[k], bad = Object.entries(n.quality).filter(([, w]) => w[k] && w[k] !== "0").map(([c, w]) => `${c} ${D.words[+w[k]]}`);
+    $("read").textContent = `${clock(h)} h: clocks ${best && Math.abs(best[0] - h) < .05 ? ms(best[1]) + " apart" : "not measured"}; ${stage && stage !== "-" ? "stage " + D.stages[+stage] : "not scored"}; ${bad.length ? bad.join(", ") : "all channels good"}.`;
+  };
+  for (const id of ["curve", "hypno", "strips"]) { $(id).addEventListener("pointermove", say); $(id).addEventListener("pointerdown", say); }
+  wave(n);
+}
+
+function wave(n) {
+  const e = n.excerpt; if (!e) return; const s = $("wave"), W = s.clientWidth || 700, H = 130, L = 52, R = 8, b = e[S.repaired ? "repaired" : "as delivered"], a = e.reference, m = 1.05 * Math.max(...a.map(Math.abs), ...e.repaired.map(Math.abs), 1), long = a.length / e.rate, x = t => L + t / long * (W - L - R), y = v => 54 - v / m * 52;
+  const tick = nice(0, long, 4), mark = [10, 20, 50, 100, 200, 500].find(v => v > m / 3) || 50;
+  s.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  s.innerHTML = tick.map(t => `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="108" stroke="var(--grid)"/><text x="${x(t)}" y="124" text-anchor="middle">${t}${t === tick[tick.length - 1] ? " s" : ""}</text>`).join("") + `<path d="M${L - 12} ${y(mark / 2)}V${y(-mark / 2)}" stroke="var(--axis)" stroke-width="2"/><text x="${L - 17}" y="58" text-anchor="end">${mark} µV</text>` +
+    `<path d="${path(a.map((v, i) => [i / e.rate, v]), x, y)}" fill="none" stroke="var(--axis)" stroke-width="3"/><path d="${path(b.map((v, i) => [i / e.rate, v]), x, y)}" fill="none" stroke="var(--blue)" stroke-width="1.7"/>`;
+}
+
+function show(name, focus) { S.night = name; document.querySelectorAll("#list tr").forEach(r => { const on = r.dataset.night === name; r.setAttribute("aria-selected", on); if (on && focus) { r.focus({ preventScroll: true }); r.scrollIntoView({ block: "nearest" }); } }); detail(); }
+$("list").addEventListener("click", e => { const r = e.target.closest("tr"); if (r) show(r.dataset.night); });
+$("list").addEventListener("keydown", e => { const r = e.target.closest("tr"), to = { ArrowDown: r && r.nextElementSibling, ArrowUp: r && r.previousElementSibling, Enter: r }[e.key]; if (to) { e.preventDefault(); show(to.dataset.night, true); } });
+$("filters").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.filter = b.dataset.filter; list(); const f = D.nights.filter(FILTERS[S.filter][1]); if (f.length && !f.some(n => n.night === S.night)) show(f[0].night); } });
+$("detail").addEventListener("click", e => { const b = e.target.closest("[data-repaired]"); if (b) { S.repaired = b.dataset.repaired === "1"; document.querySelectorAll("[data-repaired]").forEach(v => v.setAttribute("aria-pressed", (v.dataset.repaired === "1") === S.repaired)); wave(D.nights.find(n => n.night === S.night)); } });
+let wait; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(() => { months(); detail(); }, 120); });
+const first = D.nights.filter(n => n.jumps && n.jumps.length).sort((a, b) => Math.abs(b.clock.largest) - Math.abs(a.clock.largest))[0] || D.nights[0];
+S.night = first && first.night; months(); list(); show(S.night, true); document.activeElement && document.activeElement.blur(); document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

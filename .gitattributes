@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.gz binary
+*.npz binary
+*.png binary
+*.gif binary
+*.onnx binary
+docs/demo.html linguist-generated=true -diff

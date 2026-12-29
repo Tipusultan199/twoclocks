@@ -1,0 +1,12 @@
+# The study as it is described in docs/ANALYSIS_PLAN.md
+seed: 20261229
+spec: specs/boas.yaml
+design:  # used to build the methods; no result of the study comes from them
+  nights: [sub-1, sub-2, sub-3, sub-6, sub-7, sub-9, sub-14, sub-20, sub-23, sub-29, sub-30, sub-37, sub-40, sub-45, sub-46, sub-56, sub-58, sub-70, sub-85, sub-86, sub-88, sub-95, sub-96, sub-102, sub-104, sub-115, sub-116, sub-117, sub-118, sub-119, sub-120, sub-124]
+  people: [x001, x005, x008, x012]
+  dreem: dodh
+test:
+  nights: all others
+  people: all others  # x001 to x013
+  dreem: dodo
+wrong_partners: 3  # for every night: so many recordings of other nights must be refused

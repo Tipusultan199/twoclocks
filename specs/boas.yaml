@@ -1,0 +1,47 @@
+# What one delivery must look like. The checks read this file, and docs/TRANSFER_SPEC.md is written from it.
+name: Paired nights, sleep lab (PSG) and EEG headband
+version: 1
+purpose: Every night is recorded by two devices at the same time, and the sleep lab's recording is scored by experts.
+
+files:  # {night} is the name of the night, for example sub-7
+  reference: "{night}/eeg/{night}_task-Sleep_acq-psg_eeg.edf"
+  device: "{night}/eeg/{night}_task-Sleep_acq-headband_eeg.edf"
+  scores: "{night}/eeg/{night}_task-Sleep_acq-psg_events.tsv"
+  people: participants.tsv
+
+reference:
+  device: Micromed PSG, electrodes placed by a technician
+  rate: 256
+  needed: [PSG_F3, PSG_F4, [PSG_EOG, PSG_EOGL], PSG_EMG]  # brackets: one of these
+  welcome: [PSG_C3, PSG_C4, PSG_O1, PSG_O2, PSG_EOGR, PSG_THER, PSG_CAN, PSG_THOR, PSG_ABD, PSG_PULSE, PSG_BEAT, PSG_SPO2]
+
+device:
+  device: Bitbrain EEG headband, put on by the sleeper
+  rate: 256
+  needed: [HB_1, HB_2]
+  welcome: [HB_IMU_1, HB_IMU_2, HB_IMU_3, HB_IMU_4, HB_IMU_5, HB_IMU_6, HB_PULSE]
+
+pairs:  # electrodes that sit next to each other: left, right
+  - [PSG_F3, HB_1]
+  - [PSG_F4, HB_2]
+
+sides:  # neighbours on the same side inside the sleep lab's recording; they show which device has left and right exchanged
+  - [PSG_F3, PSG_C3]
+  - [PSG_F4, PSG_C4]
+
+scores:
+  column: stage_hum
+  epoch: 30
+  codes: {0: W, 1: N1, 2: N2, 3: N3, 4: REM, 8: PSG disconnected}
+
+people:
+  name: participant_id
+  age: [18, 90]
+  sex: [F, M]
+
+limits:
+  shortest_night: 4      # hours
+  usable: 0.7            # share of the night with a good signal in each channel of a pair
+  start: 60              # seconds that the start times in the two files may differ from the truth
+  late_scores: 2         # epochs; from here on the site is asked
+  lost: 60               # seconds of data that may be missing without a question
