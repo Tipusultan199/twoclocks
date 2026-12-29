@@ -21,7 +21,7 @@ TwoClocks is the step between the upload of a site and the data set of an algori
 
 Questions, limits and success criteria were [fixed in a plan](docs/ANALYSIS_PLAN.md) before the test recordings were opened. **10 of 12 criteria were met.**
 The two others: the headband alone notices 72 % of its bad signals (the goal was 80 %), and the example of a device validation fails for deep sleep (N3).
-Two numbers had to be calculated again because of a mistake in the evaluation; the plan shows [what was wrong and both results](docs/ANALYSIS_PLAN.md#after-the-results-were-opened-two-mistakes-in-the-evaluation).
+Two numbers had to be calculated again because of two mistakes in the evaluation; the plan shows [what was wrong, and both results](docs/ANALYSIS_PLAN.md#after-the-results-were-opened-two-mistakes-in-the-evaluation).
 
 <!-- results: written by `twoclocks report` -->
 | | the files as published, or the task | TwoClocks |
@@ -48,6 +48,7 @@ More about this, about exchanged electrodes, and about messages that were wrong:
 The **site** gets a letter, night by night:
 
 > **night-10: we have a question**
+>
 > The scores are 5 epochs (2.5 minutes) too late, compared with the brain signals. Please check at which moment the scoring was started. (S3)
 
 The **study team** gets a page that opens in every browser, without a server. This is the public BOAS data; [docs/demo.html](docs/demo.html) is the same page with made-up nights, to download and try:

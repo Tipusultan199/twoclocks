@@ -34,7 +34,7 @@ class _UUID(pa.ExtensionType):
 
 
 SPAN = pa.struct([pa.field("start", pa.duration("ns"), False), pa.field("stop", pa.duration("ns"), False)])
-SIGNAL = [("sensor_type", pa.string()), ("channels", pa.list_(pa.string())), ("sample_unit", pa.string()), ("sample_resolution_in_unit", pa.float64()), ("sample_offset_in_unit", pa.float64()), ("sample_type", pa.string()), ("sample_rate", pa.float64()), ("file_path", pa.string()), ("file_format", pa.string()), ("sensor_label", pa.string())]
+SIGNAL = [("sensor_type", pa.string()), ("channels", pa.list_(pa.field("item", pa.string(), False))), ("sample_unit", pa.string()), ("sample_resolution_in_unit", pa.float64()), ("sample_offset_in_unit", pa.float64()), ("sample_type", pa.string()), ("sample_rate", pa.float64()), ("file_path", pa.string()), ("file_format", pa.string()), ("sensor_label", pa.string())]
 
 
 def snake(name: str) -> str:
