@@ -15,12 +15,18 @@ RESULTS = ROOT / "docs" / "results.json"
 
 def test_the_transfer_specification_is_up_to_date():
     spec = delivery.load_spec(ROOT / "specs" / "boas.yaml")
-    assert (ROOT / "docs" / "TRANSFER_SPEC.md").read_text(encoding="utf-8") == delivery.describe(spec), "please run: twoclocks docs"
+    text = (ROOT / "docs" / "TRANSFER_SPEC.md").read_text(encoding="utf-8")
+    assert text == delivery.describe(spec), "please run: twoclocks docs"
 
 
 def test_every_test_in_the_requirements_exists():
     text = (ROOT / "docs" / "REQUIREMENTS.md").read_text(encoding="utf-8")
-    real = {f.name for p in (ROOT / "tests").glob("test_*.py") for f in ast.walk(ast.parse(p.read_text(encoding="utf-8"))) if isinstance(f, ast.FunctionDef)}
+    real = {
+        f.name
+        for p in (ROOT / "tests").glob("test_*.py")
+        for f in ast.walk(ast.parse(p.read_text(encoding="utf-8")))
+        if isinstance(f, ast.FunctionDef)
+    }
     named = set(re.findall(r"`(test_\w+)`", text))
     assert len(named) > 25 and named <= real, named - real
     rows = [r for r in text.splitlines() if re.match(r"\| R\d+ ", r)]
@@ -36,7 +42,9 @@ def test_links_lead_somewhere(path):
 def test_the_example_page_is_up_to_date():
     before, after = (ROOT / "src" / "twoclocks" / "page.html").read_text(encoding="utf-8").split("/*DATA*/")
     page = (ROOT / "docs" / "demo.html").read_text(encoding="utf-8")
-    assert page.startswith(before) and page.endswith(after), "please run: twoclocks demo, and copy demo/curated/dashboard.html to docs/demo.html"
+    assert page.startswith(before) and page.endswith(
+        after
+    ), "please run: twoclocks demo, and copy demo/curated/dashboard.html to docs/demo.html"
     assert "made-up" in page and "sub-" not in page, "only made-up nights belong into the example"
 
 

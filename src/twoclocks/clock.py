@@ -2,10 +2,10 @@
 
 1. Anchors: short pieces of one recording are searched in the whole other recording. This works without any time stamp.
 2. Windows: every half minute is compared again near its anchors, to a fraction of a sample.
-3. Pieces: the clock curve is described with as few straight lines as possible. Where two lines do not meet, the clock jumped.
+3. Pieces: the clock curve is described with as few straight lines as possible. Where two do not meet, the clock jumped.
 
-Only fast rhythms are compared (8 to 30 Hz). Slow waves pass the input filters of different devices with different delays,
-so they seem to move the clock when a person falls into deep sleep.
+Only fast rhythms are compared (8 to 30 Hz). Slow waves pass the input filters of different devices with different
+delays, so they seem to move the clock when a person falls into deep sleep.
 """
 
 from __future__ import annotations
@@ -23,16 +23,22 @@ BAND = (8.0, 30.0)  # Hz
 WINDOW, STEP = 30.0, 15.0  # seconds
 REACH = 1.5  # seconds: how far around the anchors a window is searched
 WORST = 600e-6  # a clock may be wrong by 600 ppm (Bluetooth allows 500 ppm for the clock of a sleeping device)
-RATIOS = (1.0, 125 / 128, 128 / 125, 25 / 32, 32 / 25, 0.5, 2.0)  # true rate / rate in the file: 250 for 256, 1000 for 1024, 200 for 256, ...
+# true rate / rate in the file: 250 for 256, 1000 for 1024, 200 for 256, ...
+RATIOS = (1.0, 125 / 128, 128 / 125, 25 / 32, 32 / 25, 0.5, 2.0)
 ENOUGH = 4  # so many anchors must agree before two recordings are called the same night
-WANDER = 0.003  # seconds: brain waves travel across the head, so the lag of two electrodes changes by some ms from sleep stage to sleep stage
-JUMP, SMALL_JUMP = 0.010, 0.005  # seconds: the smallest jump that is reported; the smallest if a device was silent at that moment
+# seconds: brain waves travel across the head, so the lag of two electrodes changes a little with the sleep stage
+WANDER = 0.003
+# seconds: the smallest jump that is reported; the smallest if a device was silent at that moment
+JUMP, SMALL_JUMP = 0.010, 0.005
 PRICE = 100.0  # what one more line must save in squared errors, see fewest_lines
 
 
 @dataclass
 class Piece:
-    """A stretch in which the clock runs straight. Reference time = device time + shift + drift * (device time - start)."""
+    """A stretch in which the clock runs straight.
+
+    Reference time = device time + shift + drift * (device time - start).
+    """
 
     start: float  # device seconds
     stop: float
@@ -62,7 +68,8 @@ class Alignment:
     noise: float = np.nan  # seconds: scatter of single windows around the lines
     anchors: tuple[int, int] = (0, 0)  # agreeing, searched
     signs: tuple[int, ...] = ()  # for every pair of channels: -1 if one of them is upside down
-    curve: np.ndarray = field(default_factory=lambda: np.empty((0, 4)))  # windows: device time (middle), shift, similarity, used (1) or not (0)
+    # windows: device time (middle), shift, similarity, used (1) or not (0)
+    curve: np.ndarray = field(default_factory=lambda: np.empty((0, 4)))
 
     def to_reference(self, t) -> np.ndarray:
         """Device seconds -> seconds of the reference."""
@@ -89,7 +96,10 @@ def runs(flags: np.ndarray, least: int) -> np.ndarray:
 
 
 def prepare(c: Channel, ratio: float = 1.0) -> np.ndarray:
-    """The part of a channel that is compared: 8 to 30 Hz, 128 samples per second. Silent stretches (2 s without any change) become exactly 0."""
+    """The part of a channel that is compared: 8 to 30 Hz, 128 samples per second.
+
+    Silent stretches (2 s without any change) become exactly 0.
+    """
     rate = c.rate * ratio
     raw = np.asarray(c.data, np.float32)
     silent = runs(np.append(np.diff(raw) == 0, False) | ~np.isfinite(raw), int(2 * rate)) / rate
@@ -160,7 +170,10 @@ def agreeing(a: np.ndarray) -> np.ndarray:
 
 
 def top(c: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Place (with fraction) and height of the highest value of every row. Near its top a correlation looks like a cosine."""
+    """Place (with fraction) and height of the highest value of every row.
+
+    Near its top a correlation looks like a cosine.
+    """
     k = np.clip(c.argmax(-1), 1, c.shape[-1] - 2)
     p, q, r = (np.take_along_axis(c, k[:, None] + d, -1)[:, 0].astype(float) for d in (-1, 0, 1))
     angle = np.arccos(np.clip((p + r) / (2 * np.maximum(q, 1e-9)), -0.999, 0.999999))
@@ -169,7 +182,9 @@ def top(c: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 def compare(pairs: list[tuple[np.ndarray, np.ndarray]], anchors: np.ndarray) -> tuple[np.ndarray, tuple[int, ...]]:
-    """Every half minute again, near the anchors before and after it -> rows: device time (middle), shift, similarity; signs of the pairs."""
+    """Every half minute again, near the anchors before and after it
+    -> rows: device time (middle), shift, similarity; signs of the pairs.
+    """
     m, reach, step = int(WINDOW * RATE), int(REACH * RATE), int(STEP * RATE)
     length = min(len(d) for _, d in pairs)
     starts = np.arange(0, length - m + 1, step)
@@ -192,7 +207,8 @@ def compare(pairs: list[tuple[np.ndarray, np.ndarray]], anchors: np.ndarray) -> 
                 w = r**2 / (1 - r**2) * (np.mean(short != 0, -1, keepdims=True) > 0.5)
                 total, weight = total + w * c * np.sign(votes[-1] or 1), weight + w
             place, height = top(total / weight)
-            height = np.where(-(total / weight).min(-1) > height, 0, height)  # fits better upside down: not the same source at this moment
+            # fits better upside down: not the same source at this moment
+            height = np.where(-(total / weight).min(-1) > height, 0, height)
             better = height > best[part, 2]
             best[part[better], 1] = (shift[part] - reach + place)[better] / RATE
             best[part[better], 2] = height[better]
@@ -201,7 +217,9 @@ def compare(pairs: list[tuple[np.ndarray, np.ndarray]], anchors: np.ndarray) -> 
 
 
 def fewest_lines(t: np.ndarray, y: np.ndarray, w: np.ndarray, price: float, least: int = 4) -> list[int]:
-    """Split points into straight lines so that weighted squared errors + ``price`` per line are smallest -> first index of every line."""
+    """Split points into straight lines so that weighted squared errors + ``price`` per line are smallest
+    -> first index of every line.
+    """
     t = t - t.mean()
     s = np.concatenate([np.zeros((6, 1)), np.cumsum([w, w * t, w * y, w * t * t, w * t * y, w * y * y], 1)], 1)
     n = len(t)
@@ -236,20 +254,30 @@ def reliable(t: np.ndarray, y: np.ndarray, r: np.ndarray) -> np.ndarray:
 
 
 def model(t: np.ndarray, steps: list[float], bends: list[float]) -> np.ndarray:
-    """Columns of the clock curve: a constant, one drift for the whole night, a step at every jump, a bend where the drift changes."""
-    return np.stack([np.ones_like(t), t, *(t >= s for s in steps), *(np.maximum(0, t - b) for b in bends)], 1).astype(float)
+    """Columns of the clock curve: a constant, the drift, a step at every jump, a bend where the drift changes."""
+    columns = [np.ones_like(t), t, *(t >= s for s in steps), *(np.maximum(0, t - b) for b in bends)]
+    return np.stack(columns, 1).astype(float)
 
 
 def silence(pairs, side: int) -> np.ndarray:
-    """Stretches of 2 s and more in which no channel of one side (0 reference, 1 device) has a signal -> rows: start, stop in seconds."""
+    """Stretches of 2 s and more in which no channel of one side (0 reference, 1 device) has a signal
+    -> rows: start, stop in seconds.
+    """
     length = min(len(p[side]) for p in pairs)
     return runs(np.all([p[side][:length] == 0 for p in pairs], 0), 2 * RATE) / RATE
 
 
 def locate(pairs, signs, before, after, low: float, high: float) -> tuple[float, float, str]:
-    """Where between two moments (device seconds) did the clock jump? ``before`` and ``after`` give the shift at a time -> time, silent seconds, who."""
+    """Where between two moments (device seconds) did the clock jump?
+
+    ``before`` and ``after`` give the shift at a time -> time, silent seconds, who.
+    """
     middle = (low + high) / 2
-    found = [(b - a, b - after(middle), "reference") for a, b in silence(pairs, 0) if b - after(middle) > low and a - before(middle) < high]
+    found = [
+        (b - a, b - after(middle), "reference")
+        for a, b in silence(pairs, 0)
+        if b - after(middle) > low and a - before(middle) < high
+    ]
     found += [(b - a, b, "device") for a, b in silence(pairs, 1) if b > low and a < high]
     if found:
         long, at, who = max(found)
@@ -266,7 +294,10 @@ def locate(pairs, signs, before, after, low: float, high: float) -> tuple[float,
 
 
 def align(pairs: list[tuple[Channel, Channel]], ratios=RATIOS) -> Alignment:
-    """The time map between a reference and a device, from pairs (reference channel, device channel) that see the same signal."""
+    """The time map between a reference and a device.
+
+    Every pair (reference channel, device channel) sees the same signal.
+    """
     for ratio in ratios:
         ready = [(prepare(a), prepare(b, ratio)) for a, b in pairs]
         anchors = find_anchors(ready, 24)
@@ -289,8 +320,18 @@ def align(pairs: list[tuple[Channel, Channel]], ratios=RATIOS) -> Alignment:
     steps, bends, jumps = [], [], []
     for a, b, c in zip(cuts, cuts[1:], cuts[2:], strict=False):
         middle = (t[b - 1] + t[b]) / 2
-        old, new = (np.polynomial.Polynomial(np.polynomial.polynomial.polyfit(t[i:j] - middle, y[i:j], 1, w=np.sqrt(w[i:j]))) for i, j in ((a, b), (b, c)))
-        at, long, who = locate(ready, signs, lambda u, line=old, m=middle: line(u - m), lambda u, line=new, m=middle: line(u - m), t[b - 1] - WINDOW, t[b] + WINDOW)
+        old, new = (
+            np.polynomial.Polynomial(np.polynomial.polynomial.polyfit(t[i:j] - middle, y[i:j], 1, w=np.sqrt(w[i:j])))
+            for i, j in ((a, b), (b, c))
+        )
+        at, long, who = locate(
+            ready,
+            signs,
+            lambda u, line=old, m=middle: line(u - m),
+            lambda u, line=new, m=middle: line(u - m),
+            t[b - 1] - WINDOW,
+            t[b] + WINDOW,
+        )
         size, turn = abs(new(0) - old(0)), abs(new.deriv()(0) - old.deriv()(0))
         if size >= (SMALL_JUMP if long else JUMP):
             steps.append(at)
@@ -311,7 +352,9 @@ def align(pairs: list[tuple[Channel, Channel]], ratios=RATIOS) -> Alignment:
         pieces.append(Piece(a, b, float(now[0]), float((now[1] - now[0]) / (middle[1] - a))))
     for j, size in zip(jumps, coef[2:], strict=False):
         j.size = float(size)
-    return Alignment(True, pieces, jumps, ratio, noise, (int(good.sum()), len(anchors)), signs, np.column_stack([curve, ok]))
+    return Alignment(
+        True, pieces, jumps, ratio, noise, (int(good.sum()), len(anchors)), signs, np.column_stack([curve, ok])
+    )
 
 
 def sample(c: Channel, t: np.ndarray, ratio: float = 1.0) -> np.ndarray:
@@ -333,7 +376,9 @@ def repair(c: Channel, a: Alignment, seconds: float, rate: float | None = None) 
     if rate < c.rate * a.ratio:  # fewer samples than before: remove what they cannot carry
         low = signal.butter(6, 0.45 * rate, "lowpass", fs=c.rate * a.ratio, output="sos")
         hole = ~np.isfinite(c.data)
-        c = Channel(np.where(hole, np.nan, signal.sosfiltfilt(low, np.where(hole, 0, c.data))), c.rate, c.unit, c.limits)
+        c = Channel(
+            np.where(hole, np.nan, signal.sosfiltfilt(low, np.where(hole, 0, c.data))), c.rate, c.unit, c.limits
+        )
     t = np.arange(round(seconds * rate)) / rate
     return Channel(sample(c, a.to_device(t), a.ratio), rate, c.unit, c.limits)
 
@@ -341,17 +386,34 @@ def repair(c: Channel, a: Alignment, seconds: float, rate: float | None = None) 
 def in_words(a: Alignment) -> str:
     """The result for people."""
     if not a.same:
-        return f"Not the same recording: only {a.anchors[0]} of {a.anchors[1]} pieces of the device were found at matching places of the reference ({ENOUGH} are needed)."
+        return (
+            f"Not the same recording: only {a.anchors[0]} of {a.anchors[1]} pieces of the device were found at matching"
+            f" places of the reference ({ENOUGH} are needed)."
+        )
     first, end = a.pieces[0], a.pieces[-1].stop
-    lines = [f"Same recording: {a.anchors[0]} of {a.anchors[1]} pieces of the device were found at matching places of the reference."]
-    lines.append(f"The device started {abs(first.shift):.3f} s {'after' if first.shift > 0 else 'before'} the reference.")
+    lines = [
+        f"Same recording: {a.anchors[0]} of {a.anchors[1]} pieces of the device were found at matching places of the"
+        " reference."
+    ]
+    lines.append(
+        f"The device started {abs(first.shift):.3f} s {'after' if first.shift > 0 else 'before'} the reference."
+    )
     if a.ratio != 1:
-        lines.append(f"One of the two headers states a wrong sampling rate: the true rate is {a.ratio:.4f} times the stated one, relative to the other file.")
+        lines.append(
+            f"One of the two headers states a wrong sampling rate: the true rate is {a.ratio:.4f} times the stated one,"
+            " relative to the other file."
+        )
     drift = sum(p.drift * (p.stop - p.start) for p in a.pieces) / end
-    lines.append(f"The device's clock runs {abs(drift) * 1e6:.1f} ppm {'slow' if drift > 0 else 'fast'}: {abs(drift) * end * 1000:.0f} ms over the whole recording.")
+    lines.append(
+        f"The device's clock runs {abs(drift) * 1e6:.1f} ppm {'slow' if drift > 0 else 'fast'}:"
+        f" {abs(drift) * end * 1000:.0f} ms over the whole recording."
+    )
     for j in a.jumps:
         why = f"the {j.who} was silent for {j.silent:.0f} s" if j.silent else "no trace in the files"
         lines.append(f"Jump at {j.at / 3600:.2f} h: {j.size * 1000:+.0f} ms ({why}).")
     share = a.curve[:, 3].mean() if len(a.curve) else 0
-    lines.append(f"{share:.0%} of the recording could be compared; single half-minute windows scatter by {a.noise * 1000:.1f} ms.")
+    lines.append(
+        f"{share:.0%} of the recording could be compared; single half-minute windows scatter by"
+        f" {a.noise * 1000:.1f} ms."
+    )
     return "\n".join(lines)

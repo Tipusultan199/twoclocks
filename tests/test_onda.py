@@ -26,15 +26,40 @@ def test_round_trip(stored):
 
 def never_missing(field):
     """Julia refuses a table if a value could be missing, also inside a list or a span."""
-    inner = [field.type.value_field] if pa.types.is_list(field.type) else list(field.type) if pa.types.is_struct(field.type) else []
+    inner = (
+        [field.type.value_field]
+        if pa.types.is_list(field.type)
+        else list(field.type) if pa.types.is_struct(field.type) else []
+    )
     return not field.nullable and all(map(never_missing, inner))
 
 
 def test_the_tables_follow_the_onda_schemas(stored):
-    for name, schema, columns in (("signals", "onda.signal@2", {"recording", "file_path", "file_format", "span", "sensor_label", "sensor_type", "channels", "sample_unit", "sample_resolution_in_unit", "sample_offset_in_unit", "sample_type", "sample_rate"}), ("annotations", "onda.annotation@1", {"recording", "id", "span"})):
+    for name, schema, columns in (
+        (
+            "signals",
+            "onda.signal@2",
+            {
+                "recording",
+                "file_path",
+                "file_format",
+                "span",
+                "sensor_label",
+                "sensor_type",
+                "channels",
+                "sample_unit",
+                "sample_resolution_in_unit",
+                "sample_offset_in_unit",
+                "sample_type",
+                "sample_rate",
+            },
+        ),
+        ("annotations", "onda.annotation@1", {"recording", "id", "span"}),
+    ):
         with pa.OSFile(str(stored[0] / f"onda.{name}.arrow")) as f:
             table = pa.ipc.open_file(f).read_all()
-        assert table.schema.metadata[b"legolas_schema_qualified"].decode() == schema and columns <= set(table.column_names)
+        assert table.schema.metadata[b"legolas_schema_qualified"].decode() == schema
+        assert columns <= set(table.column_names)
         assert table.schema.field("span").type == onda.SPAN
         assert all(never_missing(f) for f in table.schema)
 

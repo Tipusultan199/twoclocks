@@ -9,7 +9,8 @@ from .edf import Channel
 
 EPOCH = 30  # seconds
 STAGES = ("W", "N1", "N2", "N3", "REM")  # 0 to 4; everything else means: not scored
-CLEAR = 6.3  # sharpness from which scores and signals belong together; on the design nights: right 7.3 and more, wrong 5.5 at most
+# sharpness from which scores and signals belong together; on the design nights: right 7.3 and more, wrong 5.5 at most
+CLEAR = 6.3
 BANDS = ((0.5, 4), (4, 8), (8, 12), (12, 16), (16, 30))  # Hz
 
 
@@ -28,13 +29,15 @@ def kappa(a: np.ndarray, b: np.ndarray) -> float:
 def consensus(scores: np.ndarray) -> np.ndarray:
     """The stage that most experts gave (rows: experts). In a tie, the experts who agree best with all others decide."""
     n = len(scores)
-    trust = np.array([np.nanmean([np.mean(scores[i] == scores[j]) for j in range(n) if j != i] or [1]) for i in range(n)])
+    trust = np.array(
+        [np.nanmean([np.mean(scores[i] == scores[j]) for j in range(n) if j != i] or [1]) for i in range(n)]
+    )
     votes = np.stack([(scores == s).sum(0) + 1e-3 * trust @ (scores == s) for s in range(5)])
     return np.where((scores >= 0).any(0) & (scores < 5).any(0), votes.argmax(0), -1)
 
 
 def signs_of_sleep(channels: list[Channel]) -> np.ndarray:
-    """What changes with the sleep stage: log power in five bands, for every epoch and channel (as ranks from -1 to 1)."""
+    """What changes with the sleep stage: log power in five bands for every epoch and channel, as ranks from -1 to 1."""
     out = []
     for c in channels:
         n = int(c.rate * EPOCH)
@@ -59,10 +62,12 @@ def explained(stages: np.ndarray, signs: np.ndarray) -> float:
 
 
 def place(stages: np.ndarray, signs: np.ndarray, most: int = 130) -> tuple[int, float]:
-    """Where do the scores fit best, and how clear is it? -> epochs by which the score file is late; sharpness of the best place.
+    """Where do the scores fit best, and how clear is it?
 
-    Only the right night has a sharp best place, because only there every short awakening fits. The sharpness is the drop within
-    three epochs, compared with the usual ups and downs of the same curve (see CLEAR).
+    -> epochs by which the score file is late; sharpness of the best place.
+
+    Only the right night has a sharp best place, because only there every short awakening fits. The sharpness is the
+    drop within three epochs, compared with the usual ups and downs of the same curve (see CLEAR).
     """
     fit = np.full(2 * most + 1, np.nan)
     for k in range(-most, most + 1):
@@ -87,8 +92,13 @@ def third_opinion(first: np.ndarray, second: np.ndarray, computer: np.ndarray, a
     return np.where(ask & (second != first) & (second == computer), second, first)
 
 
-def compare_files(files: dict[str, np.ndarray], most: int = 130, low: float = 0.4, better: float = 0.03) -> dict[str, dict]:
-    """Several score files of the same night: which one does not fit the others? -> per file: kappa with the others, and how late it is."""
+def compare_files(
+    files: dict[str, np.ndarray], most: int = 130, low: float = 0.4, better: float = 0.03
+) -> dict[str, dict]:
+    """Several score files of the same night: which one does not fit the others?
+
+    -> per file: kappa with the others, and how late it is.
+    """
     out = {}
     for name, mine in files.items():
         rest = consensus(np.stack([v for k, v in files.items() if k != name]))

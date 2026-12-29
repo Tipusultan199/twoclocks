@@ -45,7 +45,9 @@ class Header:
         table = raw[256 : 256 * (n + 1)]
 
         def column(start: int, width: int) -> list[str]:
-            return [table[start * n + i * width : start * n + (i + 1) * width].decode("latin-1").strip() for i in range(n)]
+            return [
+                table[start * n + i * width : start * n + (i + 1) * width].decode("latin-1").strip() for i in range(n)
+            ]
 
         def numbers(start: int, width: int = 8) -> np.ndarray:
             return np.array([float(v or 0) for v in column(start, width)])
@@ -94,7 +96,9 @@ def read(path: str | Path, only: list[str] | None = None) -> Recording:
         part = blocks[:, h.at[i] : h.at[i + 1]]
         if label == "EDF Annotations":
             text = part.tobytes().decode("utf-8", "replace")
-            for start, long, words in re.findall(r"([+-]\d+(?:\.\d*)?)(?:\x15(\d+(?:\.\d*)?))?\x14([^\x00]*)\x14\x00", text):
+            for start, long, words in re.findall(
+                r"([+-]\d+(?:\.\d*)?)(?:\x15(\d+(?:\.\d*)?))?\x14([^\x00]*)\x14\x00", text
+            ):
                 notes += [(float(start), float(long or 0), w) for w in words.split("\x14") if w]
         elif only is None or label in only:
             k = MICROVOLT.get(h.units[i], 1.0)
@@ -118,15 +122,29 @@ def write(path: str | Path, rec: Recording, block: float = 1.0) -> None:
         a, b = float(f"{a:.6g}"[:8]), float(f"{b:.6g}"[:8])  # what fits into the eight characters of the header
         low.append(a)
         high.append(b)
-        parts.append(np.clip(np.round((x - a) / (b - a) * 65535 - 32768), -32768, 32767).astype("<i2").reshape(blocks, n))
+        parts.append(
+            np.clip(np.round((x - a) / (b - a) * 65535 - 32768), -32768, 32767).astype("<i2").reshape(blocks, n)
+        )
 
     def put(width: int, *values) -> str:
         return "".join(str(v)[:width].ljust(width) for v in values)
 
     n, channels = len(names), rec.channels.values()
     start = (rec.start or datetime(1985, 1, 1)).strftime("%d.%m.%y%H.%M.%S")
-    head = put(8, 0) + put(80, "X X X X", "Startdate X X X X") + start + put(8, 256 * (n + 1)) + put(44, "") + put(8, blocks, f"{block:g}") + put(4, n)
-    head += put(16, *names) + put(80 * n, "") + put(8, *(c.unit for c in channels), *low, *high, *[-32768] * n, *[32767] * n)
+    head = (
+        put(8, 0)
+        + put(80, "X X X X", "Startdate X X X X")
+        + start
+        + put(8, 256 * (n + 1))
+        + put(44, "")
+        + put(8, blocks, f"{block:g}")
+        + put(4, n)
+    )
+    head += (
+        put(16, *names)
+        + put(80 * n, "")
+        + put(8, *(c.unit for c in channels), *low, *high, *[-32768] * n, *[32767] * n)
+    )
     head += put(80 * n, "") + put(8, *size) + put(32 * n, "")
     raw = head.encode("latin-1", "replace")
     assert len(raw) == 256 * (n + 1)

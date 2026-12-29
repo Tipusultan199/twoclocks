@@ -11,10 +11,19 @@ from conftest import ROOT
 from twoclocks import cli, clock, delivery, onda, pipeline
 
 EXPECTED = {
-    "night-01": ("ready", set()), "night-02": ("ready", set()), "night-03": ("ready", {"F9"}), "night-04": ("question", {"F7"}), "night-05": ("ready", set()),
-    "night-06": ("ready", {"F4"}), "night-07": ("stopped", {"F1", "F12"}), "night-08": ("stopped", {"F2"}), "night-09": ("question", {"Q1"}),
-    "night-10": ("question", {"S3"}), "night-11": ("stopped", {"F6"}), "night-12": ("stopped", {"F11"}),
-}  # fmt: skip
+    "night-01": ("ready", set()),
+    "night-02": ("ready", set()),
+    "night-03": ("ready", {"F9"}),
+    "night-04": ("question", {"F7"}),
+    "night-05": ("ready", set()),
+    "night-06": ("ready", {"F4"}),
+    "night-07": ("stopped", {"F1", "F12"}),
+    "night-08": ("stopped", {"F2"}),
+    "night-09": ("question", {"Q1"}),
+    "night-10": ("question", {"S3"}),
+    "night-11": ("stopped", {"F6"}),
+    "night-12": ("stopped", {"F11"}),
+}
 
 
 @pytest.fixture(scope="module")
@@ -33,15 +42,23 @@ def test_every_night_gets_the_right_answer(curated):
 
 def test_the_texts_count_the_mistakes_of_the_demo(site, spec):
     assert sum(map(bool, site[1].values())) == 9
-    assert [sum(s == status and bool(checks) for s, checks in EXPECTED.values()) for status in ("ready", "question", "stopped")] == [2, 3, 4]
+    assert [
+        sum(s == status and bool(checks) for s, checks in EXPECTED.values())
+        for status in ("ready", "question", "stopped")
+    ] == [2, 3, 4]
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "nine of them with a mistake" in text and "nine of them with a mistake" in spec["purpose"]
-    assert "Two mistakes are corrected automatically, three lead to a question to the site, and four nights are stopped." in text
+    assert (
+        "Two mistakes are corrected automatically, three lead to a question to the site, and four nights are stopped."
+        in text
+    )
 
 
 def test_only_nights_that_may_be_used_are_stored(curated):
     out = curated[0]
-    assert sorted(p.name for p in (out / "samples").iterdir()) == [n.replace("-", "_") for n, (status, _) in EXPECTED.items() if status != "stopped"]
+    assert sorted(p.name for p in (out / "samples").iterdir()) == [
+        n.replace("-", "_") for n, (status, _) in EXPECTED.items() if status != "stopped"
+    ]
 
 
 @pytest.mark.parametrize("night", ["night-03", "night-06"])
@@ -80,7 +97,11 @@ def test_the_clock_table_can_be_used_without_this_package(curated):
 
 def test_letters_are_for_people(curated):
     text = (curated[0] / "letters.md").read_text(encoding="utf-8")
-    assert "5 of 12 nights are ready" in text and "night-07: we cannot use this night yet" in text and "night-04: we have a question" in text
+    assert (
+        "5 of 12 nights are ready" in text
+        and "night-07: we cannot use this night yet" in text
+        and "night-04: we have a question" in text
+    )
     assert "night-01" not in text and "Traceback" not in text and "Doe" not in text
 
 
@@ -105,5 +126,11 @@ def test_the_command_line(site, tmp_path, capsys):
     cli.main(["align", files[0], str(tmp_path / "fixed.edf"), "--pair", "PSG_F3", "HB_1"])
     text = capsys.readouterr().out
     assert "Jump" not in text and "0.0 ppm" in text
-    cli.main(["docs", "--spec", str(delivery.Path(__file__).parent.parent / "specs" / "boas.yaml"), "--out", str(tmp_path / "SPEC.md")])
+    cli.main([
+        "docs",
+        "--spec",
+        str(delivery.Path(__file__).parent.parent / "specs" / "boas.yaml"),
+        "--out",
+        str(tmp_path / "SPEC.md"),
+    ])
     assert "What to send us" in (tmp_path / "SPEC.md").read_text(encoding="utf-8")

@@ -27,7 +27,17 @@ def test_what_is_written_can_be_read_again(tmp_path):
 
 def test_no_name_is_written_into_the_header(tmp_path):
     edf.write(tmp_path / "a.edf", example(np.random.default_rng(0)))
-    assert (tmp_path / "a.edf").read_bytes()[8:168].decode().split() == ["X", "X", "X", "X", "Startdate", "X", "X", "X", "X"]
+    assert (tmp_path / "a.edf").read_bytes()[8:168].decode().split() == [
+        "X",
+        "X",
+        "X",
+        "X",
+        "Startdate",
+        "X",
+        "X",
+        "X",
+        "X",
+    ]
 
 
 def test_missing_values_and_values_outside_the_range(tmp_path):
@@ -37,7 +47,9 @@ def test_missing_values_and_values_outside_the_range(tmp_path):
 
 
 def test_units_become_microvolts(tmp_path):
-    edf.write(tmp_path / "a.edf", Recording({"A": Channel(np.array([0.05, -0.05, 0, 0.1], np.float32), 4, "mV", (-1.0, 1.0))}))
+    edf.write(
+        tmp_path / "a.edf", Recording({"A": Channel(np.array([0.05, -0.05, 0, 0.1], np.float32), 4, "mV", (-1.0, 1.0))})
+    )
     c = edf.read(tmp_path / "a.edf").channels["A"]
     assert c.unit == "uV" and np.allclose(c.data, [50, -50, 0, 100], atol=0.05) and c.limits == (-1000.0, 1000.0)
 
@@ -58,7 +70,10 @@ def test_a_broken_upload_is_noticed(tmp_path):
 
 
 def test_annotations(tmp_path):
-    edf.write(tmp_path / "a.edf", Recording({"A": Channel(np.zeros(8, np.float32), 4), "EDF Annotations": Channel(np.zeros(64, np.float32), 32)}))
+    edf.write(
+        tmp_path / "a.edf",
+        Recording({"A": Channel(np.zeros(8, np.float32), 4), "EDF Annotations": Channel(np.zeros(64, np.float32), 32)}),
+    )
     raw = bytearray((tmp_path / "a.edf").read_bytes())
     text = b"+0\x14\x14\x00+1.5\x1530\x14Lights off\x14\x00"
     first = 256 * 3 + 8

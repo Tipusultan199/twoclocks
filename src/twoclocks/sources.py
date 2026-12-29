@@ -16,10 +16,22 @@ import numpy as np
 from .edf import Channel, header, read
 
 BOAS = "https://s3.amazonaws.com/openneuro.org/ds005555/"  # 128 nights, sleep lab and headband (version 1.1.3, CC0)
-FIVE = "https://physionet-open.s3.amazonaws.com/simultaneous-measurements/1.0.2/"  # 13 people, ECG of four devices (CC BY 4.0)
-DREEM = "https://codeload.github.com/Dreem-Organization/dreem-learning-evaluation/tar.gz/1e4c142d84634b60898845243b01b81d7eb4acec"  # five experts, 80 nights (MIT)
-LIGHTS = {"5bf0f969-304c-581e-949c-50c108f62846": (60, None), "b5d5785d-87ee-5078-b9b9-aac6abd4d8de": (60, None), "3e842aa8-bcd9-521e-93a2-72124233fe2c": (0, 620)}  # DOD-H: epochs of lights off and on that the authors used (their README gives the numbers under other names; length and agreement of the files show which nights are meant)
-DEVICES = {"NEXUS": "NEXUS/Sensor-B", "FAROS": "FAROS/ECG", "HX": "HEXOSKIN/ECG_I", "SOT": "SOT/EKG 3"}  # device -> its ECG in the authors' file
+# 13 people, ECG of four devices (CC BY 4.0)
+FIVE = "https://physionet-open.s3.amazonaws.com/simultaneous-measurements/1.0.2/"
+# five experts, 80 nights (MIT)
+DREEM = (
+    "https://codeload.github.com/Dreem-Organization/dreem-learning-evaluation/tar.gz/"
+    "1e4c142d84634b60898845243b01b81d7eb4acec"
+)
+# DOD-H: epochs of lights off and on that the authors used (their README gives the numbers under other names; length and
+# agreement of the files show which nights are meant)
+LIGHTS = {
+    "5bf0f969-304c-581e-949c-50c108f62846": (60, None),
+    "b5d5785d-87ee-5078-b9b9-aac6abd4d8de": (60, None),
+    "3e842aa8-bcd9-521e-93a2-72124233fe2c": (0, 620),
+}
+# device -> its ECG in the authors' file
+DEVICES = {"NEXUS": "NEXUS/Sensor-B", "FAROS": "FAROS/ECG", "HX": "HEXOSKIN/ECG_I", "SOT": "SOT/EKG 3"}
 
 
 def get(url: str, path: Path, tries: int = 6) -> Path:
@@ -30,7 +42,12 @@ def get(url: str, path: Path, tries: int = 6) -> Path:
     part = path.with_name(path.name + ".part")
     for attempt in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "research-script/1.0"}), timeout=120) as r, part.open("wb") as f:
+            with (
+                urllib.request.urlopen(
+                    urllib.request.Request(url, headers={"User-Agent": "research-script/1.0"}), timeout=120
+                ) as r,
+                part.open("wb") as f,
+            ):
                 while block := r.read(1 << 20):
                     f.write(block)
                 size = int(r.headers.get("Content-Length") or f.tell())
@@ -48,21 +65,31 @@ def get(url: str, path: Path, tries: int = 6) -> Path:
 def get_nights(folder: Path, nights: list[str], connections: int = 8) -> None:
     """The four files of every night, in the folders of the data set, and the list of people."""
     get(BOAS + "participants.tsv", folder / "participants.tsv")
-    names = [f"{n}/eeg/{n}_task-Sleep_acq-{a}" for n in nights for a in ("psg_eeg.edf", "psg_events.tsv", "headband_eeg.edf", "headband_events.tsv")]
+    names = [
+        f"{n}/eeg/{n}_task-Sleep_acq-{a}"
+        for n in nights
+        for a in ("psg_eeg.edf", "psg_events.tsv", "headband_eeg.edf", "headband_events.tsv")
+    ]
     with ThreadPoolExecutor(connections) as pool:
         list(pool.map(lambda n: get(BOAS + n, folder / n), names))
 
 
 def all_nights(folder: Path) -> list[tuple[str, str]]:
     """(night, person) for all nights in the list of people."""
-    rows = [line.split("\t") for line in get(BOAS + "participants.tsv", folder / "participants.tsv").read_text(encoding="utf-8").splitlines()]
+    rows = [
+        line.split("\t")
+        for line in get(BOAS + "participants.tsv", folder / "participants.tsv").read_text(encoding="utf-8").splitlines()
+    ]
     at = rows[0].index("pid")
     return [(r[0], r[at]) for r in rows[1:] if r[0]]
 
 
 def get_people(folder: Path, people: list[str], connections: int = 6) -> None:
     """Raw files of the four devices and the authors' synchronized file, for every person."""
-    names = [f"raw_data/{p}_{d}.edf" for p in people for d in DEVICES] + [f"generated_data/{p}.{e}" for p in people for e in ("hea", "dat")]
+    names = (
+        [f"raw_data/{p}_{d}.edf" for p in people for d in DEVICES]
+        + [f"generated_data/{p}.{e}" for p in people for e in ("hea", "dat")]
+    )
     with ThreadPoolExecutor(connections) as pool:
         list(pool.map(lambda n: get(FIVE + n, folder / Path(n).name), names))
 
@@ -105,14 +132,16 @@ def in_place(night: str, experts: np.ndarray, computer: np.ndarray) -> np.ndarra
 
 
 def dreem_scores(folder: Path, part: str) -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    """Night -> stages of the five experts (rows), and of a computer program (SimpleSleepNet, trained on other nights)."""
+    """Night -> stages of the five experts (rows) and of a computer program: SimpleSleepNet, trained on other nights."""
     import json
 
     pack = get(DREEM, folder / "dreem.tar.gz")
     found: dict[str, dict[str, np.ndarray]] = {}
     with tarfile.open(fileobj=io.BytesIO(pack.read_bytes())) as tar:
         for m in tar:
-            hit = re.search(rf"/(scorers/{part}/scorer_(\d)|results/{part}/base_models/SimpleNet)/([^/]+)\.json$", m.name)
+            hit = re.search(
+                rf"/(scorers/{part}/scorer_(\d)|results/{part}/base_models/SimpleNet)/([^/]+)\.json$", m.name
+            )
             if hit:
                 found.setdefault(hit[3], {})[hit[2] or "computer"] = np.array(json.load(tar.extractfile(m)))
     out = {}

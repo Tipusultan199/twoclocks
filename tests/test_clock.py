@@ -19,7 +19,10 @@ def broken(night, d):
 
 
 def error(m, d, seconds, constant=True):
-    """Milliseconds between the map that was found and the true one, every ten seconds. ``constant=False``: without the middle difference."""
+    """Milliseconds between the map that was found and the true one, every ten seconds.
+
+    ``constant=False``: without the middle difference.
+    """
     t = np.arange(20, seconds - 20, 10.0)
     true = d.old_time(t)
     ok = np.isfinite(true)
@@ -108,7 +111,10 @@ def test_simple_methods(night):
     drift = Disturbance(drift=60e-6)
     line = baselines.one_line(broken(night, drift))
     assert line.same and error(line, drift, 4700, constant=False).max() < 1
-    assert np.median(error(baselines.one_shift(broken(night, Disturbance(start=1.5)), 1.5), Disturbance(start=1.5), 4700)) < 1
+    assert (
+        np.median(error(baselines.one_shift(broken(night, Disturbance(start=1.5)), 1.5), Disturbance(start=1.5), 4700))
+        < 1
+    )
     jump = Disturbance(breaks=[(2400.0, 60.3, 60.0)])
     assert np.quantile(error(baselines.one_line(broken(night, jump)), jump, 4700), 0.95) > 50
     assert np.quantile(error(clock.align(broken(night, jump)), jump, 4700), 0.95) < 2

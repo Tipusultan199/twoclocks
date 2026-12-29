@@ -15,11 +15,15 @@ from .edf import Channel
 
 @dataclass
 class Disturbance:
-    """What was done to a device's recording. Old time = the time in the untouched file, new time = the time in the disturbed file."""
+    """What was done to a device's recording.
+
+    Old time = the time in the untouched file, new time = the time in the disturbed file.
+    """
 
     start: float = 0.0  # seconds cut away at the start
     drift: float = 0.0  # seconds per second: the disturbed clock runs faster
-    breaks: list[tuple[float, float, float]] = field(default_factory=list)  # old time, old seconds that are lost, seconds without signal in the new file
+    # old time, old seconds that are lost, seconds without signal in the new file
+    breaks: list[tuple[float, float, float]] = field(default_factory=list)
     says: float = 1.0  # rate in the new header / true rate
 
     def old_time(self, t: np.ndarray) -> np.ndarray:
@@ -35,7 +39,10 @@ class Disturbance:
         return out
 
     def jumps(self) -> list[tuple[float, float]]:
-        """New time (end of the silence) and size of every clock jump: old time by the new line minus old time by the line before."""
+        """New time (end of the silence) and size of every clock jump.
+
+        The size is the old time by the new line minus the old time by the line before.
+        """
         out, old, new = [], self.start, 0.0
         for at, lost, silent in self.breaks:
             new += (at - old) * (1 + self.drift) + silent
@@ -45,13 +52,20 @@ class Disturbance:
 
 
 def draw(rng: np.random.Generator, seconds: float) -> Disturbance:
-    """A random set of clock errors: a start that is up to two hours off, a drift up to 300 ppm, up to three breaks of 20 ms to 60 s."""
-    d = Disturbance(start=float(rng.uniform(0, min(7200, seconds / 3))) if rng.random() < 0.7 else 0.0, drift=float(rng.uniform(-300, 300)) * 1e-6)
+    """A random set of clock errors.
+
+    A start that is up to two hours off, a drift of up to 300 ppm, and up to three breaks of 20 ms to 60 s.
+    """
+    d = Disturbance(
+        start=float(rng.uniform(0, min(7200, seconds / 3))) if rng.random() < 0.7 else 0.0,
+        drift=float(rng.uniform(-300, 300)) * 1e-6,
+    )
     for at in np.sort(rng.uniform(d.start + 1200, max(seconds - 1200, d.start + 1200), rng.integers(0, 4))):
         size = float(np.exp(rng.uniform(np.log(0.02), np.log(60))))
         if d.breaks and at - d.breaks[-1][0] - d.breaks[-1][1] < 1200:
             continue
-        silent = float(rng.uniform(5, 120)) if rng.random() < 0.5 else 0.0  # half of the breaks leave a silent stretch, the others no trace
+        # half of the breaks leave a silent stretch, the others no trace
+        silent = float(rng.uniform(5, 120)) if rng.random() < 0.5 else 0.0
         way = size if silent == 0 or rng.random() < 0.5 or silent < size else -size
         d.breaks.append((float(at), silent + way, silent))
     if rng.random() < 0.25:
@@ -84,7 +98,10 @@ def fault(name: str, check: str):
 def with_device(n: Night, change: Callable[[Channel], Channel], only: str | None = None) -> Night:
     """The night with changed headband channels."""
     parts = {k: change(c) if only in (None, k) else c for k, c in n.channels["device"].items()}
-    return n.copy(channels={**n.channels, "device": parts}, words={k: v for k, v in n.words.items() if k not in parts or only not in (None, k)})
+    return n.copy(
+        channels={**n.channels, "device": parts},
+        words={k: v for k, v in n.words.items() if k not in parts or only not in (None, k)},
+    )
 
 
 class Shorter:
@@ -104,21 +121,29 @@ def _(n, rng, other):
 @fault("name and birth date in the header", "F2")
 def _(n, rng, other):
     side = str(rng.choice(["reference", "device"]))
-    return n.copy(patient={**n.patient, side: str(rng.choice(["Doe_Jane 12-MAR-1961", "sub-1 M 04.11.1970 J. Doe", "DOE, JOHN"]))})
+    return n.copy(
+        patient={**n.patient, side: str(rng.choice(["Doe_Jane 12-MAR-1961", "sub-1 M 04.11.1970 J. Doe", "DOE, JOHN"]))}
+    )
 
 
 @fault("channel missing", "F3")
 def _(n, rng, other):
     name = str(rng.choice(["PSG_F4", "PSG_EMG", "HB_2"]))
     side = "device" if name == "HB_2" else "reference"
-    return n.copy(labels={**n.labels, side: [c for c in n.labels[side] if c != name]}, channels={**n.channels, side: {k: v for k, v in n.channels[side].items() if k != name}})
+    return n.copy(
+        labels={**n.labels, side: [c for c in n.labels[side] if c != name]},
+        channels={**n.channels, side: {k: v for k, v in n.channels[side].items() if k != name}},
+    )
 
 
 @fault("channel has another name", "F3")
 def _(n, rng, other):
     old, new = [("PSG_F3", "F3-M2"), ("PSG_F4", "EEG F4"), ("HB_1", "AF7")][rng.integers(3)]
     side = "device" if old == "HB_1" else "reference"
-    return n.copy(labels={**n.labels, side: [new if c == old else c for c in n.labels[side]]}, channels={**n.channels, side: {k: v for k, v in n.channels[side].items() if k != old}})
+    return n.copy(
+        labels={**n.labels, side: [new if c == old else c for c in n.labels[side]]},
+        channels={**n.channels, side: {k: v for k, v in n.channels[side].items() if k != old}},
+    )
 
 
 @fault("wrong sampling rate in the header", "F4")
@@ -129,20 +154,30 @@ def _(n, rng, other):
 
 @fault("values in millivolts, header says microvolts", "F5")
 def _(n, rng, other):
-    return with_device(n, lambda c: Channel(c.data / 1000, c.rate, c.unit, (c.limits[0] / 1000, c.limits[1] / 1000))).copy(map=n.map, cross=n.cross)
+    return with_device(
+        n, lambda c: Channel(c.data / 1000, c.rate, c.unit, (c.limits[0] / 1000, c.limits[1] / 1000))
+    ).copy(map=n.map, cross=n.cross)
 
 
 @fault("headband of another night", "F6")
 def _(n, rng, other):
     parts = other.channels["device"]
-    return n.copy(channels={**n.channels, "device": parts}, words={**{k: v for k, v in n.words.items() if k not in parts}, **{k: other.words[k] for k in parts if k in other.words}})
+    return n.copy(
+        channels={**n.channels, "device": parts},
+        words={
+            **{k: v for k, v in n.words.items() if k not in parts},
+            **{k: other.words[k] for k in parts if k in other.words},
+        },
+    )
 
 
 @fault("left and right exchanged", "F7")
 def _(n, rng, other):
     a, b = n.spec["pairs"][0][1], n.spec["pairs"][1][1]
     d = n.channels["device"]
-    return n.copy(channels={**n.channels, "device": {**d, a: d[b], b: d[a]}}, words={**n.words, a: n.words[b], b: n.words[a]})
+    return n.copy(
+        channels={**n.channels, "device": {**d, a: d[b], b: d[a]}}, words={**n.words, a: n.words[b], b: n.words[a]}
+    )
 
 
 @fault("one channel upside down", "F8")
@@ -153,7 +188,10 @@ def _(n, rng, other):
 
 
 def some_time(n: Night, rng: np.random.Generator) -> float:
-    """A moment in the middle of the time in which both devices have a usable signal. Where a device is silent, nobody can find a break."""
+    """A moment in the middle of the time in which both devices have a usable signal.
+
+    Where a device is silent, nobody can find a break.
+    """
     c = n.map.curve
     return float(np.quantile(c[c[:, 3] > 0, 0], rng.uniform(0.2, 0.8)))
 
@@ -187,7 +225,11 @@ def _(n, rng, other):
 def _(n, rng, other):
     keep = float(rng.uniform(0.5, 0.875)) * n.spec["limits"]["shortest_night"] * 3600  # agreed are 4 hours
     new = with_device(n, lambda c: Channel(c.data[: int(keep * c.rate)], c.rate, c.unit, c.limits))
-    return new.copy(map=n.map, cross=n.cross, words={k: v[: int(keep / 30)] if k in new.channels["device"] else v for k, v in n.words.items()})
+    return new.copy(
+        map=n.map,
+        cross=n.cross,
+        words={k: v[: int(keep / 30)] if k in new.channels["device"] else v for k, v in n.words.items()},
+    )
 
 
 @fault("last part of the night not scored", "S1")
@@ -228,7 +270,16 @@ def _(n, rng, other):
 def _(n, rng, other):
     name = n.spec["pairs"][rng.integers(2)][1]
     wave = float(rng.uniform(40, 200))
-    return with_device(n, lambda c: Channel(c.data + (wave * np.sin(2 * np.pi * 50 * np.arange(len(c.data)) / c.rate)).astype(np.float32), c.rate, c.unit, c.limits), only=name).copy(map=n.map, cross=n.cross)
+    return with_device(
+        n,
+        lambda c: Channel(
+            c.data + (wave * np.sin(2 * np.pi * 50 * np.arange(len(c.data)) / c.rate)).astype(np.float32),
+            c.rate,
+            c.unit,
+            c.limits,
+        ),
+        only=name,
+    ).copy(map=n.map, cross=n.cross)
 
 
 @fault("typing error in the list of people", "P1")

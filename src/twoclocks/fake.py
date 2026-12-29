@@ -20,7 +20,8 @@ from .faults import Disturbance, disturb
 from .scores import BANDS, EPOCH
 
 RATE = 128  # samples per second
-SIZE = np.array([[12, 6, 14, 4, 7], [16, 10, 6, 4, 5], [32, 12, 6, 9, 4], [65, 14, 6, 6, 3], [15, 10, 5, 3, 4]])  # microvolts, for each stage (row) and band
+# microvolts, for each stage (row) and band
+SIZE = np.array([[12, 6, 14, 4, 7], [16, 10, 6, 4, 5], [32, 12, 6, 9, 4], [65, 14, 6, 6, 3], [15, 10, 5, 3, 4]])
 EYES, CHIN = np.array([60, 25, 10, 12, 70]), np.array([20, 10, 7, 5, 2.5])  # microvolts, for each stage
 RANGE = (-3200.0, 3200.0)
 FIRST = datetime(2030, 1, 7, 22, 30)  # a date in the future, so nobody takes these nights for real ones
@@ -30,7 +31,13 @@ def stages(epochs: int, rng: np.random.Generator) -> np.ndarray:
     """A night in cycles, with short awakenings."""
     out, cycle = [0] * int(rng.integers(8, 20)), 0
     while len(out) < epochs:
-        for stage, low, high in ((1, 2, 8), (2, 12, 35), (3, 8, max(10, 34 - 8 * cycle)), (2, 4, 16), (4, 5 + 3 * cycle, 16 + 6 * cycle)):
+        for stage, low, high in (
+            (1, 2, 8),
+            (2, 12, 35),
+            (3, 8, max(10, 34 - 8 * cycle)),
+            (2, 4, 16),
+            (4, 5 + 3 * cycle, 16 + 6 * cycle),
+        ):
             out += [stage] * int(rng.integers(low, high))
         cycle += 1
     night = np.array(out[:epochs])
@@ -54,7 +61,9 @@ def brain(stage: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     return sum(rhythm(SIZE[stage, k], band, rng) for k, band in enumerate(BANDS))
 
 
-def night(epochs: int, seed: int, headband: Disturbance | None = None) -> tuple[dict[str, dict[str, Channel]], np.ndarray]:
+def night(
+    epochs: int, seed: int, headband: Disturbance | None = None
+) -> tuple[dict[str, dict[str, Channel]], np.ndarray]:
     """Channels of both devices, and the true sleep stages. ``headband`` describes the clock of the second device."""
     rng = np.random.default_rng(seed)
     stage = stages(epochs, rng)
@@ -64,19 +73,38 @@ def night(epochs: int, seed: int, headband: Disturbance | None = None) -> tuple[
     def channel(x: np.ndarray, noise: float) -> Channel:
         return Channel((x + rng.normal(0, noise, len(x))).astype(np.float32), RATE, "uV", RANGE)
 
-    reference = {"PSG_F3": channel(left, 2), "PSG_F4": channel(right, 2), "PSG_C3": channel(0.8 * left, 8), "PSG_C4": channel(0.8 * right, 8)}
-    reference |= {"PSG_EOG": channel(rhythm(EYES[stage], (0.5, 2), rng), 3), "PSG_EMG": channel(rhythm(CHIN[stage], (10, 60), rng), 1)}
+    reference = {
+        "PSG_F3": channel(left, 2),
+        "PSG_F4": channel(right, 2),
+        "PSG_C3": channel(0.8 * left, 8),
+        "PSG_C4": channel(0.8 * right, 8),
+    }
+    reference |= {
+        "PSG_EOG": channel(rhythm(EYES[stage], (0.5, 2), rng), 3),
+        "PSG_EMG": channel(rhythm(CHIN[stage], (10, 60), rng), 1),
+    }
     device = {"HB_1": channel(left, 4), "HB_2": channel(right, 4)}
-    return {"reference": reference, "device": {k: disturb(c, headband) for k, c in device.items()} if headband else device}, stage
+    return {
+        "reference": reference,
+        "device": {k: disturb(c, headband) for k, c in device.items()} if headband else device,
+    }, stage
 
 
-def write(folder: Path, name: str, spec: dict, channels: dict[str, dict[str, Channel]], stage: np.ndarray, start: datetime = FIRST) -> dict[str, Path]:
+def write(
+    folder: Path,
+    name: str,
+    spec: dict,
+    channels: dict[str, dict[str, Channel]],
+    stage: np.ndarray,
+    start: datetime = FIRST,
+) -> dict[str, Path]:
     """The files of one night, with the names of the agreement -> paths."""
     paths = {k: folder / v.format(night=name) for k, v in spec["files"].items()}
     paths["reference"].parent.mkdir(parents=True, exist_ok=True)
     for side, parts in channels.items():
         edf.write(paths[side], edf.Recording(parts, start))
-    for path in (paths["scores"], Path(str(paths["scores"]).replace("acq-psg", "acq-headband"))):  # the second file is only used by the study
+    # the second file is only used by the study
+    for path in (paths["scores"], Path(str(paths["scores"]).replace("acq-psg", "acq-headband"))):
         with path.open("w", newline="", encoding="utf-8") as f:
             table = csv.writer(f, delimiter="\t")
             table.writerow(["onset", "duration", spec["scores"]["column"], "stage_ai"])
@@ -86,18 +114,37 @@ def write(folder: Path, name: str, spec: dict, channels: dict[str, dict[str, Cha
 
 def agreement(spec: dict) -> dict:
     """The agreement for real nights, changed to the shorter made-up ones."""
-    sides = {k: {**spec[k], "rate": RATE, "device": f"made-up {what}"} for k, what in (("reference", "sleep lab"), ("device", "headband"))}
-    return {**spec, "name": "Demo with made-up nights", "purpose": "Twelve made-up nights, nine of them with a mistake that happens in real studies.", "planned": 20, **sides, "limits": {**spec["limits"], "shortest_night": 1.5}}
+    sides = {
+        k: {**spec[k], "rate": RATE, "device": f"made-up {what}"}
+        for k, what in (("reference", "sleep lab"), ("device", "headband"))
+    }
+    return {
+        **spec,
+        "name": "Demo with made-up nights",
+        "purpose": "Twelve made-up nights, nine of them with a mistake that happens in real studies.",
+        "planned": 20,
+        **sides,
+        "limits": {**spec["limits"], "shortest_night": 1.5},
+    }
 
 
 def site(folder: Path, spec: dict, epochs: int = 240, seed: int = 7) -> dict[str, str]:
     """A delivery of twelve made-up nights -> what is special about each of them. ``spec`` comes from ``agreement``."""
     rng = np.random.default_rng(seed)
     story = {
-        "night-01": "", "night-02": "", "night-03": "headband silent for 80 s, its clock is 180 ms off after that", "night-04": "left and right exchanged",
-        "night-05": "", "night-06": "125 samples per second, but the header says 128", "night-07": "upload broke off", "night-08": "a name in the header",
-        "night-09": "electrode falls off", "night-10": "scores 5 epochs late", "night-11": "headband of another night", "night-12": "night-02 delivered again",
-    }  # fmt: skip
+        "night-01": "",
+        "night-02": "",
+        "night-03": "headband silent for 80 s, its clock is 180 ms off after that",
+        "night-04": "left and right exchanged",
+        "night-05": "",
+        "night-06": "125 samples per second, but the header says 128",
+        "night-07": "upload broke off",
+        "night-08": "a name in the header",
+        "night-09": "electrode falls off",
+        "night-10": "scores 5 epochs late",
+        "night-11": "headband of another night",
+        "night-12": "night-02 delivered again",
+    }
     clocks = [Disturbance(drift=float(d) * 1e-6) for d in rng.uniform(-40, 40, len(story))]
     starts = [FIRST + timedelta(days=i, minutes=int(m)) for i, m in enumerate(rng.integers(-60, 60, len(story)))]
 

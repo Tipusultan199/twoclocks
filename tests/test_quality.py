@@ -18,7 +18,10 @@ def test_every_word():
     parts[5] += 60 * np.sin(2 * np.pi * 50 * t)
     parts[6] = rng.normal(0, 60, n)  # an electrode in the air
     words = quality.judge(Channel(parts.ravel().astype(np.float32), rate, "uV", (-800.0, 800.0)))
-    assert [quality.WORDS[w] for w in words] == ["good", "silent", "clipped", "too weak", "too strong", "mains hum", "noisy"]
+    assert (
+        [quality.WORDS[w] for w in words]
+        == ["good", "silent", "clipped", "too weak", "too strong", "mains hum", "noisy"]
+    )
 
 
 def test_holes_count_as_silent_and_all_stages_are_good():

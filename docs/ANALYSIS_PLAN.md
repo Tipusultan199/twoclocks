@@ -126,3 +126,5 @@ Both changed a "not met" into a "met", so here is exactly what happened. The met
 
 - The check **F5** (unit of the signals) gave a wrong hint in five nights, in which one electrode had no contact: such a signal is a thousand times too small, too. Now F5 speaks only if all compared channels of a device have the wrong size.
   [RESULTS.md](RESULTS.md) shows the older version. With the new one, the hint is gone in all five nights, and the built-in mistake is still found in all 96.
+- The code was brought into a form that is easier to read (shorter lines). To be sure that nothing else changed, eight test nights were computed again from the raw files, with all questions.
+  Every number is identical to the stored answer, except for F5 in sub-38 as described above.

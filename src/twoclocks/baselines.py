@@ -8,8 +8,12 @@ from scipy import signal
 from .clock import Alignment, Channel, Long, Piece
 
 
-def windows(pairs: list[tuple[Channel, Channel]], rough: float, band=(0.5, 15.0), long=300.0, step=60.0, reach=60.0) -> np.ndarray:
-    """Shift and similarity of long windows in the middle 80 % of the night -> rows: device time (start), shift, similarity."""
+def windows(
+    pairs: list[tuple[Channel, Channel]], rough: float, band=(0.5, 15.0), long=300.0, step=60.0, reach=60.0
+) -> np.ndarray:
+    """Shift and similarity of long windows in the middle 80 % of the night
+    -> rows: device time (start), shift, similarity.
+    """
     out = []
     for ref, dev in pairs:
         rate = dev.rate
@@ -32,11 +36,12 @@ def windows(pairs: list[tuple[Channel, Channel]], rough: float, band=(0.5, 15.0)
 
 
 def one_line(pairs: list[tuple[Channel, Channel]], rough: float = 0.0) -> Alignment:
-    """The method of Luna's INSERT command with its default settings: one straight line through 5-minute windows (0.5 to 15 Hz).
+    """The method of Luna's INSERT command with its default settings: one straight line through windows of 5 minutes.
 
-    Written again from its source (remnrem/luna-base, edf/insert.cpp, commit ac419d9): windows with similarity below 0.3 are left out,
-    then windows further than 3 standard deviations from the line, two times. As in the original, the time of a window is its start.
-    This adds a constant (half a window times the drift), so the study compares all methods without their constant.
+    Written again from its source (remnrem/luna-base, edf/insert.cpp, commit ac419d9). The signals are compared from 0.5
+    to 15 Hz. Windows with a similarity below 0.3 are left out, then windows further than 3 standard deviations from the
+    line, two times. As in the original, the time of a window is its start. This adds a constant (half a window times
+    the drift), so the study compares all methods without their constant.
     """
     t, y, r = windows(pairs, rough).T
     keep = r >= 0.3

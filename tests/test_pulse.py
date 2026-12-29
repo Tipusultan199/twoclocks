@@ -45,4 +45,7 @@ def test_a_clock_jump_shows_in_the_pulse(jump, sign):
 
 
 def test_devices_without_a_pulse_sensor(site, spec):
-    assert pulse.witness(site[0], spec, {"night": "night-01", "map": {"jumps": []}, "hours": 2.0}) == {"night": "night-01", "pulse": False}
+    assert pulse.witness(site[0], spec, {"night": "night-01", "map": {"jumps": []}, "hours": 2.0}) == {
+        "night": "night-01",
+        "pulse": False,
+    }

@@ -1,4 +1,7 @@
-"""Scoring tasks: who scores which night, without knowing whose night it is. And the way back, from the answers to one table."""
+"""Scoring tasks: who scores which night, without knowing whose night it is.
+
+And the way back, from the answers to one table.
+"""
 
 from __future__ import annotations
 
@@ -38,12 +41,13 @@ def assign(nights: list[str], experts: list[str], repeat: int = 25, seed: int = 
 
 
 def hand_out(folder: Path, spec: dict, rows: list[dict[str, str]], out: Path) -> None:
-    """A folder for every expert: recordings of the sleep lab under their codes, each with an empty table for the stages.
+    """A folder for every expert: recordings of the sleep lab under codes, each with an empty table for the stages.
 
-    The files hold no name, no date and nothing from the headband. The time of day stays, because it helps with the scoring.
+    The files hold no name, no date and nothing from the headband. The time of day stays, because it helps to score.
     """
     out.mkdir(parents=True, exist_ok=True)
-    with (out / KEY).open("x", newline="", encoding="utf-8") as f:  # an existing key is never overwritten: without it, all answers would be lost
+    # an existing key is never overwritten: without it, all answers would be lost
+    with (out / KEY).open("x", newline="", encoding="utf-8") as f:
         table = csv.DictWriter(f, ["task", "expert", "night", "kind"])
         table.writeheader()
         table.writerows(rows)
@@ -53,11 +57,16 @@ def hand_out(folder: Path, spec: dict, rows: list[dict[str, str]], out: Path) ->
         place.mkdir(exist_ok=True)
         edf.write(place / f"{r['task']}.edf", rec)
         with (place / f"{r['task']}.csv").open("w", newline="", encoding="utf-8") as f:
-            csv.writer(f).writerows([("epoch", "stage"), *((i + 1, "") for i in range(int(rec.seconds // spec["scores"]["epoch"])))])
+            csv.writer(f).writerows(
+                [("epoch", "stage"), *((i + 1, "") for i in range(int(rec.seconds // spec["scores"]["epoch"])))]
+            )
 
 
 def collect(out: Path) -> tuple[NIGHTS, dict[str, tuple[int, int]]]:
-    """Answers under the real names of the nights (night -> expert -> stages), and for every expert: finished tasks, all tasks."""
+    """Answers under the real names of the nights.
+
+    -> stages by night and expert; finished tasks and all tasks by expert.
+    """
     nights: NIGHTS = {}
     progress: dict[str, tuple[int, int]] = {}
     with (out / KEY).open(newline="", encoding="utf-8") as f:
