@@ -32,6 +32,12 @@ def test_one_night_answers_every_question(run):
     assert n["q7"]["repaired"]["spindle band"]["median"] > 0.9 > n["q7"]["as published"]["spindle band"]["median"]
 
 
+def test_a_folder_without_nights_is_explained(tmp_path):
+    with pytest.raises(SystemExit, match="runs/main/test"):
+        report.write(tmp_path, tmp_path / "docs")
+    assert not (tmp_path / "docs").exists()
+
+
 def test_the_report(run, tmp_path):
     for p in run.glob("night-*"):  # the report expects the names of BOAS
         (tmp_path / p.name.replace("night-0", "sub-")).write_bytes(p.read_bytes().replace(b'"night": "night-0', b'"night": "sub-') if p.suffix == ".json" else p.read_bytes())

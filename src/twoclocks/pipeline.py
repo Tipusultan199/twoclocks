@@ -9,7 +9,7 @@ import multiprocessing
 import shutil
 import subprocess
 from concurrent.futures import ProcessPoolExecutor
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -141,7 +141,7 @@ def curate(folder: Path, spec_path: Path, names: list[str], out: Path, workers: 
     spec, out = delivery.load_spec(spec_path), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     names = names or all_names(folder, spec)
-    stamp = {"code": code_version(), "spec": spec["version"], "spec file": hashlib.sha256(Path(spec_path).read_bytes()).hexdigest()[:16], "time": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    stamp = {"code": code_version(), "spec": spec["version"], "spec file": hashlib.sha256(Path(spec_path).read_bytes()).hexdigest()[:16], "time": datetime.now(UTC).isoformat(timespec="seconds")}
     rows, known = [], {}
     with ProcessPoolExecutor(workers, multiprocessing.get_context("spawn")) as pool:
         for r in pool.map(one, [Path(folder)] * len(names), names, [spec] * len(names), [out] * len(names)):

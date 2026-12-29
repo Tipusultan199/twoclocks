@@ -209,9 +209,9 @@ def pulse(p: dict, folder: Path) -> None:
     ax.set_ylim(low, high)
     ax.set_xlabel("jump in the EEG")
     ax.set_ylabel("jump in the pulse")
-    ax.text(low + 0.525 * (high - low), low + 0.555 * (high - low), "on this line: same size in both", fontsize=8.5, color=MUTED, ha="right", va="bottom")
+    ax.text(low + 0.525 * (high - low), low + 0.555 * (high - low), "on this line: same size in both", fontsize=8.5, color=MUTED, ha="right", va="bottom", bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
     if p["slipped"]:
-        ax.text(0.985, 0.05, f"not shown: {len(p['slipped'])} place where the search took the next heart beat ({', '.join(j['night'] for j in p['slipped'])})", transform=ax.transAxes, ha="right", fontsize=8.5, color=MUTED)
+        ax.text(0.985, 0.05, f"not shown: {len(p['slipped'])} place where the search took the next heart beat ({', '.join(j['night'] for j in p['slipped'])})", transform=ax.transAxes, ha="right", fontsize=8.5, color=MUTED, bbox={"facecolor": "white", "edgecolor": "none", "pad": 2})
     save(fig, folder, "pulse")
 
 

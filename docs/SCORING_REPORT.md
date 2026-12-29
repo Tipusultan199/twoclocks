@@ -1,4 +1,4 @@
-# Scoring report: public Dreem scores (DODO)
+# Scoring report: public Dreem scores (DOD-O, patients)
 
 <!-- Written by `twoclocks scorers`. -->
 

@@ -54,10 +54,10 @@ def summary(n: dict) -> str:
     ]
     if "q4" in n:
         q4 = n["q4"]
-        rows.append(("Four other devices, ECG instead of EEG", "files without a common start time, some with a wrong sampling rate in the header", f"**{q4['aligned']} of {len(q4['pairs'])}** aligned without help, at most {q4['largest q95']:.1f} ms away from the authors' hand-checked alignment"))
+        rows.append(("Four other devices, ECG instead of EEG", "files without a common start time, some with a wrong sampling rate in the header", f"**{q4['aligned']} of {len(q4['pairs'])}** aligned without help, at most {q4['largest q95']:.1f} ms away from the authors' own alignment"))
     rows.append(("Mistakes in deliveries", f"{len(kinds)} kinds, from a broken upload to exchanged electrodes", f"each kind found in **{min(kinds):.0%} to {max(kinds):.0%}** of the nights"))
     rows.append(("Bad signals, judged by the headband alone", "truth: does the sleep lab see the same signal?", f"**{q6['found of bad']:.0%}** found, {q6['called bad of good']:.1%} false alarms"))
-    rows.append(("Similarity of both devices in the band of sleep spindles", f"{spindle['as published']:.2f} in the published files", f"**{spindle['repaired']:.2f}** after the repair"))
+    rows.append(("Similarity of both devices in the band of sleep spindles", f"{spindle['as published']:.2f} in the published files".replace("-", "−"), f"**{spindle['repaired']:.2f}** after the repair"))
     if "q8" in n:
         b = n["q8"]["table"]
         a, c = b["two experts, a third decides"], b["one expert, second look where the computer disagrees"]
@@ -114,7 +114,7 @@ def results(n: dict, rehearsal: bool = False) -> str:
 
     if "q4" in n:
         q4 = n["q4"]
-        out += ["## Q4. Other devices, another signal", "", f"ECG of four devices from {len({p['person'] for p in q4['pairs']})} people. {q4['aligned']} of {len(q4['pairs'])} pairs were aligned without any time stamp. Compared with the alignment that the authors made and checked by hand:", "", "| person | device | true rate / rate in the header | drift (ppm) | constant (ms) | 95 % of the recording (ms) |", "|---|---|---|---|---|---|"]
+        out += ["## Q4. Other devices, another signal", "", f"ECG of four devices from {len({p['person'] for p in q4['pairs']})} people. {q4['aligned']} of {len(q4['pairs'])} pairs were aligned without any time stamp. Compared with the alignment that the authors made and published:", "", "| person | device | true rate / rate in the header | drift (ppm) | constant (ms) | 95 % of the recording (ms) |", "|---|---|---|---|---|---|"]
         for p in q4["pairs"]:
             if p["same"] and p["expert"]:
                 e = p["against expert"]

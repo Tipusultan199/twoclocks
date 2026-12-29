@@ -19,7 +19,9 @@ TwoClocks is the step between the upload of a site and the data set of an algori
 
 ## Results
 
-Questions, limits and success criteria were [fixed in a plan](docs/ANALYSIS_PLAN.md) before the test recordings were opened. Then every test night was processed once.
+Questions, limits and success criteria were [fixed in a plan](docs/ANALYSIS_PLAN.md) before the test recordings were opened. **10 of 12 criteria were met.**
+The two others: the headband alone notices 72 % of its bad signals (the goal was 80 %), and the example of a device validation fails for deep sleep (N3).
+Two numbers had to be calculated again because of a mistake in the evaluation; the plan shows [what was wrong and both results](docs/ANALYSIS_PLAN.md#after-the-results-were-opened-two-mistakes-in-the-evaluation).
 
 <!-- results: written by `twoclocks report` -->
 | | the files as published, or the task | TwoClocks |
@@ -27,14 +29,17 @@ Questions, limits and success criteria were [fixed in a plan](docs/ANALYSIS_PLAN
 | Two recordings of the same night with the same start time | In a typical night (median), the clocks are up to **77 ms** apart for 95 % of the time. In 22 of 96 nights a clock jumps | **2.1 ms**, and 10 ms or better in 92 of 96 nights (one straight line: 68) |
 | Clock errors that I built in | 132 breaks of 20 ms to 60 s, drift, wrong sampling rates | **128 of 132** breaks found, 2 false alarms in 95 nights |
 | Recordings of different nights | 288 wrong pairs, 34 of them from the same person | **0** accepted |
-| Four other devices, ECG instead of EEG | files without a common start time, some with a wrong sampling rate in the header | **27 of 27** aligned without help, at most 3.4 ms away from the authors' hand-checked alignment |
+| Four other devices, ECG instead of EEG | files without a common start time, some with a wrong sampling rate in the header | **27 of 27** aligned without help, at most 3.4 ms away from the authors' own alignment |
 | Mistakes in deliveries | 21 kinds, from a broken upload to exchanged electrodes | each kind found in **97% to 100%** of the nights |
 | Bad signals, judged by the headband alone | truth: does the sleep lab see the same signal? | **72%** found, 0.6% false alarms |
-| Similarity of both devices in the band of sleep spindles | -0.01 in the published files | **0.85** after the repair |
+| Similarity of both devices in the band of sleep spindles | −0.01 in the published files | **0.85** after the repair |
 | Money for expert scoring | two experts and a third: kappa 0.70 for 2.2 scored epochs per epoch | kappa **0.72** for **1.2**: a second expert only where a computer disagrees |
 <!-- end of results -->
 
-All numbers, also the criteria that were not met: [docs/RESULTS.md](docs/RESULTS.md). What the checks found in the public data: [docs/FINDINGS.md](docs/FINDINGS.md).
+All numbers are in [docs/RESULTS.md](docs/RESULTS.md).
+
+**A finding for everybody who uses these data:** the sleep lab's recordings have 28 pauses of more than a minute, and at every one of them the clock jumps by 81 to 305 milliseconds. The files show the pause, but not the jump.
+More about this, about exchanged electrodes, and about messages that were wrong: [docs/FINDINGS.md](docs/FINDINGS.md). The corrections for all 128 nights are a small table: [corrections/](corrections/).
 
 ![What each method leaves](docs/figures/errors.png)
 
@@ -67,8 +72,14 @@ With your own two recordings (EDF), name one or more pairs of channels that see 
 twoclocks align lab.edf headband.edf --pair "F3" "HB_1" --pair "F4" "HB_2" --save headband_on_lab_clock.edf
 ```
 
+For the night in the picture above, it prints:
+
 ```text
-EXAMPLE
+Same recording: 95 of 96 pieces of the device were found at matching places of the reference.
+The device started 0.034 s before the reference.
+The device's clock runs 3.7 ppm slow: 121 ms over the whole recording.
+Jump at 7.31 h: -196 ms (the reference was silent for 123 s).
+93% of the recording could be compared; single half-minute windows scatter by 0.5 ms.
 ```
 
 Or in Python:
@@ -103,7 +114,7 @@ The study needs [BOAS](https://openneuro.org/datasets/ds005555) (about 36 GB for
 |---|---|
 | [METHODS.md](docs/METHODS.md) | how it works, and the reason for each decision |
 | [ANALYSIS_PLAN.md](docs/ANALYSIS_PLAN.md) → [RESULTS.md](docs/RESULTS.md) | ten questions with criteria, and the answers |
-| [FINDINGS.md](docs/FINDINGS.md) | clock jumps, exchanged electrodes and late scores in public data |
+| [FINDINGS.md](docs/FINDINGS.md) | what the checks found in the public data, and where they were wrong |
 | [TRANSFER_SPEC.md](docs/TRANSFER_SPEC.md) | what a site has to send; written from the same file that the checks read |
 | [SCORING_GUIDE.md](docs/SCORING_GUIDE.md), [SCORING_REPORT.md](docs/SCORING_REPORT.md) | training text for experts with limits for acceptance, and a report on their agreement |
 | [VALIDATION.md](docs/VALIDATION.md) | example of a device validation with criteria that were fixed first |

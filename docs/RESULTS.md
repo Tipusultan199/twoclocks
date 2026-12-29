@@ -100,7 +100,7 @@ Missed: +14976 ms, -62 ms, +68 ms, +82 ms.
 
 ## Q4. Other devices, another signal
 
-ECG of four devices from 9 people. 27 of 27 pairs were aligned without any time stamp. Compared with the alignment that the authors made and checked by hand:
+ECG of four devices from 9 people. 27 of 27 pairs were aligned without any time stamp. Compared with the alignment that the authors made and published:
 
 | person | device | true rate / rate in the header | drift (ppm) | constant (ms) | 95 % of the recording (ms) |
 |---|---|---|---|---|---|

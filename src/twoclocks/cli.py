@@ -108,7 +108,7 @@ def main(argv: list[str] | None = None) -> None:
 
         if a.dreem:
             nights = {n[:8]: {f"expert {k + 1}": v for k, v in enumerate(y)} for n, (y, _) in sources.dreem_scores(a.data / "dreem", a.dreem).items()}
-            title, about = f"public Dreem scores ({a.dreem.upper()})", ["An example of the report that keeps a scoring program honest. Data: [Dreem scores](https://github.com/Dreem-Organization/dreem-learning-evaluation) (MIT licence).", "It says nothing about the quality of these experts: they did not score by the rules of my guide, and nobody corrected them."]
+            title, about = f"public Dreem scores ({'DOD-H, healthy people' if a.dreem == 'dodh' else 'DOD-O, patients'})", ["An example of the report that keeps a scoring program honest. Data: [Dreem scores](https://github.com/Dreem-Organization/dreem-learning-evaluation) (MIT licence).", "It says nothing about the quality of these experts: they did not score by the rules of my guide, and nobody corrected them."]
         elif a.table and a.table.is_dir():
             nights, progress = tasks.collect(a.table)
             title, about = a.table.name, ["Finished tasks: " + ", ".join(f"{k} {done} of {every}" for k, (done, every) in progress.items()) + "."]

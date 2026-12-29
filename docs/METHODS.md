@@ -39,6 +39,7 @@ A constant difference of about a millisecond between two electrodes cannot be to
 - **Left and right.** Each headband electrode should be more similar to the lab's electrode on the same side. If the crossed pairs fit better, somebody exchanged the electrodes.
   The lab's own neighbours (F3 with C3, F4 with C4) then show which of the two devices is wrong. TwoClocks asks; it never exchanges channels on its own.
 - **Bad signal.** Six simple rules for every 30 seconds, from the signal of this channel alone, so a site can use them while the person is still there ([quality.py](../src/twoclocks/quality.py)).
+  They do not notice everything: a loose reference electrode changes all channels of a device in the same way, and one channel alone looks fine ([FINDINGS.md](FINDINGS.md#bad-signals-that-the-headband-did-not-notice)).
 - **Scores at the right place.** The power of the signals in five frequency bands changes with the sleep stage. The score file is moved step by step along the night.
   Only at the right place every short awakening fits, so only the right place gives a sharp peak ([scores.py](../src/twoclocks/scores.py)). This works without a trained model and for any coding of the stages.
 
@@ -58,6 +59,7 @@ Another study with other devices needs another agreement file, not other code: c
 
 Experts disagree in about one of five epochs. The usual answer is three experts for everything. TwoClocks asks a second expert only where a computer program disagrees with the first.
 The final stage always comes from a human: the second expert's stage is used only if the computer supports it, otherwise the first one stays.
+In the study this was better than three experts for everything, at 40 % of the cost ([RESULTS.md](RESULTS.md#q8-how-should-a-budget-for-scoring-be-spent)). The program had learned from other nights of the same experts, so a new study has to check this first.
 
 ## How the numbers are made
 

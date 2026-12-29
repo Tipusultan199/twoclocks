@@ -180,6 +180,8 @@ def pulse(rows: list[dict]) -> dict:
 
 def numbers(run: Path) -> dict:
     nights, people, dreem = load(run)
+    if not nights:
+        raise SystemExit(f"There are no nights in {run}. Please run `twoclocks study` first, or name the folder that holds its answers, for example --run runs/main/test.")
     out = {"q1": q1(nights), "q2": q2(nights), "q3": q3(nights), "q5": q5(nights), "q6": q6(nights), "q7": q7(nights, run), "q10": validate.summary(nights), "about": json.loads((run / "about.json").read_text(encoding="utf-8")) if (run / "about.json").exists() else {}, "hours": float(sum(n["hours"] for n in nights)), "seconds per night": float(np.mean([n["seconds"] for n in nights]))}
     if people:
         out["q4"] = q4(people)
@@ -194,8 +196,8 @@ def write(run: Path, out: Path) -> None:
     """docs/RESULTS.md, docs/results.json, docs/VALIDATION.md and the figures."""
     from . import figures, words
 
-    out.mkdir(parents=True, exist_ok=True)
     n = numbers(run)
+    out.mkdir(parents=True, exist_ok=True)
     (out / "results.json").write_text(json.dumps(n, indent=1, default=float), encoding="utf-8", newline="\n")
     (out / "RESULTS.md").write_text(words.results(n, run.name == "design"), encoding="utf-8", newline="\n")
     (out / "VALIDATION.md").write_text(validate.document(n["q10"]), encoding="utf-8", newline="\n")
