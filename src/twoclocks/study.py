@@ -61,7 +61,7 @@ def q2_known(n: Night, sides: list[Alignment], rng: np.random.Generator) -> dict
         return {}
     t_old = used(test)[0]
     out: dict = {"start": d.start, "drift": d.drift * 1e6, "says": d.says}
-    natural = [j.at for j in n.map.jumps] if n.map else []
+    natural = [(j.at - j.silent, j.at) for j in n.map.jumps] if n.map else []  # pauses with a jump that this night had before
     for name, f in {"TwoClocks": lambda p: clock.align(p), **{k: (lambda p, g=g: g(p, d.start)) for k, g in METHODS.items()}}.items():
         m = f([(ref, broken)])
         if not m.same:
@@ -84,7 +84,7 @@ def q2_known(n: Night, sides: list[Alignment], rng: np.random.Generator) -> dict
                 hit = next((j for j in m.jumps if abs(j.at - at) < 30 and abs(j.size - size) < 0.010), None)
                 row["jumps"].append({"size": size, "silent": d.breaks[i][2], "visible": bool(min(before, after) >= 150), "found": hit is not None, "late": hit.at - at if hit else None, "wrong": hit.size - size if hit else None})
             old_of = lambda j: float(d.old_time(np.array([j.at - j.silent - 1.0]))[0])  # noqa: E731
-            row["false"] = [j.size for j in m.jumps if all(abs(j.at - at) >= 60 for at, _ in real) and not any(abs(old_of(j) - k) < 300 for k in natural)]
+            row["false"] = [j.size for j in m.jumps if all(abs(j.at - at) >= 60 for at, _ in real) and not any(begin - 300 < old_of(j) < end + 300 for begin, end in natural)]
         out[name] = row
     return out
 

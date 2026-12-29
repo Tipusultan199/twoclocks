@@ -37,6 +37,20 @@ def test_the_moved_file_is_found(nights):
     assert "6 epochs too late" in scorers.document(scorers.compare(nights), "test")
 
 
+def test_the_entry_test_lets_experts_in_and_keeps_guesses_out(nights):
+    rng = np.random.default_rng(2)
+    many = {}
+    for k in range(12):
+        truth = np.repeat(rng.integers(0, 5, 160), rng.integers(2, 16, 160))[:800]
+        many[f"night-{k}"] = {f"expert {e}": np.where(rng.random(800) < 0.2, rng.integers(0, 5, 800), truth) for e in range(1, 6)}
+    test = scorers.entry(many, guess=0.4)
+    assert test["mean kappa of 0.65"] == (1, 0) and scorers.choose(test) in scorers.MEANS
+    means = [test[rule] for rule in scorers.MEANS]
+    assert all(a[k] >= b[k] for a, b in zip(means, means[1:], strict=False) for k in (0, 1)), "a stricter rule never lets more people in"
+    assert f"Our rule for this group is a {scorers.choose(test)}" in scorers.document(scorers.compare(many), "test", (), test)
+    assert scorers.entry(nights) == {}, "six nights are too few"
+
+
 def test_agreement_by_hand():
     a, b = np.array([0, 0, 1, 1, 2, 2, 3, 3, 4, 4]), np.array([0, 0, 1, 2, 2, 2, 3, 3, 4, 4])
     r = scorers.compare({"n": {"x": a, "y": b}})

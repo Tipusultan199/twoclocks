@@ -9,7 +9,7 @@ import pytest
 import yaml
 from conftest import ROOT
 
-from twoclocks import faults, report, sources, study, validate, words
+from twoclocks import clock, delivery, fake, faults, report, sources, study, validate, words
 
 
 @pytest.fixture(scope="module")
@@ -39,7 +39,7 @@ def test_the_report(run, tmp_path):
     (tmp_path / "pulse.json").write_text(json.dumps([{"night": "sub-1", "pulse": False}, {"night": "sub-3", "pulse": True, "jumps": [{"at": 1, "eeg": 180.0, "pulse": {"ms": 170.0, "windows": [20, 20]}}], "quiet": {"ms": -4.0, "windows": [20, 20]}}]), encoding="utf-8")
     report.write(tmp_path, tmp_path / "docs")
     text = (tmp_path / "docs" / "RESULTS.md").read_text(encoding="utf-8")
-    assert "For 1 of the 1 jumps" in text and "differs by 10 ms" in text
+    assert "For 1 of the 1 jumps" in text and "differs by 10 ms" in text and "neighbouring heart beat" not in text and "Corrected" not in text
     assert all(f"## Q{k}." in text for k in (1, 2, 3, 5, 6, 7, 10)) and "nan" not in text.lower()
     readme = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert readme.startswith("before\n") and readme.endswith("\nafter\n") and "old" not in readme and "TwoClocks" in readme
@@ -104,6 +104,29 @@ def test_five_experts(tmp_path):
     assert out["nights"] == 8 and out["odd files"] == [] and b["moved"] == [8, 8] and b["other night"] == [8, 8]
     assert table["one expert"]["kappa"] < table["one expert, second look where the computer disagrees"]["kappa"]
     assert 1 < table["one expert, second look where the computer disagrees"]["cost"] < 1.5 < table["two experts, a third decides"]["cost"]
+
+
+def test_the_program_starts_where_all_experts_have_scored():
+    experts = np.full((5, 100), 2)
+    experts[0, :7], experts[3, :12], experts[2, 95:] = -1, -1, -1  # all five have scored epochs 12 to 94
+    program = np.arange(83) % 5
+    placed = sources.in_place("a night", experts, program)
+    assert np.array_equal(placed[12:95], program) and (placed[:12] == -1).all() and (placed[95:] == -1).all()
+    whole = np.arange(100) % 5
+    assert np.array_equal(sources.in_place("a night", experts, whole)[12:95], whole[12:95])
+    with pytest.raises(ValueError, match="82 epochs"):
+        sources.in_place("a night", experts, program[:-1])
+
+
+def test_a_long_pause_that_the_night_had_before_is_no_false_jump(spec, tmp_path):
+    """The headband was silent for 400 s, and its clock jumped. The known errors come on top of that."""
+    parts, stage = fake.night(240, 77, faults.Disturbance(drift=15e-6, breaks=[(3300.0, 400.15, 400.0)]))
+    fake.write(tmp_path, "night-01", spec, parts, stage)
+    (tmp_path / spec["files"]["people"]).write_text("participant_id\tpid\tsex\tage\nnight-01\t1\tF\t30\n", encoding="utf-8")
+    n = delivery.measure(delivery.read_night(tmp_path, "night-01", spec))
+    assert [j.size for j in n.map.jumps] == [pytest.approx(0.156, abs=0.002)] and n.map.jumps[0].silent > 390
+    known = study.q2_known(n, [clock.align([p], (n.map.ratio,)) for p in n.pairs], np.random.default_rng(5))["TwoClocks"]
+    assert known["q95"] < 2 and known["false"] == []
 
 
 def test_design_and_test_do_not_share_people(tmp_path):

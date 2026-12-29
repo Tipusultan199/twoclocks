@@ -118,7 +118,7 @@ def main(argv: list[str] | None = None) -> None:
             parser.error("give a table or a folder with tasks, or --dreem dodh")
         print(*about, sep="\n")
         try:
-            a.out.write_text(scorers.document(scorers.compare(nights), title, about), encoding="utf-8", newline="\n")
+            a.out.write_text(scorers.document(scorers.compare(nights), title, about, scorers.entry(nights)), encoding="utf-8", newline="\n")
         except ValueError as problem:
             parser.exit(1, f"No report: {problem}.\n")
         print(f"Written: {a.out}")

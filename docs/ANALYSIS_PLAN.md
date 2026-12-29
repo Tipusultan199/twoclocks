@@ -94,10 +94,35 @@ N1 is reported without a criterion, because human experts do not agree on it eit
 
 ## Changes after the plan
 
-No question, limit or criterion was changed, and no night was processed twice. Added while the test nights were being processed, before their results were opened:
+No question, limit or criterion was changed.
+
+### Before the results were opened
+
+Added while the test nights were being processed:
 
 - **the pulse as an independent witness** (end of Q1 in [RESULTS.md](RESULTS.md)). Both devices have a pulse sensor that uses light. If a clock really jumps, the pulse waves must jump, too.
   The settings in [pulse.py](../src/twoclocks/pulse.py) come from the design nights. It has no criterion; every jump that can be tested is shown.
 - the table "How many people would the next study need?" in [VALIDATION.md](VALIDATION.md). It has no criterion.
 - the report about single experts, [SCORING_REPORT.md](SCORING_REPORT.md). It uses the same scores as Q8 and Q9 and has no criterion.
 - the order of the bytes in the names of recordings (UUIDs) in the Onda tables was corrected, so Julia reads the same names. This has nothing to do with the study.
+
+### After the results were opened: two mistakes in the evaluation
+
+Both changed a "not met" into a "met", so here is exactly what happened. The methods were not touched.
+
+| | first result | corrected result |
+|---|---|---|
+| Q2, false jumps | 7 in 95 nights (not met) | 2 in 95 nights (met) |
+| Q8, difference to two experts and a third | -0.025 (-0.033 to -0.017), cost 1.60 (not met) | +0.022 (+0.016 to +0.028), cost 1.19 (met) |
+
+- **Q2.** The plan says that a jump which the untouched night already had is not a false one. The program compared the *start* of a pause with the *end* of the same pause and allowed five minutes.
+  So five real jumps at longer pauses were counted as false (sub-28, sub-42, sub-43, sub-47, sub-50). They are in the table of real jumps in Q1, where both sides of the head show them.
+  Q2 was computed again for all nights with the same random numbers; every other value is identical to the first run. The two that remain are true mistakes: breaks that were found with the right size, but at the wrong place.
+- **Q8.** The authors' computer program starts at the first epoch that all five experts have scored (a rule in their `evaluation.py`). I had put its stages at the start of the experts' files.
+  The computer alone had a kappa of 0.08, which cannot be right for a published program, so I looked again. With the rule, the length of the program's file fits in all 55 nights,
+  and in each of them the best agreement between program and experts is exactly at the place that the rule gives. The computer alone then has 0.71. Q9 does not use the computer's stages, so its first result stands.
+
+### Changed after the study
+
+- The check **F5** (unit of the signals) gave a wrong hint in five nights, in which one electrode had no contact: such a signal is a thousand times too small, too. Now F5 speaks only if all compared channels of a device have the wrong size.
+  [RESULTS.md](RESULTS.md) shows the older version. With the new one, the hint is gone in all five nights, and the built-in mistake is still found in all 96.

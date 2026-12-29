@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from twoclocks import delivery, faults
+from twoclocks import delivery, edf, faults
 
 
 def checks(findings):
@@ -50,6 +50,12 @@ def test_the_name_of_the_channel_that_was_probably_meant(good):
     parts = {**good.channels, "device": {"HB_2": good.channels["device"]["HB_2"]}}
     found = delivery.inspect(good.copy(labels=labels, channels=parts))
     assert "Is it the one called HB-1?" in found[0].what
+
+
+def test_one_electrode_without_contact_is_not_a_wrong_unit(good):
+    weak = lambda c: edf.Channel(np.random.default_rng(0).normal(0, 0.4, len(c.data)).astype(np.float32), c.rate, c.unit, c.limits)  # noqa: E731
+    found = delivery.inspect(faults.with_device(good, weak, "HB_2").copy(map=good.map, cross=good.cross))
+    assert "F5" not in checks(found) and any(f.check == "Q1" and f.where == "HB_2" and "too weak" in f.what for f in found), found
 
 
 def test_missing_files(tmp_path, spec):

@@ -22,6 +22,16 @@ TwoClocks is the step between the upload of a site and the data set of an algori
 Questions, limits and success criteria were [fixed in a plan](docs/ANALYSIS_PLAN.md) before the test recordings were opened. Then every test night was processed once.
 
 <!-- results: written by `twoclocks report` -->
+| | the files as published, or the task | TwoClocks |
+|---|---|---|
+| Two recordings of the same night with the same start time | In a typical night (median), the clocks are up to **77 ms** apart for 95 % of the time. In 22 of 96 nights a clock jumps | **2.1 ms**, and 10 ms or better in 92 of 96 nights (one straight line: 68) |
+| Clock errors that I built in | 132 breaks of 20 ms to 60 s, drift, wrong sampling rates | **128 of 132** breaks found, 2 false alarms in 95 nights |
+| Recordings of different nights | 288 wrong pairs, 34 of them from the same person | **0** accepted |
+| Four other devices, ECG instead of EEG | files without a common start time, some with a wrong sampling rate in the header | **27 of 27** aligned without help, at most 3.4 ms away from the authors' hand-checked alignment |
+| Mistakes in deliveries | 21 kinds, from a broken upload to exchanged electrodes | each kind found in **97% to 100%** of the nights |
+| Bad signals, judged by the headband alone | truth: does the sleep lab see the same signal? | **72%** found, 0.6% false alarms |
+| Similarity of both devices in the band of sleep spindles | -0.01 in the published files | **0.85** after the repair |
+| Money for expert scoring | two experts and a third: kappa 0.70 for 2.2 scored epochs per epoch | kappa **0.72** for **1.2**: a second expert only where a computer disagrees |
 <!-- end of results -->
 
 All numbers, also the criteria that were not met: [docs/RESULTS.md](docs/RESULTS.md). What the checks found in the public data: [docs/FINDINGS.md](docs/FINDINGS.md).

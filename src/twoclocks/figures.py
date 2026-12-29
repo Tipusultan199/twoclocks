@@ -115,7 +115,7 @@ def one_night(night: dict, curve: np.ndarray, folder: Path) -> None:
 def all_clocks(nights: list[dict], folder: Path) -> None:
     rows = [n for n in nights if "map" in n]
     jump = [n for n in rows if n["map"]["jumps"]]
-    fig = figure(8.6, 3.7, f"The clocks of all {len(rows)} nights", "Difference between headband and sleep lab in the published files, one line per night (ms)", [line(AXIS, f"no jump ({len(rows) - len(jump)} nights)"), line(ORANGE, f"at least one jump ({len(jump)} nights)")])
+    fig = figure(8.6, 3.7, f"The clocks drift apart in almost every night, and in {len(jump)} of {len(rows)} nights they jump", "Difference between headband and sleep lab in the published files, one line per night (ms)", [line(AXIS, f"no jump ({len(rows) - len(jump)} nights)"), line(ORANGE, f"at least one jump ({len(jump)} nights)")])
     ax = fig.subplots()
     for n in sorted(rows, key=lambda n: len(n["map"]["jumps"])):
         ax.plot(*path_of(n), color=ORANGE if n["map"]["jumps"] else AXIS, lw=1.6 if n["map"]["jumps"] else 1.0, alpha=1 if n["map"]["jumps"] else 0.8)
@@ -161,7 +161,7 @@ def use(q7: dict, folder: Path) -> None:
         ax.axvline(0, color=AXIS, lw=0.8)
         ax.scatter(a, b, s=30, color=BLUE, edgecolor="white", linewidth=0.6, alpha=0.9, zorder=3)
         ax.set_title(title)
-        ax.text(0.97, 0.05, f"median {v['as published']:.2f} → {v['repaired']:.2f}", transform=ax.transAxes, ha="right", fontsize=9.5)
+        ax.text(0.97, 0.05, f"median {v['as published']:.2f} → {v['repaired']:.2f}".replace("-", "−"), transform=ax.transAxes, ha="right", fontsize=9.5)
         ax.set_xlabel("as published")
     low = min(-0.6, min(np.nanmin(q7["similarity"][b]["nights"]["as published"]) for b in q7["similarity"]) - 0.05)
     axes[0].set_xlim(low, 1.02)
@@ -209,7 +209,9 @@ def pulse(p: dict, folder: Path) -> None:
     ax.set_ylim(low, high)
     ax.set_xlabel("jump in the EEG")
     ax.set_ylabel("jump in the pulse")
-    ax.text(0.985, 0.05, "on the gray line: same size in both", transform=ax.transAxes, ha="right", fontsize=8.5, color=MUTED)
+    ax.text(low + 0.525 * (high - low), low + 0.555 * (high - low), "on this line: same size in both", fontsize=8.5, color=MUTED, ha="right", va="bottom")
+    if p["slipped"]:
+        ax.text(0.985, 0.05, f"not shown: {len(p['slipped'])} place where the search took the next heart beat ({', '.join(j['night'] for j in p['slipped'])})", transform=ax.transAxes, ha="right", fontsize=8.5, color=MUTED)
     save(fig, folder, "pulse")
 
 

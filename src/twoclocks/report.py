@@ -13,6 +13,7 @@ from . import quality, validate
 METHODS = ("as published", "one shift", "one line", "TwoClocks")
 PLAIN = {"as published": "files as published", "one shift": "best single shift", "one line": "one straight line (Luna)", "TwoClocks": "TwoClocks"}
 MARKS = ("<!-- results: written by `twoclocks report` -->", "<!-- end of results -->")
+LONGEST = 500  # ms: the pulse cannot show longer jumps (see pulse.REACH); beyond that, the next heart beat was taken for the same one
 OWN_PLACE = ("F9",)  # findings of this check name a time, so new ones can be told from old ones
 
 
@@ -61,6 +62,7 @@ def q1(nights: list[dict]) -> dict:
         for j in n["map"]["jumps"]:
             other = [next((k["size"] * 1000 for k in s["jumps"] if abs(k["at"] - j["at"]) < 120), None) for s in n["sides"]]
             out["jumps"].append({"night": n["night"], "hour": j["at"] / 3600, "ms": j["size"] * 1000, "silent": j["silent"], "who": j["who"], "left": other[0], "right": other[1]})
+    out["untested"] = [n["night"] for n, v in zip(rows, per["TwoClocks"]["q95"], strict=True) if np.isnan(v)]  # one side of the head has no usable signal, so nothing is left for the test
     out["per night"] = {"night": [n["night"] for n in rows], "jump": jump.tolist(), **{m: per[m]["q95"].tolist() for m in METHODS}}
     out["largest"] = [float(max(abs(p["shift"]) for p in n["map"]["pieces"]) * 1000) for n in rows]
     return out
@@ -169,10 +171,11 @@ def q9(d: dict) -> dict:
 
 def pulse(rows: list[dict]) -> dict:
     """Clock jumps as the EEG and as the pulse show them, and how much the pulse changes where no clock jumped."""
-    jumps = [{"night": r["night"], "eeg": j["eeg"], "pulse": j["pulse"]["ms"]} for r in rows for j in r.get("jumps", []) if j["pulse"]]
+    found = [{"night": r["night"], "hour": j["at"] / 3600, "eeg": j["eeg"], "pulse": j["pulse"]["ms"]} for r in rows for j in r.get("jumps", []) if j["pulse"]]
+    jumps, slipped = ([j for j in found if (abs(j["pulse"]) > LONGEST) == far] for far in (False, True))
     quiet = [r["quiet"]["ms"] for r in rows if r.get("quiet")]
     a, b = (np.array([j[k] for j in jumps]) for k in ("eeg", "pulse"))
-    return {"nights": sum(r["pulse"] for r in rows), "jumps": jumps, "same direction": int((a * b > 0).sum()), "difference": float(np.median(np.abs(a - b))) if jumps else None, "correlation": float(np.corrcoef(a, b)[0, 1]) if len(jumps) > 2 else None, "size": float(np.median(np.abs(b))) if jumps else None, "quiet": quiet, "quiet size": float(np.median(np.abs(quiet))) if quiet else None}
+    return {"nights": sum(r["pulse"] for r in rows), "jumps": jumps, "slipped": slipped, "same direction": int((a * b > 0).sum()), "difference": float(np.median(np.abs(a - b))) if jumps else None, "mean eeg": float(a.mean()) if jumps else None, "mean pulse": float(b.mean()) if jumps else None, "quiet": quiet, "quiet size": float(np.median(np.abs(quiet))) if quiet else None}
 
 
 def numbers(run: Path) -> dict:

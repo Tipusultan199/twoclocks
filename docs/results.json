@@ -1,0 +1,3738 @@
+{
+ "q1": {
+  "nights": 96,
+  "aligned": 96,
+  "with jumps": 22,
+  "table": {
+   "as published": {
+    "median": 35.27410376318585,
+    "q95": 77.46706744245984,
+    "worst": 186.45994026037442,
+    "within10": 4,
+    "within10 ci": [
+     0.00980392156862745,
+     0.08791208791208792
+    ],
+    "over20": 0.6286458460769467,
+    "refused": 0,
+    "q95 without jumps": 74.19115017546572,
+    "q95 with jumps": 81.58842046050268,
+    "worst without jumps": 186.45994026037442,
+    "within10 without jumps": 4,
+    "within10 with jumps": 0
+   },
+   "one shift": {
+    "median": 35.38917835976463,
+    "q95": 68.55595922895645,
+    "worst": 131.20323495069215,
+    "within10": 4,
+    "within10 ci": [
+     0.00980392156862745,
+     0.08791208791208792
+    ],
+    "over20": 0.6145952092593852,
+    "refused": 3,
+    "q95 without jumps": 67.49954507818073,
+    "q95 with jumps": 80.44302278236727,
+    "worst without jumps": 131.20323495069215,
+    "within10 without jumps": 4,
+    "within10 with jumps": 0
+   },
+   "one line": {
+    "median": 1.303912134062557,
+    "q95": 3.82864598925181,
+    "worst": 182.5253761611748,
+    "within10": 68,
+    "within10 ci": [
+     0.6039603960396039,
+     0.8089887640449438
+    ],
+    "over20": 0.12870056548491954,
+    "refused": 3,
+    "q95 without jumps": 3.043391512710514,
+    "q95 with jumps": 62.67414293765796,
+    "worst without jumps": 82.75928104067276,
+    "within10 without jumps": 64,
+    "within10 with jumps": 4
+   },
+   "TwoClocks": {
+    "median": 0.6799927459724131,
+    "q95": 2.076842102530917,
+    "worst": 11.626897193582408,
+    "within10": 92,
+    "within10 ci": [
+     0.9148936170212766,
+     0.9900990099009901
+    ],
+    "over20": 0.0005488483615014145,
+    "refused": 3,
+    "q95 without jumps": 2.1187029004749998,
+    "q95 with jumps": 1.8644105716113297,
+    "worst without jumps": 11.626897193582408,
+    "within10 without jumps": 70,
+    "within10 with jumps": 22
+   }
+  },
+  "better than line": {
+   "median difference": 1.341302122159504,
+   "ci": [
+    0.7521541877473232,
+    2.209866171014595
+   ]
+  },
+  "jumps": [
+   {
+    "night": "sub-12",
+    "hour": 4.378504690768029,
+    "ms": -130.32040958734072,
+    "silent": 185.375,
+    "who": "reference",
+    "left": -130.39163287838954,
+    "right": -130.269366480479
+   },
+   {
+    "night": "sub-16",
+    "hour": 1.3215730345595118,
+    "ms": -134.3442478760027,
+    "silent": 130.3671875,
+    "who": "reference",
+    "left": -134.34796764068412,
+    "right": -134.40984369839543
+   },
+   {
+    "night": "sub-17",
+    "hour": 4.904979695805283,
+    "ms": -165.15967997086054,
+    "silent": 151.0625,
+    "who": "reference",
+    "left": -165.178027205491,
+    "right": -165.1477960220887
+   },
+   {
+    "night": "sub-28",
+    "hour": 0.8373784722222222,
+    "ms": -80.2001223456885,
+    "silent": 674.53125,
+    "who": "device",
+    "left": -80.81825691242663,
+    "right": -79.10799585270402
+   },
+   {
+    "night": "sub-34",
+    "hour": 0.7477370238494421,
+    "ms": -141.5594856883868,
+    "silent": 223.375,
+    "who": "reference",
+    "left": -141.49176747214477,
+    "right": -141.32070222552272
+   },
+   {
+    "night": "sub-34",
+    "hour": 4.448111734085955,
+    "ms": -151.20648247539967,
+    "silent": 228.875,
+    "who": "reference",
+    "left": -151.20090361010818,
+    "right": -151.22137786883587
+   },
+   {
+    "night": "sub-35",
+    "hour": 4.522030654049713,
+    "ms": -106.8238097411375,
+    "silent": 272.375,
+    "who": "reference",
+    "left": -106.67871991490499,
+    "right": -107.74000875742648
+   },
+   {
+    "night": "sub-39",
+    "hour": 1.5607171984738382,
+    "ms": -92.77696341508921,
+    "silent": 182.890625,
+    "who": "reference",
+    "left": -92.68435759661587,
+    "right": -92.91594109654886
+   },
+   {
+    "night": "sub-42",
+    "hour": 5.407902156201042,
+    "ms": -175.15988082121206,
+    "silent": 797.828125,
+    "who": "reference",
+    "left": -175.1748341930846,
+    "right": -175.1340598227501
+   },
+   {
+    "night": "sub-43",
+    "hour": 3.96539036280869,
+    "ms": -159.82684027851653,
+    "silent": 438.109375,
+    "who": "reference",
+    "left": -159.65414167974683,
+    "right": -159.95286724078565
+   },
+   {
+    "night": "sub-47",
+    "hour": 0.2230870960243399,
+    "ms": -117.56249683596116,
+    "silent": 381.9921875,
+    "who": "reference",
+    "left": -117.83660808331426,
+    "right": null
+   },
+   {
+    "night": "sub-48",
+    "hour": 0.20668516409200452,
+    "ms": -164.1714492414719,
+    "silent": 13.46875,
+    "who": "reference",
+    "left": -165.60234032035436,
+    "right": -165.49909723660554
+   },
+   {
+    "night": "sub-50",
+    "hour": 0.3127246399097628,
+    "ms": -153.96841317974545,
+    "silent": 9.875,
+    "who": "reference",
+    "left": -153.73018214227687,
+    "right": -154.1624573778962
+   },
+   {
+    "night": "sub-50",
+    "hour": 2.8209499335207804,
+    "ms": -149.4974002332469,
+    "silent": 312.75,
+    "who": "reference",
+    "left": -149.569518966716,
+    "right": -149.45152139494348
+   },
+   {
+    "night": "sub-53",
+    "hour": 3.540017731687143,
+    "ms": -89.74084030124683,
+    "silent": 247.09375,
+    "who": "reference",
+    "left": -89.76210505799892,
+    "right": -89.62489010029748
+   },
+   {
+    "night": "sub-54",
+    "hour": 3.04491521007752,
+    "ms": -156.17955530249952,
+    "silent": 175.625,
+    "who": "reference",
+    "left": -156.2446528654174,
+    "right": -156.14059969076555
+   },
+   {
+    "night": "sub-59",
+    "hour": 0.7179306054759224,
+    "ms": -134.95882516791164,
+    "silent": 133.75,
+    "who": "reference",
+    "left": -134.34693788943628,
+    "right": -135.166672975086
+   },
+   {
+    "night": "sub-63",
+    "hour": 0.8556946882568168,
+    "ms": -116.91305450760336,
+    "silent": 101.875,
+    "who": "reference",
+    "left": -116.63910438842368,
+    "right": -117.76528555614962
+   },
+   {
+    "night": "sub-64",
+    "hour": 4.6765766036270415,
+    "ms": -124.45800768574962,
+    "silent": 130.375,
+    "who": "reference",
+    "left": -124.51600185295857,
+    "right": -124.36982999151257
+   },
+   {
+    "night": "sub-66",
+    "hour": 7.310357595802838,
+    "ms": -196.3401959172385,
+    "silent": 123.1875,
+    "who": "reference",
+    "left": -196.2768735291395,
+    "right": -194.7965544102042
+   },
+   {
+    "night": "sub-68",
+    "hour": 6.148108705721734,
+    "ms": -191.29008381099686,
+    "silent": 201.875,
+    "who": "reference",
+    "left": -191.3373300483663,
+    "right": -191.2392406948974
+   },
+   {
+    "night": "sub-73",
+    "hour": 3.4978255156629667,
+    "ms": -101.13226188004408,
+    "silent": 144.25,
+    "who": "reference",
+    "left": -101.26370180564632,
+    "right": -100.97580941648047
+   },
+   {
+    "night": "sub-90",
+    "hour": 4.346756442006694,
+    "ms": -135.95057533585586,
+    "silent": 152.125,
+    "who": "reference",
+    "left": -135.94384540863928,
+    "right": -136.04065173450886
+   },
+   {
+    "night": "sub-99",
+    "hour": 5.889285957312926,
+    "ms": -91.17465615588289,
+    "silent": 236.5,
+    "who": "reference",
+    "left": -91.26564816939246,
+    "right": -91.08956972083169
+   }
+  ],
+  "untested": [
+   "sub-38",
+   "sub-61",
+   "sub-67"
+  ],
+  "per night": {
+   "night": [
+    "sub-4",
+    "sub-5",
+    "sub-8",
+    "sub-10",
+    "sub-11",
+    "sub-12",
+    "sub-13",
+    "sub-15",
+    "sub-16",
+    "sub-17",
+    "sub-18",
+    "sub-19",
+    "sub-21",
+    "sub-22",
+    "sub-24",
+    "sub-25",
+    "sub-26",
+    "sub-27",
+    "sub-28",
+    "sub-31",
+    "sub-32",
+    "sub-33",
+    "sub-34",
+    "sub-35",
+    "sub-36",
+    "sub-38",
+    "sub-39",
+    "sub-41",
+    "sub-42",
+    "sub-43",
+    "sub-44",
+    "sub-47",
+    "sub-48",
+    "sub-49",
+    "sub-50",
+    "sub-51",
+    "sub-52",
+    "sub-53",
+    "sub-54",
+    "sub-55",
+    "sub-57",
+    "sub-59",
+    "sub-60",
+    "sub-61",
+    "sub-62",
+    "sub-63",
+    "sub-64",
+    "sub-65",
+    "sub-66",
+    "sub-67",
+    "sub-68",
+    "sub-69",
+    "sub-71",
+    "sub-72",
+    "sub-73",
+    "sub-74",
+    "sub-75",
+    "sub-76",
+    "sub-77",
+    "sub-78",
+    "sub-79",
+    "sub-80",
+    "sub-81",
+    "sub-82",
+    "sub-83",
+    "sub-84",
+    "sub-87",
+    "sub-89",
+    "sub-90",
+    "sub-91",
+    "sub-92",
+    "sub-93",
+    "sub-94",
+    "sub-97",
+    "sub-98",
+    "sub-99",
+    "sub-100",
+    "sub-101",
+    "sub-103",
+    "sub-105",
+    "sub-106",
+    "sub-107",
+    "sub-108",
+    "sub-109",
+    "sub-110",
+    "sub-111",
+    "sub-112",
+    "sub-113",
+    "sub-114",
+    "sub-121",
+    "sub-122",
+    "sub-123",
+    "sub-125",
+    "sub-126",
+    "sub-127",
+    "sub-128"
+   ],
+   "jump": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "as published": [
+    14.504168704448261,
+    57.93589290060481,
+    15.756711599519234,
+    44.488690973139455,
+    8.838573742923469,
+    81.72152476008705,
+    25.169026248931914,
+    8.80028533110817,
+    126.44221389425638,
+    125.45486654034903,
+    29.720357800124475,
+    33.499333178133384,
+    40.87636680633295,
+    9.817515624945372,
+    107.03827763345544,
+    7.411410881007896,
+    106.42309526219833,
+    50.57241783561039,
+    33.053810886917745,
+    48.56604013848482,
+    37.12450230349873,
+    87.54647504893566,
+    123.74406495264338,
+    57.99109380786831,
+    89.96380673174826,
+    19.218836077152446,
+    52.56368661503075,
+    48.056898075881804,
+    79.95594082394746,
+    103.02423305188313,
+    38.576701063577445,
+    42.22149680334155,
+    67.75826330267591,
+    63.66773323588859,
+    104.84186397397934,
+    63.276044789745335,
+    52.66096532650408,
+    43.99602036944543,
+    112.332922511996,
+    85.38218804214918,
+    91.76360589837884,
+    81.45531616091829,
+    53.436314872760704,
+    101.56388671020977,
+    49.744692085369024,
+    82.18832874401869,
+    75.85057747210158,
+    80.8145457691353,
+    125.80133089322771,
+    72.23241014069117,
+    91.18297539816922,
+    100.042099345319,
+    101.74078161844591,
+    77.1224721278486,
+    46.84344709421566,
+    85.61544934527774,
+    77.81166275707108,
+    126.62914502443527,
+    86.97738302344078,
+    78.5673202200996,
+    100.6512730283589,
+    74.82741262201668,
+    90.63646797230827,
+    43.38382715213811,
+    66.39607882398195,
+    73.37871582340085,
+    50.17283420602325,
+    57.0375521646383,
+    87.60178205648117,
+    73.27897292917669,
+    68.07011921682714,
+    67.5023369277369,
+    73.55488772891476,
+    66.60559935628498,
+    65.05528142224648,
+    59.35342531056449,
+    71.99466127967753,
+    71.73449298898049,
+    134.0430024323723,
+    139.16765257381485,
+    106.18147620843956,
+    186.45994026037442,
+    92.67081864879853,
+    83.07513063200531,
+    93.27116813274188,
+    107.92194590394502,
+    105.70922590195549,
+    113.87280153658139,
+    108.75370486601241,
+    105.45601354979225,
+    82.15706901091835,
+    149.24946665132666,
+    79.77532973927737,
+    100.13735177299168,
+    106.05263079305581,
+    100.88120110863201
+   ],
+   "one shift": [
+    13.443923102511944,
+    44.47433413997004,
+    11.031724733982173,
+    35.44703066322086,
+    5.6818424532764285,
+    85.4454517725884,
+    17.28675367443202,
+    7.899115074712881,
+    119.75653507440711,
+    113.84655967681283,
+    23.642674165768085,
+    27.713385906466215,
+    34.22022091372128,
+    4.4275886602171965,
+    81.81730365727162,
+    7.21043357898452,
+    90.74458335716997,
+    40.643412186051364,
+    33.81721097270542,
+    36.03651257087108,
+    34.831175330134556,
+    84.78457825520422,
+    110.41129344523597,
+    85.2380912804847,
+    89.69460378104941,
+    NaN,
+    43.92216751739397,
+    48.254789518222196,
+    81.97923836059996,
+    104.90164216730591,
+    39.00703323571406,
+    43.01208918818702,
+    60.11771274640978,
+    58.998988023466836,
+    97.50647571772788,
+    54.1922261127155,
+    45.6004906081148,
+    43.239648650539664,
+    103.32179579381773,
+    74.65570883938994,
+    59.79459481473555,
+    78.90680720413457,
+    47.32703514211494,
+    NaN,
+    51.25054361910486,
+    75.50428202011972,
+    66.91941101141765,
+    85.03107670570103,
+    131.1637798992706,
+    NaN,
+    111.58150814935652,
+    88.25407307784587,
+    87.61873061348524,
+    68.63500540162022,
+    46.453910419188546,
+    76.993741411502,
+    67.3182293127752,
+    91.42866394239917,
+    79.8689396257032,
+    73.23782123819456,
+    97.95083658094654,
+    67.49954507818073,
+    78.7741556916842,
+    34.371579736225044,
+    64.83994576601617,
+    64.1022802159739,
+    47.29161780238371,
+    47.15816677962721,
+    64.53720380741288,
+    68.55595922895645,
+    61.16252302135763,
+    58.78207521966772,
+    66.44516517374655,
+    65.97548319925862,
+    62.49439126240759,
+    50.70282404249156,
+    67.93921500539568,
+    59.547819897994714,
+    105.59903325661253,
+    118.08819090201155,
+    80.63377247017343,
+    131.20323495069215,
+    91.52828364256038,
+    77.32379266861926,
+    90.28859604840136,
+    90.12524191102784,
+    86.32652252260868,
+    95.79138424402913,
+    99.90325220825865,
+    97.21074772551219,
+    78.71432283425861,
+    82.48514640754365,
+    72.46287361667783,
+    83.8543544636508,
+    89.68468130183282,
+    79.7416170700302
+   ],
+   "one line": [
+    3.4001702906426337,
+    3.2201896582193967,
+    4.715161238800647,
+    1.5386770255645388,
+    10.682508338004482,
+    58.85735198078237,
+    1.621527675342804,
+    1.9394722192572538,
+    94.02282544872378,
+    80.30300800387522,
+    1.974200965150885,
+    3.972189905414325,
+    1.5361142901383573,
+    1.352923054764687,
+    2.3280249616561823,
+    2.13607179491646,
+    1.55576952975025,
+    3.9459344391161704,
+    71.36246030310076,
+    1.4676257628480016,
+    6.220120101124849,
+    1.035532272999262,
+    77.57594964411395,
+    55.57177299333488,
+    2.070689720494556,
+    NaN,
+    51.10792201037384,
+    3.2889174173590163,
+    97.28851680638397,
+    87.65895058255069,
+    2.796291571758047,
+    2.229399042494151,
+    7.709814873106776,
+    7.091083997102032,
+    88.35969152330563,
+    1.986662421495566,
+    1.9079050446862302,
+    48.848974918655585,
+    69.56634042453514,
+    2.944024718522086,
+    3.2741705573926083,
+    6.48930389656925,
+    3.938348356950882,
+    NaN,
+    4.674337774235935,
+    5.506176432345448,
+    64.0130836382923,
+    4.177441525445147,
+    114.75795739470414,
+    NaN,
+    182.5253761611748,
+    4.2412930811224205,
+    1.882475441493625,
+    27.220083669499218,
+    45.234545985704244,
+    2.7207173954025157,
+    82.75928104067276,
+    3.966523994927228,
+    2.475592008431704,
+    2.1289987507088872,
+    3.043391512710514,
+    3.82864598925181,
+    3.0053934185730196,
+    3.985328515833685,
+    20.026158431898015,
+    2.969284688477103,
+    3.141862722964106,
+    3.258599770560976,
+    61.335202237023616,
+    2.74518734013327,
+    2.8509353023537183,
+    4.295045526490069,
+    4.498089631397306,
+    2.2327413735183645,
+    29.820056531985983,
+    50.68288110642243,
+    1.71026328980588,
+    4.090222941431421,
+    8.722158835348637,
+    3.54406769729394,
+    6.124204223306151,
+    4.191480610043641,
+    3.5793097923033192,
+    2.966652802206226,
+    3.6565878340439886,
+    1.9786343112912157,
+    1.8412596317830308,
+    1.7393534694292607,
+    2.7349435503140276,
+    15.749953074691803,
+    2.915803768672731,
+    2.8236463376742904,
+    2.953072369814435,
+    2.8311671068877295,
+    4.3400702705383765,
+    31.358903243355474
+   ],
+   "TwoClocks": [
+    1.059570484795813,
+    1.720936165401099,
+    2.015822021689928,
+    1.1092168676043457,
+    1.6384422202122548,
+    1.405782173169711,
+    0.8501570753651317,
+    0.9165309788727426,
+    0.9492725923337271,
+    0.7386597817003349,
+    1.1653680968720437,
+    4.506472465163824,
+    1.3153887035514344,
+    1.4610554407227005,
+    1.713271248559066,
+    1.5108844898918496,
+    1.5211104649551992,
+    1.7360682681015756,
+    2.012199847604279,
+    1.4530592122127928,
+    3.2133074935245527,
+    1.0033116148576937,
+    2.652175117577825,
+    2.910191614330415,
+    0.742198579791875,
+    NaN,
+    2.51818629049012,
+    2.7239888707413225,
+    0.8593894782734423,
+    1.9750930213717766,
+    2.7366994519979926,
+    1.8433333764733102,
+    1.8854877667493495,
+    3.1066039679444652,
+    2.3684530250591243,
+    1.879982187392669,
+    1.9264227292069334,
+    1.220299017115778,
+    1.3522850116657992,
+    1.2144772266751132,
+    1.5214595179486408,
+    3.6790476591932,
+    2.597046234791378,
+    NaN,
+    2.155215000584575,
+    3.8323468201269852,
+    1.5073165097987835,
+    2.1187029004749998,
+    2.5208587886027085,
+    NaN,
+    2.3438762515752387,
+    2.7401689245038163,
+    1.8454853945058853,
+    2.3274553895817003,
+    1.5080536314982846,
+    2.4073221275557444,
+    11.626897193582408,
+    2.6579122318253203,
+    2.1269505646841935,
+    2.142942438422323,
+    2.3798586554903522,
+    2.851185319013893,
+    2.8678524582858245,
+    1.2853803011076077,
+    2.08815881206874,
+    2.553412137365285,
+    3.195950953025317,
+    1.955869699622781,
+    1.3990439414556013,
+    1.3899609566124125,
+    2.19457285700173,
+    3.121858987069003,
+    3.597535718472499,
+    1.2151381332841993,
+    2.3136415780300004,
+    1.6827493901018888,
+    1.326243272683314,
+    1.5724114249280774,
+    3.0291334105640995,
+    3.072562929969534,
+    4.755276040657461,
+    1.8455566841566906,
+    3.5723276880162267,
+    2.762071819324774,
+    2.8158123157695036,
+    2.076842102530917,
+    1.7956365284135243,
+    1.7295137678956958,
+    2.395202901357152,
+    1.4602528719024117,
+    2.9557331450007496,
+    3.052136194742161,
+    3.1658687065558375,
+    2.2507185811036794,
+    2.092519302823348,
+    2.3839075264731946
+   ]
+  },
+  "largest": [
+   16.610108371701653,
+   33.13409895117531,
+   17.147182455592283,
+   25.979729362899516,
+   5.235228938209822,
+   86.4613625708205,
+   9.313625030573265,
+   5.302577807188985,
+   123.64004037401172,
+   130.0842397867463,
+   17.21240316386217,
+   22.276233899988583,
+   26.905112304977095,
+   2.0471668983131632,
+   56.87871065304011,
+   9.247335280693793,
+   74.21304405115492,
+   31.445593355553367,
+   31.077960435458728,
+   24.227927191402085,
+   41.36921908083965,
+   98.13828806171546,
+   115.74227532858922,
+   61.64490141219808,
+   95.29403098514584,
+   23.957204063370735,
+   37.565398966088566,
+   54.00061759726984,
+   85.85490902792651,
+   108.67903476432858,
+   39.1505125957592,
+   71.93418767347592,
+   110.623547101606,
+   54.2912884883364,
+   218.19119289068018,
+   46.269274023299765,
+   38.85980086146012,
+   31.92543163774352,
+   73.6003216914858,
+   65.61976932704117,
+   78.56828399799704,
+   77.0573339393481,
+   43.607571592411404,
+   70.05296584621973,
+   49.65026733988985,
+   92.01508439143765,
+   82.11897142098994,
+   76.84864217925092,
+   132.06974078690604,
+   79.58379198275492,
+   97.8386236912374,
+   73.95341202027024,
+   71.46598892764563,
+   62.315058026314375,
+   46.41569379692663,
+   69.7407064122074,
+   83.17543177555045,
+   55.636472041284186,
+   61.685907730330946,
+   76.84572040597966,
+   119.06090450564604,
+   61.24332024489904,
+   69.67751871832886,
+   26.61911324139109,
+   76.60040806617563,
+   58.898769607884994,
+   46.46751567967972,
+   37.1974949733565,
+   41.67618757705216,
+   81.15829224383948,
+   58.49554760579968,
+   54.807387497175924,
+   60.95824628021234,
+   88.1521141533291,
+   62.18655553031936,
+   28.870837945697563,
+   63.27634915922683,
+   47.01736510723865,
+   82.19380476196841,
+   106.58381577165616,
+   95.59093405627253,
+   78.52635089657818,
+   102.12642334230475,
+   74.06310285728586,
+   86.67145839937713,
+   72.93195971057959,
+   72.50301778278182,
+   80.39995138780512,
+   98.36380648714587,
+   88.74722727976655,
+   65.1195898422572,
+   98.40655454292067,
+   72.43498302283555,
+   70.61576287159198,
+   76.71234142440008,
+   111.27718361283895
+  ]
+ },
+ "q2": {
+  "nights": 95,
+  "breaks": 136,
+  "visible": 132,
+  "found": 128,
+  "found without trace": [
+   69,
+   72
+  ],
+  "invisible found": 0,
+  "false": 2,
+  "late": 0.14300241027285665,
+  "wrong ms": 0.6499503552725994,
+  "smallest": 0.006808732696924835,
+  "missed": [
+   {
+    "size": 14.97643144262104,
+    "silent": 0.0,
+    "visible": true,
+    "found": false,
+    "late": null,
+    "wrong": null
+   },
+   {
+    "size": -0.061677164692504505,
+    "silent": 47.84124156461508,
+    "visible": true,
+    "found": false,
+    "late": null,
+    "wrong": null
+   },
+   {
+    "size": 0.06807698374379284,
+    "silent": 0.0,
+    "visible": true,
+    "found": false,
+    "late": null,
+    "wrong": null
+   },
+   {
+    "size": 0.0818533628932044,
+    "silent": 0.0,
+    "visible": true,
+    "found": false,
+    "late": null,
+    "wrong": null
+   }
+  ],
+  "table": {
+   "one shift": {
+    "within10": 0,
+    "median q95": 4638.950101614319,
+    "refused": 21
+   },
+   "one line": {
+    "within10": 11,
+    "median q95": 3079.337285251313,
+    "refused": 18
+   },
+   "TwoClocks": {
+    "within10": 92,
+    "median q95": 0.7724736653017317,
+    "refused": 2
+   }
+  }
+ },
+ "q3": {
+  "pairs": 288,
+  "same person": 34,
+  "accepted": 0,
+  "upper": 0.010347936039890815,
+  "own refused": []
+ },
+ "q5": {
+  "faults": {
+   "upload broke off": {
+    "check": "F1",
+    "cases": 96,
+    "found": 96,
+    "missed": [],
+    "also": [],
+    "message": "The file ends after 5:55 h, but it should be 8:55 h long. The upload probably broke off. Please send the file again."
+   },
+   "name and birth date in the header": {
+    "check": "F2",
+    "cases": 96,
+    "found": 96,
+    "missed": [],
+    "also": [],
+    "message": "The header of the file contains text that could be a name or a birth date. Please remove it and send the file again. We do not keep this copy."
+   },
+   "channel missing": {
+    "check": "F3",
+    "cases": 96,
+    "found": 96,
+    "missed": [],
+    "also": [],
+    "message": "The channel PSG_F4 is missing. Please use the agreed channel names, or tell us which channel it is."
+   },
+   "channel has another name": {
+    "check": "F3",
+    "cases": 96,
+    "found": 96,
+    "missed": [],
+    "also": [
+     "S4"
+    ],
+    "message": "The channel HB_1 is missing. Please use the agreed channel names, or tell us which channel it is."
+   },
+   "wrong sampling rate in the header": {
+    "check": "F4",
+    "cases": 96,
+    "found": 96,
+    "missed": [],
+    "also": [],
+    "message": "The header says 256 samples per second, but compared with the sleep lab the device recorded 250. We used the true rate. Please correct the export settings before the next night."
+   },
+   "values in millivolts, header says microvolts": {
+    "check": "F5",
+    "cases": 91,
+    "found": 91,
+    "missed": [],
+    "also": [
+     "Q1"
+    ],
+    "message": "The signal is about 0.0179 microvolts large. Brain signals have about 10 to 100. It fits if all values are multiplied by 1000. Please check the unit in the export settings."
+   },
+   "headband of another night": {
+    "check": "F6",
+    "cases": 96,
+    "found": 96,
+    "missed": [],
+    "also": [
+     "F12",
+     "F5",
+     "Q1"
+    ],
+    "message": "The two recordings do not show the same night: the headband's brain signals appear nowhere in the recording of the sleep lab. Please check whether files of two nights were mixed up."
+   },
+   "left and right exchanged": {
+    "check": "F7",
+    "cases": 95,
+    "found": 92,
+    "missed": [
+     "sub-38",
+     "sub-61",
+     "sub-67"
+    ],
+    "also": [
+     "F5",
+     "Q1"
+    ],
+    "message": "Left and right look exchanged: each headband channel fits the other side of the head better. The sleep lab's other electrodes (PSG_C3 and PSG_C4) say that the mistake is in the recording of the headband. Please check where each electrode was placed. We keep the night, but do not exchange the channels without your answer."
+   },
+   "one channel upside down": {
+    "check": "F8",
+    "cases": 96,
+    "found": 96,
+    "missed": [],
+    "also": [],
+    "message": "One of these two channels is upside down (plus and minus exchanged). We turned the headband's channel. Please check the order of the electrodes in the export settings."
+   },
+   "2 to 30 seconds lost without a trace": {
+    "check": "F9",
+    "cases": 96,
+    "found": 95,
+    "missed": [
+     "sub-12"
+    ],
+    "also": [],
+    "message": "The clocks jump by 13.8 seconds. The file does not show any break there. We corrected it."
+   },
+   "pause with a wrong length (50 to 500 ms)": {
+    "check": "F9",
+    "cases": 96,
+    "found": 96,
+    "missed": [],
+    "also": [],
+    "message": "The clocks jump by 395 milliseconds. The device was silent there for 192 seconds. We corrected it."
+   },
+   "start time one hour off (daylight saving)": {
+    "check": "F10",
+    "cases": 96,
+    "found": 96,
+    "missed": [],
+    "also": [],
+    "message": "One of the two start times is wrong by 60 minutes. This looks like daylight saving time. The signals gave us the right position. Please set the clock of the device or of the computer."
+   },
+   "same night delivered under a second name": {
+    "check": "F11",
+    "cases": 96,
+    "found": 96,
+    "missed": [],
+    "also": [],
+    "message": "We already have this recording, under the name another-night. Please tell us which name is right."
+   },
+   "recording ends after 2 to 3.5 hours": {
+    "check": "F12",
+    "cases": 95,
+    "found": 95,
+    "missed": [],
+    "also": [
+     "Q1"
+    ],
+    "message": "The recording is only 3.4 hours long. We agreed on at least 4. Please tell us why it ended early."
+   },
+   "last part of the night not scored": {
+    "check": "S1",
+    "cases": 96,
+    "found": 96,
+    "missed": [],
+    "also": [
+     "S4"
+    ],
+    "message": "There are scores for 922 epochs, but the recording has 1070. Please send the scores for the whole night."
+   },
+   "scores with other codes (REM = 5)": {
+    "check": "S2",
+    "cases": 96,
+    "found": 96,
+    "missed": [],
+    "also": [],
+    "message": "The scores contain codes that we do not know: '5'. Please export the scores with the agreed codes (0 = W, 1 = N1, 2 = N2, 3 = N3, 4 = REM, 8 = PSG disconnected)."
+   },
+   "scores 1 to 20 minutes late or early": {
+    "check": "S3",
+    "cases": 96,
+    "found": 94,
+    "missed": [
+     "sub-17",
+     "sub-121"
+    ],
+    "also": [],
+    "message": "The scores are 30 epochs (15.0 minutes) too late, compared with the brain signals. Please check at which moment the scoring was started."
+   },
+   "scores of another night": {
+    "check": "S4",
+    "cases": 93,
+    "found": 93,
+    "missed": [],
+    "also": [],
+    "message": "The scores do not follow the changes of the brain signals. They may belong to another night. Please check the name of the score file."
+   },
+   "electrode falls off (noise or silence)": {
+    "check": "Q1",
+    "cases": 85,
+    "found": 85,
+    "missed": [],
+    "also": [],
+    "message": "Only 38% of the night has a good signal. The main reason: silent. The longest bad part is from 3:23 h to 8:55 h. Please check the battery, the radio connection and the plugs."
+   },
+   "mains hum (cable next to the bed)": {
+    "check": "Q1",
+    "cases": 85,
+    "found": 85,
+    "missed": [],
+    "also": [],
+    "message": "Only 3% of the night has a good signal. The main reason: mains hum. The longest bad part is from 4:28 h to 6:25 h. Please check the ground electrode, and keep chargers and cables away from the bed."
+   },
+   "typing error in the list of people": {
+    "check": "P1",
+    "cases": 95,
+    "found": 95,
+    "missed": [],
+    "also": [],
+    "message": "The age is missing or impossible for this study (allowed: 18 to 90 years). Please correct the list."
+   }
+  },
+  "messages": [
+   {
+    "night": "sub-8",
+    "check": "F12",
+    "level": "ask",
+    "where": "reference",
+    "what": "The recording is only 3.4 hours long. We agreed on at least 4."
+   },
+   {
+    "night": "sub-8",
+    "check": "F12",
+    "level": "ask",
+    "where": "device",
+    "what": "The recording is only 3.4 hours long. We agreed on at least 4."
+   },
+   {
+    "night": "sub-8",
+    "check": "S4",
+    "level": "ask",
+    "where": "scores",
+    "what": "The scores do not follow the changes of the brain signals. They may belong to another night."
+   },
+   {
+    "night": "sub-11",
+    "check": "Q1",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "Only 37% of the night has a good signal. The main reason: mains hum. The longest bad part is from 5:28 h to 8:12 h."
+   },
+   {
+    "night": "sub-12",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 4:22 h",
+    "what": "The clocks jump by 130 milliseconds. The sleep lab's recording paused there for 185 seconds. We corrected it."
+   },
+   {
+    "night": "sub-13",
+    "check": "Q1",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "Only 45% of the night has a good signal. The main reason: silent. The longest bad part is from 3:46 h to 8:18 h."
+   },
+   {
+    "night": "sub-13",
+    "check": "Q1",
+    "level": "ask",
+    "where": "HB_2",
+    "what": "Only 45% of the night has a good signal. The main reason: silent. The longest bad part is from 3:46 h to 8:18 h."
+   },
+   {
+    "night": "sub-16",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 1:19 h",
+    "what": "The clocks jump by 134 milliseconds. The sleep lab's recording paused there for 130 seconds. We corrected it."
+   },
+   {
+    "night": "sub-16",
+    "check": "P1",
+    "level": "ask",
+    "where": "people",
+    "what": "The age is missing or impossible for this study (allowed: 18 to 90 years)."
+   },
+   {
+    "night": "sub-17",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 4:54 h",
+    "what": "The clocks jump by 165 milliseconds. The sleep lab's recording paused there for 151 seconds. We corrected it."
+   },
+   {
+    "night": "sub-17",
+    "check": "S4",
+    "level": "ask",
+    "where": "scores",
+    "what": "The scores do not follow the changes of the brain signals. They may belong to another night."
+   },
+   {
+    "night": "sub-28",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 0:50 h",
+    "what": "The clocks jump by 80 milliseconds. The device was silent there for 675 seconds. We corrected it."
+   },
+   {
+    "night": "sub-34",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 0:44 h",
+    "what": "The clocks jump by 142 milliseconds. The sleep lab's recording paused there for 223 seconds. We corrected it."
+   },
+   {
+    "night": "sub-34",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 4:26 h",
+    "what": "The clocks jump by 151 milliseconds. The sleep lab's recording paused there for 229 seconds. We corrected it."
+   },
+   {
+    "night": "sub-35",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 4:31 h",
+    "what": "The clocks jump by 107 milliseconds. The sleep lab's recording paused there for 272 seconds. We corrected it."
+   },
+   {
+    "night": "sub-38",
+    "check": "F5",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "The signal is about 0.535 microvolts large. Brain signals have about 10 to 100. It fits if all values are multiplied by 1000."
+   },
+   {
+    "night": "sub-38",
+    "check": "Q1",
+    "level": "ask",
+    "where": "PSG_F3",
+    "what": "Only 68% of the night has a good signal. The main reason: mains hum."
+   },
+   {
+    "night": "sub-38",
+    "check": "Q1",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "Only 9% of the night has a good signal. The main reason: too weak. The longest bad part is from 0:37 h to 2:45 h."
+   },
+   {
+    "night": "sub-39",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 1:33 h",
+    "what": "The clocks jump by 93 milliseconds. The sleep lab's recording paused there for 183 seconds. We corrected it."
+   },
+   {
+    "night": "sub-42",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 5:24 h",
+    "what": "The clocks jump by 175 milliseconds. The sleep lab's recording paused there for 798 seconds. We corrected it."
+   },
+   {
+    "night": "sub-43",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 3:57 h",
+    "what": "The clocks jump by 160 milliseconds. The sleep lab's recording paused there for 438 seconds. We corrected it."
+   },
+   {
+    "night": "sub-47",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 0:13 h",
+    "what": "The clocks jump by 118 milliseconds. The sleep lab's recording paused there for 382 seconds. We corrected it."
+   },
+   {
+    "night": "sub-47",
+    "check": "Q1",
+    "level": "ask",
+    "where": "PSG_F3",
+    "what": "Only 39% of the night has a good signal. The main reason: mains hum. The longest bad part is from 4:07 h to 4:41 h."
+   },
+   {
+    "night": "sub-47",
+    "check": "Q1",
+    "level": "ask",
+    "where": "PSG_F4",
+    "what": "Only 46% of the night has a good signal. The main reason: mains hum. The longest bad part is from 2:37 h to 3:21 h."
+   },
+   {
+    "night": "sub-48",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 0:12 h",
+    "what": "The clocks jump by 164 milliseconds. The sleep lab's recording paused there for 13 seconds. We corrected it."
+   },
+   {
+    "night": "sub-50",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 0:18 h",
+    "what": "The clocks jump by 154 milliseconds. The sleep lab's recording paused there for 10 seconds. We corrected it."
+   },
+   {
+    "night": "sub-50",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 2:49 h",
+    "what": "The clocks jump by 149 milliseconds. The sleep lab's recording paused there for 313 seconds. We corrected it."
+   },
+   {
+    "night": "sub-53",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 3:32 h",
+    "what": "The clocks jump by 90 milliseconds. The sleep lab's recording paused there for 247 seconds. We corrected it."
+   },
+   {
+    "night": "sub-54",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 3:02 h",
+    "what": "The clocks jump by 156 milliseconds. The sleep lab's recording paused there for 176 seconds. We corrected it."
+   },
+   {
+    "night": "sub-57",
+    "check": "Q1",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "Only 27% of the night has a good signal. The main reason: silent. The longest bad part is from 5:17 h to 6:51 h."
+   },
+   {
+    "night": "sub-59",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 0:43 h",
+    "what": "The clocks jump by 135 milliseconds. The sleep lab's recording paused there for 134 seconds. We corrected it."
+   },
+   {
+    "night": "sub-61",
+    "check": "F5",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "The signal is about 0.359 microvolts large. Brain signals have about 10 to 100. It fits if all values are multiplied by 1000."
+   },
+   {
+    "night": "sub-61",
+    "check": "Q1",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "Only 5% of the night has a good signal. The main reason: too weak. The longest bad part is from 2:38 h to 4:43 h."
+   },
+   {
+    "night": "sub-63",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 0:51 h",
+    "what": "The clocks jump by 117 milliseconds. The sleep lab's recording paused there for 102 seconds. We corrected it."
+   },
+   {
+    "night": "sub-64",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 4:40 h",
+    "what": "The clocks jump by 124 milliseconds. The sleep lab's recording paused there for 130 seconds. We corrected it."
+   },
+   {
+    "night": "sub-65",
+    "check": "F5",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "The signal is about 0.43 microvolts large. Brain signals have about 10 to 100. It fits if all values are multiplied by 1000."
+   },
+   {
+    "night": "sub-65",
+    "check": "Q1",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "Only 29% of the night has a good signal. The main reason: too weak. The longest bad part is from 1:06 h to 2:51 h."
+   },
+   {
+    "night": "sub-66",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 7:18 h",
+    "what": "The clocks jump by 196 milliseconds. The sleep lab's recording paused there for 123 seconds. We corrected it."
+   },
+   {
+    "night": "sub-67",
+    "check": "F5",
+    "level": "ask",
+    "where": "HB_2",
+    "what": "The signal is about 0.546 microvolts large. Brain signals have about 10 to 100. It fits if all values are multiplied by 1000."
+   },
+   {
+    "night": "sub-67",
+    "check": "Q1",
+    "level": "ask",
+    "where": "HB_2",
+    "what": "Only 5% of the night has a good signal. The main reason: too weak. The longest bad part is from 0:25 h to 7:42 h."
+   },
+   {
+    "night": "sub-68",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 6:08 h",
+    "what": "The clocks jump by 191 milliseconds. The sleep lab's recording paused there for 202 seconds. We corrected it."
+   },
+   {
+    "night": "sub-73",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 3:29 h",
+    "what": "The clocks jump by 101 milliseconds. The sleep lab's recording paused there for 144 seconds. We corrected it."
+   },
+   {
+    "night": "sub-75",
+    "check": "F5",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "The signal is about 0.617 microvolts large. Brain signals have about 10 to 100. It fits if all values are multiplied by 1000."
+   },
+   {
+    "night": "sub-75",
+    "check": "Q1",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "Only 34% of the night has a good signal. The main reason: too weak. The longest bad part is from 3:16 h to 5:36 h."
+   },
+   {
+    "night": "sub-87",
+    "check": "Q1",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "Only 67% of the night has a good signal. The main reason: too weak. The longest bad part is from 6:32 h to 7:58 h."
+   },
+   {
+    "night": "sub-87",
+    "check": "Q1",
+    "level": "ask",
+    "where": "HB_2",
+    "what": "Only 59% of the night has a good signal. The main reason: too weak. The longest bad part is from 5:21 h to 6:32 h."
+   },
+   {
+    "night": "sub-90",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 4:20 h",
+    "what": "The clocks jump by 136 milliseconds. The sleep lab's recording paused there for 152 seconds. We corrected it."
+   },
+   {
+    "night": "sub-94",
+    "check": "F7",
+    "level": "ask",
+    "where": "both",
+    "what": "Left and right look exchanged: each headband channel fits the other side of the head better. The sleep lab's other electrodes (PSG_C3 and PSG_C4) say that the mistake is in the recording of the sleep lab."
+   },
+   {
+    "night": "sub-99",
+    "check": "F9",
+    "level": "fixed",
+    "where": "device, 5:53 h",
+    "what": "The clocks jump by 91 milliseconds. The sleep lab's recording paused there for 236 seconds. We corrected it."
+   },
+   {
+    "night": "sub-99",
+    "check": "Q1",
+    "level": "ask",
+    "where": "PSG_F4",
+    "what": "Only 32% of the night has a good signal. The main reason: mains hum. The longest bad part is from 4:15 h to 6:13 h."
+   },
+   {
+    "night": "sub-121",
+    "check": "S4",
+    "level": "ask",
+    "where": "scores",
+    "what": "The scores do not follow the changes of the brain signals. They may belong to another night."
+   }
+  ],
+  "count": {
+   "F12": 2,
+   "F5": 5,
+   "F7": 1,
+   "F9": 24,
+   "P1": 1,
+   "Q1": 15,
+   "S4": 3
+  },
+  "nights with messages": 34,
+  "to check": [
+   {
+    "night": "sub-8",
+    "check": "F12",
+    "level": "ask",
+    "where": "reference",
+    "what": "The recording is only 3.4 hours long. We agreed on at least 4."
+   },
+   {
+    "night": "sub-8",
+    "check": "F12",
+    "level": "ask",
+    "where": "device",
+    "what": "The recording is only 3.4 hours long. We agreed on at least 4."
+   },
+   {
+    "night": "sub-16",
+    "check": "P1",
+    "level": "ask",
+    "where": "people",
+    "what": "The age is missing or impossible for this study (allowed: 18 to 90 years)."
+   },
+   {
+    "night": "sub-38",
+    "check": "F5",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "The signal is about 0.535 microvolts large. Brain signals have about 10 to 100. It fits if all values are multiplied by 1000."
+   },
+   {
+    "night": "sub-61",
+    "check": "F5",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "The signal is about 0.359 microvolts large. Brain signals have about 10 to 100. It fits if all values are multiplied by 1000."
+   },
+   {
+    "night": "sub-65",
+    "check": "F5",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "The signal is about 0.43 microvolts large. Brain signals have about 10 to 100. It fits if all values are multiplied by 1000."
+   },
+   {
+    "night": "sub-67",
+    "check": "F5",
+    "level": "ask",
+    "where": "HB_2",
+    "what": "The signal is about 0.546 microvolts large. Brain signals have about 10 to 100. It fits if all values are multiplied by 1000."
+   },
+   {
+    "night": "sub-75",
+    "check": "F5",
+    "level": "ask",
+    "where": "HB_1",
+    "what": "The signal is about 0.617 microvolts large. Brain signals have about 10 to 100. It fits if all values are multiplied by 1000."
+   }
+  ]
+ },
+ "q6": {
+  "good epochs": 152362,
+  "bad epochs": 10399,
+  "called bad of good": 0.0063336002415300685,
+  "called bad of good ci": [
+   0.0034267848391409256,
+   0.010456144853242665
+  ],
+  "found of bad": 0.724011924223483,
+  "found of bad ci": [
+   0.5821015225427516,
+   0.8380727987290328
+  ],
+  "found of bad, not silent": 0.5376188174641534,
+  "reasons": {
+   "good": 2870,
+   "silent": 4192,
+   "clipped": 294,
+   "too weak": 2276,
+   "too strong": 210,
+   "mains hum": 506,
+   "noisy": 51
+  }
+ },
+ "q7": {
+  "nights": 93,
+  "similarity": {
+   "spindle band": {
+    "as published": -0.00527925785013195,
+    "repaired": 0.8499901398508647,
+    "as published over half": 0.30621773195224056,
+    "repaired over half": 0.9671847428126708,
+    "gain ci": [
+     0.799617361344729,
+     0.8751615075309437
+    ],
+    "nights": {
+     "as published": [
+      0.6761942007651904,
+      -0.13328041512189853,
+      0.6470278243620906,
+      0.031343831621818745,
+      0.7863805082295503,
+      0.25506851653210116,
+      0.5937892566126635,
+      0.8458232428041146,
+      0.7819096108566959,
+      -0.04766967627632964,
+      0.4585309451367312,
+      0.46685522475472463,
+      0.10946023061427074,
+      0.7661669170526711,
+      -0.08473945854881801,
+      0.8271933084975278,
+      0.01026471630542745,
+      -0.184304354357607,
+      0.22978196743002294,
+      -0.027222660478940307,
+      0.0484665662649775,
+      0.2366701411520869,
+      -0.07066541757034617,
+      -0.4517355787333259,
+      0.16820081686774188,
+      -0.07878864886849973,
+      -0.26129127983018696,
+      -0.006271807358225858,
+      0.11955749326685501,
+      -0.20397500055791867,
+      -0.46034490618153556,
+      -0.21894587239582525,
+      -0.0873793066433923,
+      0.3404968106796412,
+      -0.10152748219935122,
+      -0.2569633249180744,
+      -0.07832785375862933,
+      0.252922322398464,
+      0.05170640708164072,
+      -0.12638902391722617,
+      0.048513707745977463,
+      -0.21245659127802258,
+      -0.3277228041400183,
+      -0.00527925785013195,
+      0.1990764396005501,
+      0.32401210035043904,
+      -0.2411255286231529,
+      0.16178435361837798,
+      0.047629372077226034,
+      0.018442858048776427,
+      -0.2036127818906121,
+      0.09920250807877157,
+      0.016001910683309035,
+      0.45119897120680097,
+      -0.24789496086128068,
+      -0.011082173841133358,
+      0.09591119510061454,
+      -0.06775283733694273,
+      -0.05971511312267969,
+      0.002176790956858917,
+      -0.028296982367237218,
+      -0.04494779683250319,
+      -0.2036178639358213,
+      -0.2293891261245201,
+      -0.165510042503975,
+      0.1625945613490463,
+      -0.1068476033056231,
+      -0.05985196678248679,
+      -0.1366087130012335,
+      -0.04336253585048338,
+      0.007272048163417841,
+      -0.13579242262734503,
+      0.12943105891263967,
+      -0.09687528085341918,
+      -0.04353460239975105,
+      -0.08077727888397936,
+      0.04824326349636529,
+      -0.24265432749479623,
+      -0.02765150729585708,
+      0.02691936226871582,
+      0.057322103976139044,
+      0.1450301026705662,
+      -0.02557855532267434,
+      -0.017602070803141412,
+      -0.047553679250108304,
+      0.028968760906495864,
+      0.02813440767052544,
+      0.06235799041874428,
+      -0.08963949674331098,
+      0.019903469580162907,
+      0.018772286429821136,
+      0.024029250084465777,
+      -0.15652283265208208
+     ],
+     "repaired": [
+      0.8568170718357467,
+      0.8723261918636234,
+      0.7911941003999661,
+      0.860532608404643,
+      0.8443758374137902,
+      0.9369980135464162,
+      0.892366323413512,
+      0.9187082834984021,
+      0.9302079243780529,
+      0.9118093246277776,
+      0.8925979831831655,
+      0.8718177510875729,
+      0.8904615198811133,
+      0.8774955776510142,
+      0.879369063426644,
+      0.8800820025793074,
+      0.9140556398715826,
+      0.863041228374869,
+      0.8648740788975151,
+      0.8612937030692638,
+      0.8066896193440221,
+      0.8234501571117365,
+      0.7336006588734579,
+      0.7750849950544288,
+      0.8613995415189698,
+      0.6792064744155719,
+      0.7789162135096179,
+      0.8610308020476953,
+      0.6781798441434141,
+      0.850755721017115,
+      0.7005505847199356,
+      0.8293807972805106,
+      0.882416556496335,
+      0.8510632847582511,
+      0.8605083751135834,
+      0.8613559565038975,
+      0.8134710075321923,
+      0.855605036653302,
+      0.886626186063165,
+      0.8155969278578669,
+      0.6990281133292316,
+      0.8723084014284328,
+      0.8937519321758529,
+      0.4731620933594942,
+      0.8808902822250699,
+      0.8877733610273584,
+      0.8158245311910441,
+      0.8077946216896301,
+      0.8630768771270213,
+      0.8831697565990543,
+      0.8533275666140236,
+      0.8705245457696502,
+      0.8260982385263407,
+      0.8273866982918632,
+      0.82146116371197,
+      0.8037926475607925,
+      0.8418070478806352,
+      0.8499901398508647,
+      0.8298191567348916,
+      0.8457673770256037,
+      0.8468645251637065,
+      0.8243486887089848,
+      0.9040138948222876,
+      0.8436051289533327,
+      0.8422780326302474,
+      0.8593432357929851,
+      0.8423396766391502,
+      0.7912772591716817,
+      0.8299650009739028,
+      0.6879981670842417,
+      0.8483477054609738,
+      0.8412469481309786,
+      0.886604924012715,
+      0.8955161490953576,
+      0.8554659154856736,
+      0.7663424844173821,
+      0.7577970557190867,
+      0.8032188847847748,
+      0.8400991506627309,
+      0.8033858846952416,
+      0.8509899982331964,
+      0.8336177709736811,
+      0.8487276097043963,
+      0.8582226737721905,
+      0.8758532411862838,
+      0.8239707597672421,
+      0.7800516696335477,
+      0.7621312419866805,
+      0.8688328197718201,
+      0.8378389643423152,
+      0.8838874674630381,
+      0.8722050661806148,
+      0.8179150140668835
+     ]
+    }
+   },
+   "slow waves": {
+    "as published": 0.7692420034762587,
+    "repaired": 0.8446430000411538,
+    "as published over half": 0.8717127482026894,
+    "repaired over half": 0.9298723618593063,
+    "gain ci": [
+     0.055254704366361374,
+     0.08136280307093491
+    ],
+    "nights": {
+     "as published": [
+      0.8865798391706411,
+      0.7849909518490248,
+      0.877688836270164,
+      0.8152482806269592,
+      0.8412494336619086,
+      0.8560905423093117,
+      0.8392985746645898,
+      0.9035620472772995,
+      0.8906244761349738,
+      0.8848097815395022,
+      0.8375458654744052,
+      0.9303321409825599,
+      0.9407816748939408,
+      0.9066526603929885,
+      0.8119359650368536,
+      0.8737968239456688,
+      0.7784246989748524,
+      0.884268190743911,
+      0.8531392021029435,
+      0.9079365856360992,
+      0.7660613749022366,
+      0.7294197478041511,
+      0.6570697205644496,
+      0.6847954537277254,
+      0.6885435877157686,
+      0.7643729025956876,
+      0.7780227144453191,
+      0.7287063729917117,
+      0.5405336542725907,
+      0.7758268601393035,
+      0.6800037941933676,
+      0.8067553949766957,
+      0.7267760891847017,
+      0.7355535389268921,
+      0.8084462509782864,
+      0.8097371063100034,
+      0.7553883775126613,
+      0.7658602946135716,
+      0.7482959231112306,
+      0.6236822777441013,
+      0.7195299179383423,
+      0.8572729913459542,
+      0.8405863070871343,
+      0.6949573406341629,
+      0.7515134567069696,
+      0.6861124328469161,
+      0.7280317278007294,
+      0.5341996451938171,
+      0.7483795040363783,
+      0.7668311958135801,
+      0.7977970152233753,
+      0.8639818809558535,
+      0.8245783264930483,
+      0.5030524036940294,
+      0.7723770905088541,
+      0.691812666872715,
+      0.8148525971806692,
+      0.7246619561433023,
+      0.8507348879757063,
+      0.7429842984932378,
+      0.8391459790928304,
+      0.79877707676497,
+      0.8260376560794409,
+      0.836711081442514,
+      0.8482676215410161,
+      0.8009655727769696,
+      0.7603494195634006,
+      0.6192198778218179,
+      0.7958124732191331,
+      0.6817244064189831,
+      0.816145060596152,
+      0.8360178949496739,
+      0.9207481780171148,
+      0.7582660805314595,
+      0.8394820725577823,
+      0.5892156824347663,
+      0.6782159234896405,
+      0.7642891898393789,
+      0.6668778234308167,
+      0.6771486152785712,
+      0.7670187764820722,
+      0.7532787177793304,
+      0.7428770832796561,
+      0.7653553391520349,
+      0.7692420034762587,
+      0.695397025694134,
+      0.5996920775240988,
+      0.6933434435897494,
+      0.6855293020755654,
+      0.7628291830702403,
+      0.8147721510906831,
+      0.7835927939592326,
+      0.5784133485822576
+     ],
+     "repaired": [
+      0.8895038569956482,
+      0.8129384566737748,
+      0.876519056865332,
+      0.8326389866848024,
+      0.838555331804661,
+      0.9377406133607127,
+      0.8357888066612751,
+      0.9024703013950515,
+      0.9033614214690343,
+      0.9252448794257132,
+      0.8467343888232982,
+      0.9305608895765747,
+      0.9477057362925017,
+      0.9025810499194669,
+      0.8952712650743457,
+      0.8727988523102665,
+      0.9046279068876748,
+      0.9147638696768581,
+      0.8699286692817689,
+      0.9210524653117187,
+      0.7883226814934942,
+      0.8368872037355639,
+      0.7123244249308109,
+      0.7656864373485027,
+      0.7866964770509348,
+      0.789053726538665,
+      0.8096224980757125,
+      0.8108739588075271,
+      0.6644544694905161,
+      0.7971791149848939,
+      0.7028320415485263,
+      0.8604611703606717,
+      0.7923853470523956,
+      0.8290209748465811,
+      0.8627992674475883,
+      0.8412250636264625,
+      0.7658339616008245,
+      0.8823652565899611,
+      0.8346166347136244,
+      0.8011925836827392,
+      0.8108337767345863,
+      0.8857728933286722,
+      0.8880372486526403,
+      0.7830052385618751,
+      0.8363484880901186,
+      0.8858792014469663,
+      0.798786969679987,
+      0.6445373003246775,
+      0.8396967781002687,
+      0.842516202609092,
+      0.8598098540681415,
+      0.8887390269072049,
+      0.8937262694357813,
+      0.6940492780198879,
+      0.8465393364385054,
+      0.7817755514056639,
+      0.8760688564992727,
+      0.8332614812639055,
+      0.9059901396108094,
+      0.8458601650972073,
+      0.8582555927204936,
+      0.8724234794404,
+      0.901829951610237,
+      0.8800198017896537,
+      0.8852287964211635,
+      0.8551393671149435,
+      0.8417122226343355,
+      0.677621253582383,
+      0.8460526663708086,
+      0.7497702985241186,
+      0.8826038444532278,
+      0.8960761739579816,
+      0.9158013429936951,
+      0.860266349032978,
+      0.8841205174077287,
+      0.6724376361160374,
+      0.7916336118175579,
+      0.8446430000411538,
+      0.85295881977072,
+      0.7859465466165417,
+      0.843340439206584,
+      0.8406652705769683,
+      0.8384176037166988,
+      0.8502559566920596,
+      0.873154696977587,
+      0.802281631773279,
+      0.7008737492899885,
+      0.7856932517086519,
+      0.8422803989048729,
+      0.8388029639517016,
+      0.8948909116016694,
+      0.8810159533739933,
+      0.6729851079344615
+     ]
+    }
+   },
+   "0.5 to 30 Hz": {
+    "as published": 0.579576996477122,
+    "repaired": 0.8428811558768103,
+    "as published over half": 0.6353921135554715,
+    "repaired over half": 0.9413811781474305,
+    "gain ci": [
+     0.20436067889368803,
+     0.2610591644803609
+    ],
+    "nights": {
+     "as published": [
+      0.853493476084064,
+      0.6208464245605957,
+      0.822545259875768,
+      0.6855190509362116,
+      0.8288068357897294,
+      0.5885728970581756,
+      0.7990703967636263,
+      0.8808978934691356,
+      0.8671364478680533,
+      0.6948519392895556,
+      0.7704413527985771,
+      0.8964295252942769,
+      0.8950028371413539,
+      0.8812072568825948,
+      0.4716200504777994,
+      0.8471818636243835,
+      0.5014861287771745,
+      0.7228532532266433,
+      0.7801968363340892,
+      0.8277173522986263,
+      0.615321479930491,
+      0.5313662611910743,
+      0.33850876285854303,
+      0.3550247127737556,
+      0.4524305419445357,
+      0.6808255733814987,
+      0.5472428791326734,
+      0.46019486838032236,
+      0.3370026503070278,
+      0.6769945189061156,
+      0.5374359377344122,
+      0.641285270762684,
+      0.567283872765936,
+      0.5507631179848497,
+      0.6887636165107143,
+      0.6855342525564412,
+      0.5177582650159182,
+      0.5852749526593111,
+      0.5266075199862488,
+      0.30861715349846774,
+      0.570606613897104,
+      0.746170796195033,
+      0.7380790532143284,
+      0.5017811432330441,
+      0.6049905852847557,
+      0.34976343094046536,
+      0.5671749334486449,
+      0.40000296975135075,
+      0.5777043489496541,
+      0.5272276943127165,
+      0.6044892143712207,
+      0.777750255900686,
+      0.6116735707747336,
+      0.26246556798590437,
+      0.6170537648330893,
+      0.5473490279331982,
+      0.6137926543786129,
+      0.4753930338136218,
+      0.7837417656649923,
+      0.4670739925408832,
+      0.7677120231578245,
+      0.6013707084038658,
+      0.6569586443824715,
+      0.6801811224787164,
+      0.7474898462924401,
+      0.6494080443147913,
+      0.5513311693990608,
+      0.49186345454794766,
+      0.6442765078595458,
+      0.5077775845906318,
+      0.5927060778549434,
+      0.7243207181195321,
+      0.8398948732927078,
+      0.5445649119054803,
+      0.6952642806339042,
+      0.49187682873724325,
+      0.579576996477122,
+      0.5708748146915248,
+      0.4200663859576876,
+      0.5681038596284715,
+      0.5789402477662393,
+      0.5582292462913899,
+      0.54706016101068,
+      0.5475734429057404,
+      0.5233773975821334,
+      0.47382502837669627,
+      0.32660588040980315,
+      0.47322768217953926,
+      0.5210358501040833,
+      0.5436160461457966,
+      0.6601906616118466,
+      0.5646955073295243,
+      0.38353322516461463
+     ],
+     "repaired": [
+      0.8882450146586238,
+      0.8266759487782263,
+      0.8460458930883867,
+      0.8365489983698782,
+      0.8307858750252606,
+      0.9346698304318263,
+      0.8418497777268406,
+      0.8994111755744691,
+      0.906234478668996,
+      0.9198033095733185,
+      0.8471245293643086,
+      0.9249266093530544,
+      0.9424261724568449,
+      0.8980204044345883,
+      0.8942755549298492,
+      0.8760184038049897,
+      0.8990866906206106,
+      0.9016644098748016,
+      0.8672721347196664,
+      0.9079618784771561,
+      0.7944236542247327,
+      0.8322630106960784,
+      0.6822681515607711,
+      0.7730120868532036,
+      0.8088192833705905,
+      0.7740441003447431,
+      0.8050948499934141,
+      0.8209726141809031,
+      0.6663898151915855,
+      0.8023018448177449,
+      0.697734371917553,
+      0.8481229777741568,
+      0.8085226590419459,
+      0.8262973340909228,
+      0.8702310884280474,
+      0.8454804753320763,
+      0.777817125227962,
+      0.8740921394168728,
+      0.839220924073159,
+      0.7772215003576138,
+      0.7898112670242134,
+      0.8720381699121892,
+      0.8873019851767894,
+      0.7399334443765306,
+      0.8428811558768103,
+      0.8891331141746397,
+      0.7890891370390258,
+      0.6751761897905305,
+      0.842027515798751,
+      0.8384735217852517,
+      0.8508740980171692,
+      0.8798674379842847,
+      0.8856290098997771,
+      0.7013929747069197,
+      0.8416583080447103,
+      0.7858385846686132,
+      0.8645996042169958,
+      0.8230605734554113,
+      0.8965027586087302,
+      0.8455968757971033,
+      0.8632150318527949,
+      0.8602599812209966,
+      0.8922486116539137,
+      0.8667891139302422,
+      0.8791348483446673,
+      0.8537687232084793,
+      0.8556397704889358,
+      0.6756103105592839,
+      0.8454208001175838,
+      0.740075681923416,
+      0.8720214960401836,
+      0.8897021103691842,
+      0.9079022089605007,
+      0.8660997709571032,
+      0.8790542143514697,
+      0.6698846226784289,
+      0.775804237718883,
+      0.8151588116142932,
+      0.8576154373028992,
+      0.7847824696791398,
+      0.8409997165149172,
+      0.8333834028059885,
+      0.8373788823050592,
+      0.8398861255845662,
+      0.8611706678148511,
+      0.7953927997133353,
+      0.7412236490683322,
+      0.7328167987636811,
+      0.8274634186858869,
+      0.8394698363521738,
+      0.8870807396322518,
+      0.8802653387889094,
+      0.694988377497357
+     ]
+    }
+   }
+  },
+  "model": {
+   "published": 0.5446384058875279,
+   "repaired": 0.657280332567308,
+   "gain": 0.095395878128535,
+   "gain ci": [
+    0.08340736426529534,
+    0.10275179510373522
+   ],
+   "better": 92
+  }
+ },
+ "q10": {
+  "nights": 96,
+  "people": 76,
+  "epochs": 86430,
+  "table": [
+   [
+    12772.0,
+    350.0,
+    747.0,
+    3.0,
+    456.0
+   ],
+   [
+    794.0,
+    832.0,
+    1022.0,
+    1.0,
+    332.0
+   ],
+   [
+    964.0,
+    427.0,
+    47891.0,
+    740.0,
+    1864.0
+   ],
+   [
+    15.0,
+    0.0,
+    1639.0,
+    2072.0,
+    0.0
+   ],
+   [
+    299.0,
+    89.0,
+    1522.0,
+    3.0,
+    11596.0
+   ]
+  ],
+  "rates": {
+   "kappa": [
+    0.7739930977974753,
+    0.7486829984663911,
+    0.7968922251657478
+   ],
+   "agreement": [
+    0.869640171236839,
+    0.8534959724771709,
+    0.8835204338220423
+   ],
+   "W positive": [
+    0.8914014517029593,
+    0.8690641508487025,
+    0.9118920784946432
+   ],
+   "N1 positive": [
+    0.2791009728279101,
+    0.24004256372457217,
+    0.31617735577377015
+   ],
+   "N2 positive": [
+    0.9230042786108006,
+    0.9026298108480951,
+    0.9398239760642345
+   ],
+   "N3 positive": [
+    0.5560923242082663,
+    0.4546456587252136,
+    0.6459642070917525
+   ],
+   "REM positive": [
+    0.8583907024946332,
+    0.8211155661307253,
+    0.8901491754940137
+   ],
+   "W negative": [
+    0.9712629330670439,
+    0.9596756241046078,
+    0.9805152780021564
+   ],
+   "N1 negative": [
+    0.9896224041031049,
+    0.9878461404770698,
+    0.991241144295654
+   ],
+   "N2 negative": [
+    0.8572834645669292,
+    0.8391705945475288,
+    0.8743744021222554
+   ],
+   "N3 negative": [
+    0.9909677887405688,
+    0.9866047526399739,
+    0.9944288201274271
+   ],
+   "REM negative": [
+    0.9636318755913934,
+    0.9545183052993632,
+    0.9717315699255603
+   ]
+  },
+  "measures": {
+   "total sleep time (min)": {
+    "nights": 96,
+    "human": 375.53125,
+    "device": 372.84375,
+    "difference": -2.6875,
+    "limits": [
+     -42.71139057603103,
+     37.33639057603103
+    ]
+   },
+   "sleep efficiency (%)": {
+    "nights": 96,
+    "human": 83.38380983376958,
+    "device": 82.85841068778801,
+    "difference": -0.5253991459815766,
+    "limits": [
+     -9.286753756089078,
+     8.235955464125924
+    ]
+   },
+   "time until asleep (min)": {
+    "nights": 96,
+    "human": 37.71875,
+    "device": 35.645833333333336,
+    "difference": -2.0729166666666665,
+    "limits": [
+     -21.846474338023032,
+     17.700641004689697
+    ]
+   },
+   "awake after falling asleep (min)": {
+    "nights": 96,
+    "human": 37.713541666666664,
+    "device": 42.520833333333336,
+    "difference": 4.807291666666667,
+    "limits": [
+     -39.09785267834307,
+     48.712436011676395
+    ]
+   },
+   "time until REM (min)": {
+    "nights": 96,
+    "human": 124.453125,
+    "device": 73.10416666666667,
+    "difference": -51.348958333333336,
+    "limits": [
+     -205.0525400638781,
+     102.35462339721141
+    ]
+   },
+   "N1 (min)": {
+    "nights": 96,
+    "human": 15.526041666666666,
+    "device": 8.84375,
+    "difference": -6.682291666666667,
+    "limits": [
+     -22.8961491887252,
+     9.531565855391865
+    ]
+   },
+   "N2 (min)": {
+    "nights": 96,
+    "human": 270.2395833333333,
+    "device": 275.109375,
+    "difference": 4.869791666666667,
+    "limits": [
+     -57.559766092950724,
+     67.29934942628405
+    ]
+   },
+   "N3 (min)": {
+    "nights": 96,
+    "human": 19.40625,
+    "device": 14.682291666666666,
+    "difference": -4.723958333333333,
+    "limits": [
+     -33.904745432820796,
+     24.456828766154132
+    ]
+   },
+   "REM (min)": {
+    "nights": 96,
+    "human": 70.359375,
+    "device": 74.20833333333333,
+    "difference": 3.8489583333333335,
+    "limits": [
+     -41.356253906411226,
+     49.0541705730779
+    ]
+   }
+  },
+  "met": {
+   "kappa": true,
+   "W": true,
+   "N2": true,
+   "N3": false,
+   "REM": true
+  },
+  "planning": {
+   "10": {
+    "kappa": 0.931,
+    "W": 0.997,
+    "N2": 0.997,
+    "N3": 0.006,
+    "REM": 0.753,
+    "all": 0.005
+   },
+   "20": {
+    "kappa": 1.0,
+    "W": 1.0,
+    "N2": 1.0,
+    "N3": 0.001,
+    "REM": 0.924,
+    "all": 0.001
+   },
+   "30": {
+    "kappa": 1.0,
+    "W": 1.0,
+    "N2": 1.0,
+    "N3": 0.0,
+    "REM": 0.994,
+    "all": 0.0
+   },
+   "40": {
+    "kappa": 1.0,
+    "W": 1.0,
+    "N2": 1.0,
+    "N3": 0.0,
+    "REM": 0.998,
+    "all": 0.0
+   },
+   "60": {
+    "kappa": 1.0,
+    "W": 1.0,
+    "N2": 1.0,
+    "N3": 0.0,
+    "REM": 1.0,
+    "all": 0.0
+   },
+   "80": {
+    "kappa": 1.0,
+    "W": 1.0,
+    "N2": 1.0,
+    "N3": 0.0,
+    "REM": 1.0,
+    "all": 0.0
+   },
+   "120": {
+    "kappa": 1.0,
+    "W": 1.0,
+    "N2": 1.0,
+    "N3": 0.0,
+    "REM": 1.0,
+    "all": 0.0
+   }
+  }
+ },
+ "about": {
+  "part": "test",
+  "code": "0.1.0 (c041b8c)",
+  "config": "ddee44f744916eac",
+  "started": "2026-12-29 00:47",
+  "corrected": [
+   "In Q2, jumps that a night already had before were counted as false if the pause around them was longer than five minutes.",
+   "In Q8, the computer's stages were placed at the start of the file, although the authors' program starts where all five experts have begun."
+  ]
+ },
+ "hours": 751.2297222222222,
+ "seconds per night": 311.92783455302316,
+ "q4": {
+  "pairs": [
+   {
+    "person": "x002",
+    "device": "FAROS",
+    "same": true,
+    "expert": true,
+    "ratio": 1.0,
+    "shift": -178.78906308574474,
+    "drift": [
+     383.14606157565055,
+     435.1319688916221
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 3.7082765059039957,
+     "median": 0.14269766393226746,
+     "q95": 0.4772006453322317,
+     "q99": 0.7425805825869246,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 160.92134586176599,
+     "q95": 310.17960757081937,
+     "q99": 439.54232198148014,
+     "over10": 0.9719626168224299,
+     "over20": 0.9345794392523364
+    }
+   },
+   {
+    "person": "x002",
+    "device": "HX",
+    "same": true,
+    "expert": true,
+    "ratio": 1.0,
+    "shift": -178.19289596107814,
+    "drift": [
+     78.91196489015569
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 0.2265239836560795,
+     "median": 0.012826205022520298,
+     "q95": 0.025224869919981963,
+     "q99": 0.027713154081538956,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 35.51038420050645,
+     "q95": 69.83708892774416,
+     "q99": 76.72610346275177,
+     "over10": 0.8571428571428571,
+     "over20": 0.7226890756302521
+    }
+   },
+   {
+    "person": "x002",
+    "device": "SOT",
+    "same": true,
+    "expert": true,
+    "ratio": 1.0,
+    "shift": -73.0850920206412,
+    "drift": [
+     26.74344918336402
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 25.001930584039656,
+     "median": 0.2593006367703765,
+     "q95": 0.49742505466845444,
+     "q99": 0.5558541317327581,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 12.034552132433873,
+     "q95": 23.086282507541966,
+     "q99": 25.798068254687223,
+     "over10": 0.5833333333333334,
+     "over20": 0.16666666666666666
+    }
+   },
+   {
+    "person": "x003",
+    "device": "FAROS",
+    "same": true,
+    "expert": true,
+    "ratio": 1.0,
+    "shift": -47.150508550159984,
+    "drift": [
+     356.4752735466451,
+     226.5050399086317
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": -0.06443889242291334,
+     "median": 0.2641777341523266,
+     "q95": 1.0511858490360737,
+     "q99": 1.300074861291023,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 129.1078727479089,
+     "q95": 282.09777592675067,
+     "q99": 306.25885813198295,
+     "over10": 0.9668874172185431,
+     "over20": 0.9271523178807947
+    }
+   },
+   {
+    "person": "x003",
+    "device": "HX",
+    "same": true,
+    "expert": true,
+    "ratio": 1.0,
+    "shift": -362.61929660050396,
+    "drift": [
+     78.7492313166739
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": -3.52614720532074,
+     "median": 0.3446978762440267,
+     "q95": 0.6757892576927382,
+     "q99": 0.7392862348751805,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 44.887061850431564,
+     "q95": 88.0022659965789,
+     "q99": 96.27093528479236,
+     "over10": 0.8874172185430463,
+     "over20": 0.7814569536423841
+    }
+   },
+   {
+    "person": "x003",
+    "device": "SOT",
+    "same": true,
+    "expert": true,
+    "ratio": 1.0,
+    "shift": -292.7994503253121,
+    "drift": [
+     26.928935166203324
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 0.0025575552626833087,
+     "median": 0.3824345208158775,
+     "q95": 0.7397088761322834,
+     "q99": 0.8202214069115144,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 15.349493044595874,
+     "q95": 29.689151020704685,
+     "q99": 32.92062324044309,
+     "over10": 0.6754966887417219,
+     "over20": 0.3708609271523179
+    }
+   },
+   {
+    "person": "x004",
+    "device": "FAROS",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -581.3140565503197,
+    "drift": [
+     288.81013610844514,
+     352.8980706303996
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 0.013314678199094487,
+     "median": 1.681278622697846,
+     "q95": 3.3744114899718616,
+     "q99": 3.6992511024936907,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10290.815274856186,
+     "q95": 19958.732165707985,
+     "q99": 21174.038317107228,
+     "over10": 0.9914529914529915,
+     "over20": 0.9914529914529915
+    }
+   },
+   {
+    "person": "x004",
+    "device": "HX",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -200.9876516595899,
+    "drift": [
+     41.8518611491426
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": -2.95523001454967,
+     "median": 0.5051174497339161,
+     "q95": 0.9445696310663719,
+     "q99": 0.99036694651204,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10781.166662482747,
+     "q95": 20160.78165884301,
+     "q99": 21138.27410290803,
+     "over10": 0.9915966386554622,
+     "over20": 0.9915966386554622
+    }
+   },
+   {
+    "person": "x004",
+    "device": "SOT",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -65.90545603257489,
+    "drift": [
+     -11.17164428315721
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 13.224625629504771,
+     "median": 0.711629701640959,
+     "q95": 1.3324652690023697,
+     "q99": 1.3952849945556878,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10444.859665263039,
+     "q95": 19557.09930426868,
+     "q99": 20479.128295409162,
+     "over10": 0.991304347826087,
+     "over20": 0.991304347826087
+    }
+   },
+   {
+    "person": "x006",
+    "device": "FAROS",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -218.59120391166303,
+    "drift": [
+     290.96852009658994,
+     176.8001842063937
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": -0.32483575279229626,
+     "median": 1.0842204282983658,
+     "q95": 3.2048006292370697,
+     "q99": 3.6955271457077288,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10313.428693758055,
+     "q95": 19586.92324027438,
+     "q99": 20671.873807531236,
+     "over10": 0.991304347826087,
+     "over20": 0.991304347826087
+    }
+   },
+   {
+    "person": "x006",
+    "device": "HX",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": 11.452259754861497,
+    "drift": [
+     40.20682075109938
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": -5.555661615289864,
+     "median": 0.06824087523682465,
+     "q95": 0.13041589503330894,
+     "q99": 0.13627955537693026,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 9703.71623759587,
+     "q95": 18544.87992073864,
+     "q99": 19378.68072337643,
+     "over10": 0.9908256880733946,
+     "over20": 0.9908256880733946
+    }
+   },
+   {
+    "person": "x006",
+    "device": "SOT",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -40.49945052629754,
+    "drift": [
+     -11.32249035064956
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 9.88436588284003,
+     "median": 0.007529490574142983,
+     "q95": 0.014238804462607387,
+     "q99": 0.014894945709702512,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10084.755445947281,
+     "q95": 19070.992887961038,
+     "q99": 19949.807291107772,
+     "over10": 1.0,
+     "over20": 1.0
+    }
+   },
+   {
+    "person": "x007",
+    "device": "FAROS",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -22.617651275813245,
+    "drift": [
+     276.66286666395723,
+     196.1260291438729
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 0.28626341637050245,
+     "median": 0.22308469948484344,
+     "q95": 0.6486443708553224,
+     "q99": 0.742417445657111,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10865.80927726999,
+     "q95": 20464.24740233906,
+     "q99": 21221.515259007934,
+     "over10": 1.0,
+     "over20": 1.0
+    }
+   },
+   {
+    "person": "x007",
+    "device": "HX",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -43.827244720847034,
+    "drift": [
+     40.71345628760667
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": -2.1513562876407377,
+     "median": 0.13872011899707104,
+     "q95": 0.26148742430649463,
+     "q99": 0.27512823574010303,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10781.678944670544,
+     "q95": 20323.46481070407,
+     "q99": 21383.66324026331,
+     "over10": 1.0,
+     "over20": 1.0
+    }
+   },
+   {
+    "person": "x007",
+    "device": "SOT",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -20.34647520315772,
+    "drift": [
+     -11.125592529398716
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 2.77088547375115,
+     "median": 0.10701238556976023,
+     "q95": 0.20332353244612023,
+     "q99": 0.21331135496467368,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10805.006516638401,
+     "q95": 20529.512381612753,
+     "q99": 21537.979656498803,
+     "over10": 0.9917355371900827,
+     "over20": 0.9917355371900827
+    }
+   },
+   {
+    "person": "x009",
+    "device": "FAROS",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -162.139774470615,
+    "drift": [
+     307.82215043455017,
+     199.51052895844154
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 0.08979061183822523,
+     "median": 0.26014040338395716,
+     "q95": 0.5516280326929746,
+     "q99": 0.5892836418564684,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 11067.22760403423,
+     "q95": 21160.07580153149,
+     "q99": 21947.54384741865,
+     "over10": 1.0,
+     "over20": 1.0
+    }
+   },
+   {
+    "person": "x009",
+    "device": "HX",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -192.08075257966564,
+    "drift": [
+     39.94979212012585
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": -5.989264600088973,
+     "median": 0.0965010816571521,
+     "q95": 0.18366334935251416,
+     "q99": 0.1923173171090653,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 11141.423346663942,
+     "q95": 21204.644433973775,
+     "q99": 22203.778527642164,
+     "over10": 0.991869918699187,
+     "over20": 0.991869918699187
+    }
+   },
+   {
+    "person": "x009",
+    "device": "SOT",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -290.00205552885024,
+    "drift": [
+     -11.446555561774037
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 10.648421354517268,
+     "median": 0.35383961028401245,
+     "q95": 0.6734366776584011,
+     "q99": 0.7049398171784561,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 11165.322648336427,
+     "q95": 21250.130201672404,
+     "q99": 22244.20408907235,
+     "over10": 0.992,
+     "over20": 0.992
+    }
+   },
+   {
+    "person": "x010",
+    "device": "FAROS",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -0.5437688156301188,
+    "drift": [
+     331.8747306835693,
+     371.8186788001903
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": -0.11969304102876777,
+     "median": 0.04424297719651804,
+     "q95": 0.6904335412514228,
+     "q99": 0.7854497237417489,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10632.681594539805,
+     "q95": 20914.265802942555,
+     "q99": 22909.884609035304,
+     "over10": 0.9915966386554622,
+     "over20": 0.9915966386554622
+    }
+   },
+   {
+    "person": "x010",
+    "device": "HX",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -66.69499641815402,
+    "drift": [
+     40.86270093144112
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": -3.9655411032981647,
+     "median": 0.0628989850497419,
+     "q95": 0.12160470441813231,
+     "q99": 0.12747527631695732,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10781.611784580833,
+     "q95": 20844.4494501897,
+     "q99": 21850.733216750697,
+     "over10": 0.9917355371900827,
+     "over20": 0.9917355371900827
+    }
+   },
+   {
+    "person": "x010",
+    "device": "SOT",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -146.72385118878967,
+    "drift": [
+     -11.112458159651807
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 0.16399945934608695,
+     "median": 0.08951379697919037,
+     "q95": 0.16899587536123306,
+     "q99": 0.17702125022687196,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10444.833919299414,
+     "q95": 19719.126106263666,
+     "q99": 20655.55949213186,
+     "over10": 1.0,
+     "over20": 1.0
+    }
+   },
+   {
+    "person": "x011",
+    "device": "FAROS",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -670.1772513432736,
+    "drift": [
+     198.9503121515381,
+     322.96397478815965
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": -0.14348864658586535,
+     "median": 0.18137153176667198,
+     "q95": 0.3947348640622294,
+     "q99": 0.5032057535163404,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 9639.42512357869,
+     "q95": 18399.131937638274,
+     "q99": 19275.50187826616,
+     "over10": 0.9908256880733946,
+     "over20": 0.9908256880733946
+    }
+   },
+   {
+    "person": "x011",
+    "device": "HX",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -42.50381744922715,
+    "drift": [
+     40.308950595226584
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": -4.38381363761664,
+     "median": 0.038696369529134245,
+     "q95": 0.0742325353556339,
+     "q99": 0.07779260150300615,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10781.860972232153,
+     "q95": 20683.20329839874,
+     "q99": 21675.134507843963,
+     "over10": 1.0,
+     "over20": 1.0
+    }
+   },
+   {
+    "person": "x011",
+    "device": "SOT",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -131.23762539378822,
+    "drift": [
+     -11.095167882618423
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 15.639549158834143,
+     "median": 0.4760918451438556,
+     "q95": 0.8975502000371449,
+     "q99": 0.9411008967034816,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 10985.076039306277,
+     "q95": 20709.56958229885,
+     "q99": 21714.43391507463,
+     "over10": 1.0,
+     "over20": 1.0
+    }
+   },
+   {
+    "person": "x013",
+    "device": "FAROS",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -313.43578282962517,
+    "drift": [
+     273.1176566675479,
+     202.02668840347445,
+     241.02658243052002
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 0.028879109549961868,
+     "median": 0.42762201699986235,
+     "q95": 2.523546635188722,
+     "q99": 2.7934700917592172,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 11955.70284662773,
+     "q95": 23123.81469715857,
+     "q99": 24786.33359567861,
+     "over10": 1.0,
+     "over20": 1.0
+    }
+   },
+   {
+    "person": "x013",
+    "device": "HX",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -189.40326868997386,
+    "drift": [
+     40.5542395930005
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": -4.687609779921331,
+     "median": 0.10842279237976982,
+     "q95": 0.20898886077880263,
+     "q99": 0.21725413455020434,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 12399.013181010672,
+     "q95": 23899.547146006043,
+     "q99": 24844.74728125402,
+     "over10": 1.0,
+     "over20": 1.0
+    }
+   },
+   {
+    "person": "x013",
+    "device": "SOT",
+    "same": true,
+    "expert": true,
+    "ratio": 1.024,
+    "shift": -20.84164990183534,
+    "drift": [
+     -10.187008481071205
+    ],
+    "jumps": [],
+    "against expert": {
+     "constant": 5.675874535882031,
+     "median": 0.45067546966492955,
+     "q95": 0.8615854559693048,
+     "q99": 0.89657908106318,
+     "over10": 0.0,
+     "over20": 0.0
+    },
+    "raw": {
+     "constant": 0.0,
+     "median": 12245.195374325476,
+     "q95": 23409.932333269076,
+     "q99": 24360.735738805,
+     "over10": 0.9927007299270073,
+     "over20": 0.9927007299270073
+    }
+   }
+  ],
+  "aligned": 27,
+  "compared": 27,
+  "largest q95": 3.3744114899718616,
+  "median q95": 0.5516280326929746,
+  "largest constant": 25.001930584039656,
+  "wrong rates": [
+   "x004",
+   "x006",
+   "x007",
+   "x009",
+   "x010",
+   "x011",
+   "x013"
+  ],
+  "loops": 36,
+  "loops q95 median": 1.1348871822974613,
+  "loops q95 largest": 6.079656341327677,
+  "seconds": 1.140660250628436,
+  "drift": [
+   -11.446555561774037,
+   435.1319688916221
+  ]
+ },
+ "pulse": {
+  "nights": 78,
+  "jumps": [
+   {
+    "night": "sub-34",
+    "hour": 4.448111734085955,
+    "eeg": -151.20648247539967,
+    "pulse": -166.39294844170885
+   },
+   {
+    "night": "sub-39",
+    "hour": 1.5607171984738382,
+    "eeg": -92.77696341508921,
+    "pulse": -140.3597406747602
+   },
+   {
+    "night": "sub-43",
+    "hour": 3.96539036280869,
+    "eeg": -159.82684027851653,
+    "pulse": -191.05924456205983
+   },
+   {
+    "night": "sub-47",
+    "hour": 0.2230870960243399,
+    "eeg": -117.56249683596116,
+    "pulse": -122.00868013017931
+   },
+   {
+    "night": "sub-53",
+    "hour": 3.540017731687143,
+    "eeg": -89.74084030124683,
+    "pulse": -71.73313069797726
+   },
+   {
+    "night": "sub-54",
+    "hour": 3.04491521007752,
+    "eeg": -156.17955530249952,
+    "pulse": -103.89700466909088
+   },
+   {
+    "night": "sub-59",
+    "hour": 0.7179306054759224,
+    "eeg": -134.95882516791164,
+    "pulse": -140.27482080157762
+   },
+   {
+    "night": "sub-63",
+    "hour": 0.8556946882568168,
+    "eeg": -116.91305450760336,
+    "pulse": -136.16686411377077
+   },
+   {
+    "night": "sub-64",
+    "hour": 4.6765766036270415,
+    "eeg": -124.45800768574962,
+    "pulse": -105.81619235373557
+   },
+   {
+    "night": "sub-68",
+    "hour": 6.148108705721734,
+    "eeg": -191.29008381099686,
+    "pulse": -179.77174881958064
+   },
+   {
+    "night": "sub-73",
+    "hour": 3.4978255156629667,
+    "eeg": -101.13226188004408,
+    "pulse": -152.15595334238955
+   },
+   {
+    "night": "sub-90",
+    "hour": 4.346756442006694,
+    "eeg": -135.95057533585586,
+    "pulse": -176.24395649903207
+   },
+   {
+    "night": "sub-99",
+    "hour": 5.889285957312926,
+    "eeg": -91.17465615588289,
+    "pulse": -105.94399471652765
+   }
+  ],
+  "slipped": [
+   {
+    "night": "sub-34",
+    "hour": 0.7477370238494421,
+    "eeg": -141.5594856883868,
+    "pulse": -1403.8462035039615
+   }
+  ],
+  "same direction": 13,
+  "difference": 18.641815332014048,
+  "mean eeg": -127.93620331944287,
+  "mean pulse": -137.83263690941462,
+  "quiet": [
+   -1.1292158985258884,
+   -1.49158050458048,
+   12.724236722732929,
+   7.932582573859724,
+   20.50603704811234,
+   19.496523179405894,
+   -4.014710622278362,
+   -0.8731438936193806,
+   49.85719841390256,
+   -25.644027176918023,
+   6.006396696008213,
+   -1.2403194116936138,
+   -7.643123219794046,
+   -8.956769963857315,
+   6.459069072178374,
+   79.86468887238034,
+   24.243956420284995,
+   1.4095838697665737,
+   -63.84024109383857,
+   -2.331659191335195,
+   -21.289265990129834,
+   -6.661171542508123,
+   -0.01812007541572569,
+   4.744297470306889,
+   -64.65120254719125,
+   17.766156448554483,
+   -20.413450621981703,
+   38.937881375382254,
+   47.797793050493404,
+   -118.20526597399937,
+   -3.015926674312431,
+   5.02672665883671,
+   16.40513493610391,
+   18.68893046614345,
+   -31.116200122971062,
+   5.993452839136976,
+   8.987025867881071,
+   15.910981208989854,
+   40.17856258104734,
+   22.080074004994543,
+   5.712553507180595,
+   -6.565541646057688,
+   17.534450802456817,
+   21.157590928053764,
+   -59.53640911533637,
+   -9.829704600610576,
+   -10.698943972586381,
+   16.89823864422073,
+   -37.778590468175786,
+   -1.7489460133757497,
+   1.646924971137234,
+   1.8779767155854241,
+   -33.47156699082023,
+   -5.598488074101769,
+   -2.0657524404715173
+  ],
+  "quiet size": 10.698943972586381
+ },
+ "q8": {
+  "nights": 55,
+  "table": {
+   "computer alone": {
+    "kappa": 0.7143509310719443,
+    "ci": [
+     0.6843311297027196,
+     0.7417367725009403
+    ],
+    "cost": 0.0
+   },
+   "one expert": {
+    "kappa": 0.6653455286039344,
+    "ci": [
+     0.6354565560504578,
+     0.6940767822290886
+    ],
+    "cost": 1.0
+   },
+   "one expert, second look at random epochs": {
+    "kappa": 0.6732385468177412,
+    "ci": [
+     0.6437437814233947,
+     0.7016211348637057
+    ],
+    "cost": 1.23615210255505
+   },
+   "one expert, second look where the computer disagrees": {
+    "kappa": 0.7226868991725468,
+    "ci": [
+     0.6956128804761004,
+     0.7483204951456279
+    ],
+    "cost": 1.1881970395051495
+   },
+   "two experts, a third decides": {
+    "kappa": 0.700720100766188,
+    "ci": [
+     0.6699345857745554,
+     0.7297935011238486
+    ],
+    "cost": 2.22373981749993
+   },
+   "three experts": {
+    "kappa": 0.7007859678179729,
+    "ci": [
+     0.6698313709249415,
+     0.730011847843652
+    ],
+    "cost": 3.0
+   }
+  },
+  "pair kappa": 0.6748866592509853,
+  "against two and a third": {
+   "difference": 0.021966798406358998,
+   "ci": [
+    0.016275326222363135,
+    0.027936497809051667
+   ]
+  },
+  "against random places": {
+   "difference": 0.04944835235480553,
+   "ci": [
+    0.045025585493440066,
+    0.05389435507366126
+   ]
+  },
+  "against three": {
+   "difference": 0.021900931354574108,
+   "ci": [
+    0.015933819525230427,
+    0.028238208656223326
+   ]
+  },
+  "against one": {
+   "difference": 0.05734137056861244,
+   "ci": [
+    0.05198552478534681,
+    0.06281140543629939
+   ]
+  }
+ },
+ "q9": {
+  "odd": [
+   {
+    "night": "18482adf",
+    "file": "expert 3",
+    "kappa": 0.38003747209743394,
+    "late": 0,
+    "kappa there": 0.38003747209743394,
+    "word": "does not fit"
+   },
+   {
+    "night": "4b72b905",
+    "file": "expert 3",
+    "kappa": 0.39121168392907163,
+    "late": 0,
+    "kappa there": 0.39121168392907163,
+    "word": "does not fit"
+   },
+   {
+    "night": "4b72b905",
+    "file": "expert 4",
+    "kappa": 0.3801951751126962,
+    "late": 0,
+    "kappa there": 0.3801951751126962,
+    "word": "does not fit"
+   },
+   {
+    "night": "4b72b905",
+    "file": "expert 5",
+    "kappa": 0.385746557277519,
+    "late": 0,
+    "kappa there": 0.385746557277519,
+    "word": "does not fit"
+   },
+   {
+    "night": "90aef91a",
+    "file": "expert 1",
+    "kappa": 0.30331519167341686,
+    "late": 0,
+    "kappa there": 0.30331519167341686,
+    "word": "does not fit"
+   },
+   {
+    "night": "a79d1f0e",
+    "file": "expert 2",
+    "kappa": 0.3339627953173089,
+    "late": 0,
+    "kappa there": 0.3339627953173089,
+    "word": "does not fit"
+   },
+   {
+    "night": "a79d1f0e",
+    "file": "expert 5",
+    "kappa": 0.37705293538264195,
+    "late": 0,
+    "kappa there": 0.37705293538264195,
+    "word": "does not fit"
+   },
+   {
+    "night": "c11c730f",
+    "file": "expert 1",
+    "kappa": 0.3554422647445504,
+    "late": 0,
+    "kappa there": 0.3554422647445504,
+    "word": "does not fit"
+   },
+   {
+    "night": "cebd3520",
+    "file": "expert 1",
+    "kappa": 0.3922968078301872,
+    "late": 0,
+    "kappa there": 0.3922968078301872,
+    "word": "does not fit"
+   },
+   {
+    "night": "cebd3520",
+    "file": "expert 2",
+    "kappa": 0.3285537306547983,
+    "late": 0,
+    "kappa there": 0.3285537306547983,
+    "word": "does not fit"
+   },
+   {
+    "night": "cebd3520",
+    "file": "expert 4",
+    "kappa": 0.2589450882703347,
+    "late": 0,
+    "kappa there": 0.2589450882703347,
+    "word": "does not fit"
+   }
+  ],
+  "files": 275,
+  "moved": [
+   50,
+   52
+  ],
+  "moved noticed": 52,
+  "other night": [
+   51,
+   52
+  ]
+ }
+}

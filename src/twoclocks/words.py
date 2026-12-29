@@ -48,8 +48,8 @@ def summary(n: dict) -> str:
     t, spindle = q1["table"], q7["similarity"]["spindle band"]
     kinds = [v["found"] / max(v["cases"], 1) for v in q5["faults"].values()]
     rows = [
-        ("Two recordings of the same night with the same start time", f"In the median night the clocks are up to **{t['as published']['q95']:.0f} ms** apart (95 % of the time). {q1['with jumps']} of {q1['aligned']} nights contain a sudden jump", f"**{t['TwoClocks']['q95']:.1f} ms**, and 10 ms or better in {t['TwoClocks']['within10']} of {q1['aligned']} nights (one straight line: {t['one line']['within10']})"),
-        ("Clock errors that I built in", f"{q2['visible']} breaks of 20 ms to 60 s, drift, wrong sampling rates", f"**{q2['found']} of {q2['visible']}** breaks found, {q2['false']} false ones in {q2['nights']} nights"),
+        ("Two recordings of the same night with the same start time", f"In a typical night (median), the clocks are up to **{t['as published']['q95']:.0f} ms** apart for 95 % of the time. In {q1['with jumps']} of {q1['aligned']} nights a clock jumps", f"**{t['TwoClocks']['q95']:.1f} ms**, and 10 ms or better in {t['TwoClocks']['within10']} of {q1['aligned']} nights (one straight line: {t['one line']['within10']})"),
+        ("Clock errors that I built in", f"{q2['visible']} breaks of 20 ms to 60 s, drift, wrong sampling rates", f"**{q2['found']} of {q2['visible']}** breaks found, {q2['false'] or 'no'} false {'alarm' if q2['false'] == 1 else 'alarms'} in {q2['nights']} nights"),
         ("Recordings of different nights", f"{q3['pairs']} wrong pairs, {q3['same person']} of them from the same person", f"**{q3['accepted']}** accepted"),
     ]
     if "q4" in n:
@@ -62,7 +62,7 @@ def summary(n: dict) -> str:
         b = n["q8"]["table"]
         a, c = b["two experts, a third decides"], b["one expert, second look where the computer disagrees"]
         rows.append(("Money for expert scoring", f"two experts and a third: kappa {a['kappa']:.2f} for {a['cost']:.1f} scored epochs per epoch", f"kappa **{c['kappa']:.2f}** for **{c['cost']:.1f}**: a second expert only where a computer disagrees"))
-    return "\n".join(["| | before, or the task | TwoClocks |", "|---|---|---|", *(f"| {a} | {b} | {c} |" for a, b, c in rows)])
+    return "\n".join(["| | the files as published, or the task | TwoClocks |", "|---|---|---|", *(f"| {a} | {b} | {c} |" for a, b, c in rows)])
 
 
 def results(n: dict, rehearsal: bool = False) -> str:
@@ -74,6 +74,8 @@ def results(n: dict, rehearsal: bool = False) -> str:
     v = verdicts(n)
     out += [f"## {sum(x[3] for x in v)} of {len(v)} criteria are met", "", "| question | criterion | result | |", "|---|---|---|---|"]
     out += [f"| {a} | {b} | {c} | {'met' if d else '**not met**'} |" for a, b, c, d in v]
+    if n.get("about", {}).get("corrected"):
+        out += ["", "**Corrected after the first evaluation:** " + " ".join(n["about"]["corrected"]) + " The methods were not changed. The first numbers are in the [plan](ANALYSIS_PLAN.md#changes-after-the-plan)."]
 
     names = {"as published": "files as published", "one shift": "best single shift", "one line": "one straight line (Luna's method)", "TwoClocks": "TwoClocks"}
     out += ["", "## Q1. How far apart are the clocks?", "", "![Clock difference of all nights](figures/clocks.png)", "", "![Error per night and method](figures/errors.png)", ""]
@@ -83,6 +85,8 @@ def results(n: dict, rehearsal: bool = False) -> str:
         out.append(f"| {name} | {t['median']:.1f} | {t['q95']:.1f} | {t['worst']:.0f} | {share(t['within10'], q1['aligned'])} | {t['over20']:.0%} |")
     a, b = q1["table"]["one line"], q1["table"]["TwoClocks"]
     out += ["", f"In the {q1['aligned'] - q1['with jumps']} nights without a jump, one straight line leaves {a['q95 without jumps']:.1f} ms (median of the 95 % errors) and TwoClocks {b['q95 without jumps']:.1f} ms." + (f" In the {q1['with jumps']} nights with a jump it is {a['q95 with jumps']:.0f} ms against {b['q95 with jumps']:.1f} ms. So a straight line is good enough as long as nothing happens; the difference is made by the nights in which a clock jumps or bends." if q1["with jumps"] else ""), ""]
+    if q1["untested"]:
+        out += [f"{len(q1['untested'])} nights ({', '.join(q1['untested'])}) have a time map but no test: one of the two electrodes of the headband had no contact, so there is no other side of the head. For all methods they count as nights that did not reach 10 ms.", ""]
     if q1["jumps"]:
         out += ["Every jump that was found. Left and right are the sizes that each side of the head shows on its own:", "", "| night | at hour | jump (ms) | left | right | what happened there |", "|---|---|---|---|---|---|"]
         for j in q1["jumps"]:
@@ -93,11 +97,11 @@ def results(n: dict, rehearsal: bool = False) -> str:
     if n.get("pulse", {}).get("jumps"):
         p = n["pulse"]
         out += ["### An independent witness: the pulse", "", "*Added after the plan, without a criterion. Its settings were fixed on the design nights before the test nights were opened.*", "", "![Jumps in the EEG and in the pulse](figures/pulse.png)", ""]
-        out += [f"Both devices also measure the pulse, with light at the forehead and at the finger. This needs no electrode and no brain signal. For {len(p['jumps'])} of the {len(q1['jumps'])} jumps, both pulse sensors exist and have a usable signal before and after it. In {share(p['same direction'], len(p['jumps']))} of them the pulse waves jump in the same direction as the EEG, and the size differs by {p['difference']:.0f} ms (median)." + (f" The correlation is {p['correlation']:.2f}." if p["correlation"] is not None else "") + (f" At {len(p['quiet'])} places without a clock jump, the pulse changes by {p['quiet size']:.0f} ms (median): the time from the heart to the finger depends on the position of the body, so the pulse can confirm a jump, but it cannot measure it as well as the EEG." if p["quiet"] else ""), ""]
+        out += [f"Both devices also measure the pulse, with light at the forehead and at the finger. This needs no electrode and no brain signal. For {len(p['jumps'])} of the {len(q1['jumps'])} jumps, both pulse sensors exist and have a usable signal before and after it. In {share(p['same direction'], len(p['jumps']))} of them the pulse waves jump in the same direction as the EEG. The size differs by {p['difference']:.0f} ms (median); on average the clock jumps by {p['mean eeg']:+.0f} ms in the EEG and by {p['mean pulse']:+.0f} ms in the pulse." + "".join(f" In one more place ({j['night']}, hour {j['hour']:.2f}) the search took the neighbouring heart beat, about a second away ({j['pulse']:+.0f} ms), so this place says nothing." for j in p["slipped"]) + (f" At {len(p['quiet'])} places without a clock jump, the pulse changes by {p['quiet size']:.0f} ms (median): the time from the heart to the finger depends on the position of the body, so the pulse can confirm a jump, but it cannot measure it as well as the EEG." if p["quiet"] else ""), ""]
 
     out += ["## Q2. Clock errors that are known exactly", "", f"{q2['breaks']} breaks were built into {q2['nights']} nights. {q2['visible']} of them have enough signal on both sides to be seen, {q2['found without trace'][1]} without any trace in the file. Found: {share(q2['found'], q2['visible'])}, without a trace: {share(*q2['found without trace'])}."]
     if q2["late"] is not None:
-        out.append(f"The place is off by {q2['late']:.1f} s and the size by {q2['wrong ms']:.1f} ms (medians). The smallest break was {1000 * q2['smallest']:.0f} ms.")
+        out.append(f"The place is off by {q2['late']:.1f} s and the size by {q2['wrong ms']:.1f} ms (medians). The smallest of them changed the clock by {1000 * q2['smallest']:.0f} ms.")
     out += ["", "| | nights with 10 ms or better | middle night (95 % error) | no answer |", "|---|---|---|---|"]
     for k, t in q2["table"].items():
         size = "" if t["median q95"] is None else f"{t['median q95']:.1f} ms" if t["median q95"] < 1000 else f"{t['median q95'] / 1000:.0f} s"
@@ -125,7 +129,9 @@ def results(n: dict, rehearsal: bool = False) -> str:
         out.append(f"| {k} | {f['check']} | {share(f['found'], f['cases'])} | {f['message']} |")
     out += ["", f"The untouched nights: {q5['nights with messages']} of {q1['nights']} have at least one message.", "", "| check | messages | what must be true |", "|---|---|---|"]
     out += [f"| {c} | {k} | {CHECKS[c][1]} |" for c, k in q5["count"].items()]
-    out += [""]
+    out += ["", "What stands behind these messages, and which of them are wrong, is in [FINDINGS.md](FINDINGS.md).", "", "<details><summary>All messages about the untouched nights</summary>", "", "| night | check | where | message |", "|---|---|---|---|"]
+    out += [f"| {m['night']} | {m['check']} | {m['where']} | {m['what']} |" for m in q5["messages"]]
+    out += ["", "</details>", ""]
 
     out += ["## Q6. Does the headband alone know when its signal is bad?", "", f"Of {q6['bad epochs']:,} bad epochs (the sleep lab sees another signal), {q6['found of bad']:.1%} are found ({between(q6['found of bad ci'], '.1%')}). Of {q6['good epochs']:,} good epochs, {q6['called bad of good']:.2%} are called bad ({between(q6['called bad of good ci'], '.2%')}). Without the silent epochs, which are easy, {q6['found of bad, not silent']:.0%} of the bad ones are found.", ""]
 
@@ -141,7 +147,7 @@ def results(n: dict, rehearsal: bool = False) -> str:
         out += [f"| {k} | {x['cost']:.2f} | {x['kappa']:.3f} | {between(x['ci'], '.3f')} |" for k, x in q8["table"].items()]
         out += ["", "Differences in kappa, second look where the computer disagrees minus the other way:", ""]
         out += [f"- {k}: {q8[k]['difference']:+.3f} ({between(q8[k]['ci'], '+.3f')})" for k in ("against one", "against random places", "against two and a third", "against three")]
-        out += ["", "Two things to keep in mind: the computer program (SimpleSleepNet) learned from other nights of the same five experts, so it knows their style, and it was made for these recordings. With new experts or a new device it will disagree more often, and the second look will cost more.", ""]
+        out += ["", "Keep in mind: the computer program (SimpleSleepNet) learned from other nights of the same five experts, so it knows what they agree on, and it was made for these recordings. This is also why it agrees better with an unseen expert than a single expert does. With new experts or a new device it will disagree more often, and the second look will cost more.", ""]
         out += ["## Q9. Odd score files", "", f"Files that were moved by 2 to 40 epochs: found with the exact number of epochs in {share(*q9['moved'])}, noticed in {q9['moved noticed']}. Files of another night: found in {share(*q9['other night'])}.", "", f"Of the {q9['files']} untouched files, {len(q9['odd'])} do not fit the other four:", ""]
         if q9["odd"]:
             out += ["| night | file | kappa with the others | what it looks like |", "|---|---|---|---|"]

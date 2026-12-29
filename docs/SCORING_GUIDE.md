@@ -34,19 +34,27 @@ A headband has no chin electrode. Where a study needs this finding, the sleep la
 ## 4. Before your scores count
 
 1. Read this guide and score three training nights with solutions.
-2. Score five test nights that three other experts have scored. You are accepted if your kappa with their consensus is **at least 0.70 in the mean and at least 0.60 in every night**,
-   and if N3 and REM agree in at least 70 % of the epochs each.
+2. Score five test nights that at least three other experts have scored. You are accepted if your mean kappa with their consensus is **at least 0.70 for nights of healthy people, or 0.65 for nights of patients**.
 3. If you miss it, we look at the epochs together and you score five other nights. After two attempts we stop.
-4. One of 25 nights is also scored by a second expert, and neither of you is told which one (`twoclocks tasks` hands out the nights). Below 0.60, we talk before you continue.
+4. One of 25 nights is also scored by a second expert, and neither of you is told which one (`twoclocks tasks` hands out the nights). Below 0.50, we talk before you continue.
 5. Once a month everybody gets a report like [this one](SCORING_REPORT.md): agreement with the others, night by night and stage by stage, and one sentence about what to talk about. It is written by `twoclocks scorers`.
 
-Why these numbers: in the public [Dreem scores](https://github.com/Dreem-Organization/dreem-learning-evaluation), two of five trained experts agree with a kappa of about 0.70 in healthy people
-and less in patients. A stricter limit would exclude good experts, a lower one would let mistakes through. For other groups of patients the limit has to be checked again.
+Why these numbers: the limit is the highest one that at least 85 % of trained experts pass. I calculated it with the public [Dreem scores](https://github.com/Dreem-Organization/dreem-learning-evaluation) of five trained experts.
+
+| rule for five nights | trained experts pass: healthy people | patients | somebody who guesses in one of five epochs passes: healthy people | patients |
+|---|---|---|---|---|
+| mean kappa of 0.65 | 94 % | **88 %** | 17 % | **4 %** |
+| mean kappa of 0.70 | **86 %** | 66 % | **0 %** | 0 % |
+| my first draft: 0.70, at least 0.60 in every night, and 70 % in N3 and in REM | 64 % | 21 % | 0 % | 0 % |
+
+My first draft sounded careful, but it would have sent most of these experts away. For a new group of patients the limit has to be calculated again:
+`twoclocks scorers` does this for every table with enough nights ([example](SCORING_REPORT.md#is-the-entry-test-fair)).
 
 ## 5. The second look
 
 A computer program scores the night, too. Where it disagrees with you, a second expert scores this epoch without seeing your stage or the computer's.
-The second stage replaces yours only if the computer supports it. In [RESULTS.md](RESULTS.md#q8-how-should-a-budget-for-scoring-be-spent) this costs about a quarter more work than one expert and is compared with three experts.
+The second stage replaces yours only if the computer supports it. In [RESULTS.md](RESULTS.md#q8-how-should-a-budget-for-scoring-be-spent) this costs about a fifth more work than one expert, and the result agrees with an unseen expert at least as well as the scores of three experts do.
+The program there had learned from the same group of experts. With new experts or a new device, we check this again on the first ten nights.
 
 The computer's stage is never used alone. It only decides where a human looks again.
 

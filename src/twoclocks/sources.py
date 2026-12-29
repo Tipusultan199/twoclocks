@@ -18,6 +18,7 @@ from .edf import Channel, header, read
 BOAS = "https://s3.amazonaws.com/openneuro.org/ds005555/"  # 128 nights, sleep lab and headband (version 1.1.3, CC0)
 FIVE = "https://physionet-open.s3.amazonaws.com/simultaneous-measurements/1.0.2/"  # 13 people, ECG of four devices (CC BY 4.0)
 DREEM = "https://codeload.github.com/Dreem-Organization/dreem-learning-evaluation/tar.gz/1e4c142d84634b60898845243b01b81d7eb4acec"  # five experts, 80 nights (MIT)
+LIGHTS = {"5bf0f969-304c-581e-949c-50c108f62846": (60, None), "b5d5785d-87ee-5078-b9b9-aac6abd4d8de": (60, None), "3e842aa8-bcd9-521e-93a2-72124233fe2c": (0, 620)}  # DOD-H: epochs of lights off and on that the authors used (their README gives the numbers under other names; length and agreement of the files show which nights are meant)
 DEVICES = {"NEXUS": "NEXUS/Sensor-B", "FAROS": "FAROS/ECG", "HX": "HEXOSKIN/ECG_I", "SOT": "SOT/EKG 3"}  # device -> its ECG in the authors' file
 
 
@@ -84,6 +85,25 @@ def aligned_ecg(folder: Path, person: str, device: str) -> Channel:
     return Channel(values / float(re.match(r"[-\d.e+]+", lines[at][2]).group()) * 1000, rate)
 
 
+def in_place(night: str, experts: np.ndarray, computer: np.ndarray) -> np.ndarray:
+    """The program's stages next to those of the experts (-1 where it gave none).
+
+    The program only got the part of the night that all experts have scored, so its file starts later than theirs
+    (this is the rule in evaluation.py of the authors). A file that has another length is refused.
+    """
+    off, on = LIGHTS.get(night, (0, None))
+    start = max(off, *(int(np.flatnonzero(y >= 0)[0]) for y in experts))
+    stop = min(on or experts.shape[1], *(int(np.flatnonzero(y >= 0)[-1]) + 1 for y in experts))
+    out = np.full(experts.shape[1], -1)
+    if len(computer) == len(out):
+        out[start:stop] = computer[start:stop]
+    elif len(computer) == stop - start:
+        out[start:stop] = computer
+    else:
+        raise ValueError(f"{night}: the program scored {len(computer)} epochs, the experts {stop - start}")
+    return out
+
+
 def dreem_scores(folder: Path, part: str) -> dict[str, tuple[np.ndarray, np.ndarray]]:
     """Night -> stages of the five experts (rows), and of a computer program (SimpleSleepNet, trained on other nights)."""
     import json
@@ -98,6 +118,5 @@ def dreem_scores(folder: Path, part: str) -> dict[str, tuple[np.ndarray, np.ndar
     out = {}
     for night, files in sorted(found.items()):
         experts = np.stack([files[str(k)] for k in range(1, 6)])
-        n = experts.shape[1]
-        out[night] = experts, np.pad(files["computer"], (0, max(0, n - len(files["computer"]))), constant_values=-1)[:n]
+        out[night] = experts, in_place(night, experts, files["computer"])
     return out

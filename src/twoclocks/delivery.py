@@ -179,12 +179,16 @@ def right_rate(n: Night) -> Iterator[Finding]:
 def right_unit(n: Night) -> Iterator[Finding]:
     """The signals have the size of brain signals, so the unit in the header is right."""
     for parts in n.channels.values():
+        sizes = {}
         for name in [c for pair in n.spec["pairs"] for c in pair if c in parts]:
             size = quality.features(parts[name])[:, 2]
-            size = float(np.median(size[size > 1e-6])) if (size > 1e-6).any() else 0.0
-            if size and not 1 < size < 1000:
-                factor = 1000 if 1 < size * 1000 < 1000 else 0.001 if 1 < size / 1000 < 1000 else None
-                yield Finding("F5", "ask", name, f"The signal is about {size:.3g} microvolts large. Brain signals have about 10 to 100." + (f" It fits if all values are {'multiplied' if factor > 1 else 'divided'} by 1000." if factor else ""), "Please check the unit in the export settings.")
+            if (size > 1e-6).any():
+                sizes[name] = float(np.median(size[size > 1e-6]))
+        if any(1 < size < 1000 for size in sizes.values()):
+            continue  # a wrong unit changes all channels of a device; a single tiny signal is an electrode without contact (Q1)
+        for name, size in sizes.items():
+            factor = 1000 if 1 < size * 1000 < 1000 else 0.001 if 1 < size / 1000 < 1000 else None
+            yield Finding("F5", "ask", name, f"The signal is about {size:.3g} microvolts large. Brain signals have about 10 to 100." + (f" It fits if all values are {'multiplied' if factor > 1 else 'divided'} by 1000." if factor else ""), "Please check the unit in the export settings.")
 
 
 @check("F6", "stop")
