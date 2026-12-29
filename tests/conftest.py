@@ -16,7 +16,7 @@ def spec():
 
 @pytest.fixture(scope="session")
 def site(tmp_path_factory, spec):
-    """Twelve made-up nights as files, seven of them with a mistake."""
+    """Twelve made-up nights as files, nine of them with a mistake."""
     folder = tmp_path_factory.mktemp("site")
     return folder, fake.site(folder, spec)
 

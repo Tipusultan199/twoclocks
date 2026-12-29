@@ -64,7 +64,8 @@ pip install -e .
 twoclocks demo
 ```
 
-This writes twelve made-up nights, seven of them with a mistake that happens in real studies, checks them, and builds `demo/curated/dashboard.html`. No download is needed.
+This writes twelve made-up nights, nine of them with a mistake that happens in real studies, checks them, and builds `demo/curated/dashboard.html`. It takes less than a minute and needs no download.
+Two mistakes are corrected automatically, three lead to a question to the site, and four nights are stopped.
 
 With your own two recordings (EDF), name one or more pairs of channels that see the same source:
 

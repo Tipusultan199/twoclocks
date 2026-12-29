@@ -31,6 +31,14 @@ def test_every_night_gets_the_right_answer(curated):
     assert {r["night"]: (r["status"], {f["check"] for f in r["findings"]}) for r in rows} == EXPECTED
 
 
+def test_the_texts_count_the_mistakes_of_the_demo(site, spec):
+    assert sum(map(bool, site[1].values())) == 9
+    assert [sum(s == status and bool(checks) for s, checks in EXPECTED.values()) for status in ("ready", "question", "stopped")] == [2, 3, 4]
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "nine of them with a mistake" in text and "nine of them with a mistake" in spec["purpose"]
+    assert "Two mistakes are corrected automatically, three lead to a question to the site, and four nights are stopped." in text
+
+
 def test_only_nights_that_may_be_used_are_stored(curated):
     out = curated[0]
     assert sorted(p.name for p in (out / "samples").iterdir()) == [n.replace("-", "_") for n, (status, _) in EXPECTED.items() if status != "stopped"]
