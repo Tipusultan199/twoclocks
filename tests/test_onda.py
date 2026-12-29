@@ -35,3 +35,4 @@ def test_the_tables_follow_the_onda_schemas(stored):
 def test_names_become_simple_and_identifiers_stay_the_same():
     assert onda.snake("PSG F4-M1") == "psg_f4_m1"
     assert onda.night_id("sub-1") == onda.night_id("sub-1") != onda.night_id("sub-2")
+    assert onda.stored(onda.night_id("sub-1"))[::-1] == onda.night_id("sub-1").bytes

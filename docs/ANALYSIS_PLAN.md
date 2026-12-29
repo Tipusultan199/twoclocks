@@ -94,4 +94,8 @@ N1 is reported without a criterion, because human experts do not agree on it eit
 
 ## Changes after the plan
 
-None so far.
+No question, limit or criterion was changed, and no night was processed twice. Added while the test nights were being processed, before their results were opened:
+
+- the table "How many people would the next study need?" in [VALIDATION.md](VALIDATION.md). It has no criterion.
+- the report about single experts, [SCORING_REPORT.md](SCORING_REPORT.md). It uses the same scores as Q8 and Q9 and has no criterion.
+- the order of the bytes in the names of recordings (UUIDs) in the Onda tables was corrected, so Julia reads the same names. This has nothing to do with the study.

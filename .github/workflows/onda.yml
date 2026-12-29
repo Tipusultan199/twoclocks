@@ -1,0 +1,38 @@
+name: Onda in Julia
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    name: Python writes, Julia reads
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Write a data set from twelve made-up nights
+        run: |
+          python -m pip install .
+          twoclocks demo
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: "1"
+      - name: Install Onda.jl
+        run: julia -e 'using Pkg; Pkg.add(["Arrow", "Onda", "Tables", "TimeSpans"])'
+      - name: Read it with Onda.jl
+        run: julia tests/onda.jl demo/curated
+      - uses: actions/upload-artifact@v7
+        with:
+          name: demo-dashboard
+          path: |
+            demo/curated/dashboard.html
+            demo/curated/letters.md

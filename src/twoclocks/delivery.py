@@ -285,7 +285,8 @@ def as_numbers(n: Night) -> np.ndarray:
 def all_scored(n: Night) -> Iterator[Finding]:
     """The scores cover the whole recording of the sleep lab."""
     if n.stages is None:
-        yield Finding("S1", "stop", "scores", "The file with the scores is missing.", "Please send it.")
+        if not n.spec["scores"].get("later"):  # in some studies the scores come weeks after the recordings
+            yield Finding("S1", "stop", "scores", "The file with the scores is missing.", "Please send it.")
     elif n.channels.get("reference"):
         need = max(len(c.data) / c.rate for c in n.channels["reference"].values()) / n.spec["scores"]["epoch"]
         if abs(len(n.stages) - need) > 2:

@@ -8,19 +8,19 @@
 .viz-root {
   color-scheme: light;
   --plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --muted: #666666; --grid: #e7e7e7; --axis: #c2c2c2; --edge: rgba(11,11,11,.10);
-  --blue: #257de0; --orange: #f47230; --pale: #dfe3e8; --pick: #eef4fc; --good: #0aac23; --warn: #fbb315; --stop: #dc3c3d;
+  --blue: #257de0; --orange: #f47230; --pale: #dfe3e8; --lab: #a3a3a3; --pick: #eef4fc; --good: #0aac23; --warn: #fbb315; --stop: #dc3c3d;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) .viz-root {
     color-scheme: dark;
     --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c; --grid: #303030; --axis: #474747; --edge: rgba(255,255,255,.10);
-    --blue: #338ced; --orange: #e76624; --pale: #333841; --pick: #1d2938;
+    --blue: #338ced; --orange: #e76624; --pale: #333841; --lab: #8f8f8f; --pick: #1d2938;
   }
 }
 :root[data-theme="dark"] .viz-root {
   color-scheme: dark;
   --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c; --grid: #303030; --axis: #474747; --edge: rgba(255,255,255,.10);
-  --blue: #338ced; --orange: #e76624; --pale: #333841; --pick: #1d2938;
+  --blue: #338ced; --orange: #e76624; --pale: #333841; --lab: #8f8f8f; --pick: #1d2938;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--plane); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -33,7 +33,10 @@ p { margin: 0; max-width: 78ch; }
 .num, td, th { font-variant-numeric: tabular-nums; }
 .card { background: var(--surface); border: 1px solid var(--edge); border-radius: 14px; padding: 16px 18px; min-width: 0; }
 .top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: end; margin-bottom: 16px; }
-.two { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.meter p { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; } .meter b { font-weight: 640; }
+.bar { height: 6px; border-radius: 3px; background: var(--pale); margin-top: 6px; overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 3px; background: var(--blue); }
+.two { display: grid; grid-template-columns: minmax(0, 504px) minmax(0, 1fr); gap: 14px; align-items: start; }
 .row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .between { justify-content: space-between; }
 button { font: inherit; font-size: 13.5px; color: var(--ink); background: none; border: 1px solid var(--axis); border-radius: 8px; padding: 4px 11px; cursor: pointer; }
@@ -42,8 +45,8 @@ button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); 
 button:focus-visible, tr:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .scroll { height: 742px; overflow: auto; margin: 10px -18px -16px; border-top: 1px solid var(--grid); }
 table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
-th { position: sticky; top: 0; background: var(--surface); text-align: right; font-weight: 560; color: var(--muted); padding: 7px 10px; font-size: 12.5px; white-space: nowrap; z-index: 1; border-bottom: 1px solid var(--grid); }
-td { padding: 5px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--surface); text-align: right; font-weight: 560; color: var(--muted); padding: 7px 8px; font-size: 12.5px; white-space: nowrap; z-index: 1; border-bottom: 1px solid var(--grid); }
+td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
 th:first-child, td:first-child { padding-left: 18px; } th:last-child, td:last-child { padding-right: 18px; }
 .left { text-align: left; }
 tbody tr { cursor: pointer; } tbody tr:hover { background: var(--pick); } tbody tr[aria-selected="true"] { background: var(--pick); box-shadow: inset 3px 0 var(--blue); }
@@ -57,7 +60,7 @@ svg { display: block; width: 100%; overflow: visible; } svg text { font: 12px sy
 .letter p + p { margin-top: 2px; }
 #read { min-height: 20px; }
 .hit { fill: transparent; }
-@media (max-width: 960px) { .top, .two { grid-template-columns: minmax(0, 1fr); gap: 14px; } .scroll { height: 330px; } }
+@media (max-width: 960px) { .top, .two, .meters { grid-template-columns: minmax(0, 1fr); gap: 14px; } .scroll { height: 330px; } }
 </style>
 </head>
 <body class="viz-root">
@@ -66,6 +69,7 @@ svg { display: block; width: 100%; overflow: visible; } svg text { font: 12px sy
   <header><h1 id="title"></h1><p class="lead" id="summary"></p><p class="muted small" id="about" style="margin-top:6px"></p></header>
   <section aria-label="Nights by month"><div class="row between"><h2>Nights recorded per month</h2><div class="legend" id="key"></div></div><svg id="months" height="104" role="img"></svg></section>
 </div>
+<div class="meters" id="meters" aria-label="Progress of the study"></div>
 <div class="two">
   <section class="card"><div class="row between"><h2>Nights</h2><div class="row" id="filters" role="group" aria-label="Show"></div></div>
     <div class="scroll"><table><thead><tr><th class="left">night</th><th class="left">status</th><th>clocks apart</th><th>jumps</th><th>good signal</th><th>hours</th></tr></thead><tbody id="list"></tbody></table></div></section>
@@ -92,6 +96,9 @@ const jumps = D.nights.filter(n => n.jumps && n.jumps.length).length, largest = 
 $("about").textContent = `${D.purpose} Reference: ${D.devices[0]}. Device: ${D.devices[1]}. In half of the nights the clocks were more than ${largest.length ? largest[largest.length >> 1].toFixed(0) : 0} ms apart at some moment, and in ${jumps} a clock jumped. All of this is corrected in the stored data.`;
 $("key").innerHTML = Object.entries({ ready: "--good", question: "--warn", stopped: "--stop" }).map(([k, v]) => `<span><b style="background:var(${v})"></b>${MARK[k][1]}</span>`).join("");
 
+const meter = (word, part, all, of) => `<div class="card meter"><p><span>${word}</span><span class="num"><b>${part}</b> of ${all} ${of}</span></p><div class="bar"><i style="width:${Math.min(100, 100 * part / Math.max(all, 1))}%"></i></div></div>`;
+$("meters").innerHTML = meter("Recorded", D.nights.length, D.planned || D.nights.length, D.planned ? "planned nights" : "nights") + meter("Scored by an expert", D.nights.filter(n => n.scored).length, D.nights.length, "nights") + meter("Ready to use", count("ready"), D.nights.length, "nights");
+
 function months() {
   const all = D.nights.map(n => n.month).filter(m => /^\d{4}-\d\d$/.test(m)).sort(), box = $("months"); if (!all.length) { box.parentElement.hidden = true; return; }
   const list = []; for (let [y, m] = all[0].split("-").map(Number); `${y}-${String(m).padStart(2, "0")}` <= all[all.length - 1]; m === 12 ? (y++, m = 1) : m++) list.push(`${y}-${String(m).padStart(2, "0")}`);
@@ -107,7 +114,7 @@ function months() {
   box.setAttribute("viewBox", `0 0 ${W} ${H}`); box.setAttribute("aria-label", `Nights recorded per month from ${list[0]} to ${list[list.length - 1]}`); box.innerHTML = out;
 }
 
-const FILTERS = { all: ["all", () => true], question: ["questions", n => n.status !== "ready"], jump: ["clock jumps", n => n.jumps && n.jumps.length] };
+const FILTERS = { all: ["all", () => true], question: ["open points", n => n.status !== "ready"], jump: ["clock jumps", n => n.jumps && n.jumps.length] };
 function list() {
   $("filters").innerHTML = Object.entries(FILTERS).map(([k, [word, f]]) => `<button type="button" data-filter="${k}" aria-pressed="${S.filter === k}">${word} ${D.nights.filter(f).length}</button>`).join("");
   $("list").innerHTML = D.nights.filter(FILTERS[S.filter][1]).map(n => `<tr tabindex="0" data-night="${esc(n.night)}" aria-selected="${n.night === S.night}"><td class="left">${esc(n.night)}</td><td class="left">${chip(n.status)}</td>` + (n.clock ? `<td>${apart(n)}</td><td>${n.jumps.length || "–"}</td><td>${headband(n).map(v => Math.round(v * 100) + " %").join(" / ")}</td><td>${n.hours.toFixed(1)}</td>` : `<td>–</td><td>–</td><td>–</td><td>–</td>`) + "</tr>").join("");
@@ -125,9 +132,9 @@ function detail() {
   if (n.clock) {
     const drift = n.clock.drift;
     out += `<h3>How far the clocks are apart</h3><div class="legend"><span><b style="background:var(--blue);border-radius:50%;width:7px;height:7px"></b>measured, every half minute</span><span><b class="line" style="background:var(--ink)"></b>time map: ${Math.abs(drift).toFixed(1)} ppm drift${n.jumps.length ? ", " + some(n.jumps.length, "jump") : ""}</span></div><svg id="curve" height="196" role="img" aria-label="Difference between the two clocks over the night"></svg>`;
-    out += `<h3>Sleep stages from the expert</h3><svg id="hypno" height="104" role="img" aria-label="Sleep stages over the night"></svg>`;
+    out += `<h3>Sleep stages from the expert</h3>` + (n.scored ? `<svg id="hypno" height="104" role="img" aria-label="Sleep stages over the night"></svg>` : `<p class="muted small">Not scored yet.</p>`);
     out += `<h3>Signal of each channel</h3><div class="legend"><span><b style="background:var(--pale)"></b>good</span><span><b style="background:var(--orange)"></b>not usable (point at it for the reason)</span></div><svg id="strips" height="96" role="img" aria-label="Signal quality of each channel over the night"></svg><p class="small muted num" id="read">Point at the charts to read a moment of the night.</p>`;
-    if (n.excerpt) out += `<div class="row between" style="margin-top:18px"><h3 style="margin:0">Four seconds from ${clock(n.excerpt.at / 3600)} h</h3><div class="row" role="group" aria-label="Clock"><button type="button" data-repaired="0" aria-pressed="${!S.repaired}">as delivered</button><button type="button" data-repaired="1" aria-pressed="${S.repaired}">on one clock</button></div></div><div class="legend"><span><b class="line" style="background:var(--axis)"></b>sleep lab, ${esc(n.excerpt.channels[0])}</span><span><b class="line" style="background:var(--blue)"></b>headband, ${esc(n.excerpt.channels[1])}</span></div><svg id="wave" height="130" role="img" aria-label="Brain signal of both devices"></svg>`;
+    if (n.excerpt) out += `<div class="row between" style="margin-top:18px"><h3 style="margin:0">Four seconds from ${clock(n.excerpt.at / 3600)} h</h3><div class="row" role="group" aria-label="Clock"><button type="button" data-repaired="0" aria-pressed="${!S.repaired}">as delivered</button><button type="button" data-repaired="1" aria-pressed="${S.repaired}">on one clock</button></div></div><div class="legend"><span><b class="line" style="background:var(--lab)"></b>sleep lab, ${esc(n.excerpt.channels[0])}</span><span><b class="line" style="background:var(--blue)"></b>headband, ${esc(n.excerpt.channels[1])}</span></div><svg id="wave" height="130" role="img" aria-label="Brain signal of both devices"></svg>`;
     out += `<p class="muted small" style="margin-top:14px">Record: ${Object.entries(n.files).map(([k, v]) => `${esc(k)} SHA-256 ${esc(v)}…`).join("; ")}. Checked with TwoClocks ${esc(n.record.code)}, agreement version ${esc(n.record.spec)}, ${esc(n.record.time.slice(0, 16).replace("T", " "))} UTC.</p>`;
   }
   box.innerHTML = out; if (n.clock) charts(n);
@@ -144,10 +151,13 @@ function charts(n) {
     s += n.jumps.map(j => `<rect x="${x(j[0] - j[2] / 3600)}" y="0" width="${Math.max(2, j[2] / 3600 / n.hours * (W - L - R))}" height="${h}" fill="var(--orange)" fill-opacity=".28"/>`).join("");
     s += n.curve.map(p => `<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="2" fill="var(--blue)" fill-opacity=".5"/>`).join("");
     for (let i = 0; i < n.line.length; i += 2) s += `<path d="${path(n.line.slice(i, i + 2), x, y)}" stroke="var(--ink)" stroke-width="1.6" fill="none"/>`;
-    s += n.jumps.map(j => { const right = x(j[0]) < W * .7, up = y(n.line.find(p => p[0] >= j[0] - 1e-6)[1]) > h / 2; return `<text x="${x(j[0]) + (right ? 8 : -12)}" y="${up ? 14 : h - 8}" text-anchor="${right ? "start" : "end"}" style="fill:var(--ink);font-weight:600">jump ${ms(j[1])}</text>`; }).join("");
+    s += n.jumps.map(j => { // next to the end of the old line, or late in the night next to the start of the new one, there is free space
+      const right = x(j[0]) < W * .7, k = n.line.findIndex((p, i) => i > 0 && i % 2 === 0 && Math.abs(p[0] - j[0]) < 1e-3), at = k > 0 ? y(n.line[right ? k - 1 : k][1]) : 14;
+      return `<text x="${x(j[0]) + (right ? 9 : -12)}" y="${Math.min(h - 6, Math.max(12, at + 4))}" text-anchor="${right ? "start" : "end"}" style="fill:var(--ink);font-weight:600">jump ${ms(j[1])}</text>`;
+    }).join("");
     put("curve", H, s + cross(h));
   }
-  { // stages: from awake (top) to deep sleep
+  if (n.scored) { // stages: from awake (top) to deep sleep
     const H = 104, h = 96, order = [0, 4, 1, 2, 3], y = k => 10 + order.indexOf(k) * 19; let s = axis(h, false) + order.map(k => `<text x="${L - 7}" y="${y(k) + 4}" text-anchor="end">${D.stages[k]}</text>`).join(""), d = "", bold = "", last = null;
     [...n.stages].forEach((c, i) => { const a = x(i / 120).toFixed(1), b = x((i + 1) / 120).toFixed(1); if (c === "-") { last = null; return; } const v = y(+c); d += (last === null ? `M${a} ${v}` : `L${a} ${v}`) + `L${b} ${v}`; if (c === "4") bold += `M${a} ${v}L${b} ${v}`; last = v; });
     put("hypno", H, s + `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="${bold}" stroke="var(--blue)" stroke-width="4" fill="none"/>` + cross(h));
@@ -164,7 +174,7 @@ function charts(n) {
     const stage = n.stages[k], bad = Object.entries(n.quality).filter(([, w]) => w[k] && w[k] !== "0").map(([c, w]) => `${c} ${D.words[+w[k]]}`);
     $("read").textContent = `${clock(h)} h: clocks ${best && Math.abs(best[0] - h) < .05 ? ms(best[1]) + " apart" : "not measured"}; ${stage && stage !== "-" ? "stage " + D.stages[+stage] : "not scored"}; ${bad.length ? bad.join(", ") : "all channels good"}.`;
   };
-  for (const id of ["curve", "hypno", "strips"]) { $(id).addEventListener("pointermove", say); $(id).addEventListener("pointerdown", say); }
+  for (const id of ["curve", "hypno", "strips"].filter($)) { $(id).addEventListener("pointermove", say); $(id).addEventListener("pointerdown", say); }
   wave(n);
 }
 
@@ -173,7 +183,7 @@ function wave(n) {
   const tick = nice(0, long, 4), mark = [10, 20, 50, 100, 200, 500].find(v => v > m / 3) || 50;
   s.setAttribute("viewBox", `0 0 ${W} ${H}`);
   s.innerHTML = tick.map(t => `<line x1="${x(t)}" x2="${x(t)}" y1="0" y2="108" stroke="var(--grid)"/><text x="${x(t)}" y="124" text-anchor="middle">${t}${t === tick[tick.length - 1] ? " s" : ""}</text>`).join("") + `<path d="M${L - 12} ${y(mark / 2)}V${y(-mark / 2)}" stroke="var(--axis)" stroke-width="2"/><text x="${L - 17}" y="58" text-anchor="end">${mark} µV</text>` +
-    `<path d="${path(a.map((v, i) => [i / e.rate, v]), x, y)}" fill="none" stroke="var(--axis)" stroke-width="3"/><path d="${path(b.map((v, i) => [i / e.rate, v]), x, y)}" fill="none" stroke="var(--blue)" stroke-width="1.7"/>`;
+    `<path d="${path(a.map((v, i) => [i / e.rate, v]), x, y)}" fill="none" stroke="var(--lab)" stroke-width="2.6"/><path d="${path(b.map((v, i) => [i / e.rate, v]), x, y)}" fill="none" stroke="var(--blue)" stroke-width="1.7"/>`;
 }
 
 function show(name, focus) { S.night = name; document.querySelectorAll("#list tr").forEach(r => { const on = r.dataset.night === name; r.setAttribute("aria-selected", on); if (on && focus) { r.focus({ preventScroll: true }); r.scrollIntoView({ block: "nearest" }); } }); detail(); }

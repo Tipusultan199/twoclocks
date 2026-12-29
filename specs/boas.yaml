@@ -2,6 +2,7 @@
 name: Paired nights, sleep lab (PSG) and EEG headband
 version: 1
 purpose: Every night is recorded by two devices at the same time, and the sleep lab's recording is scored by experts.
+planned: 128  # nights; the dashboard shows how far the study is
 
 files:  # {night} is the name of the night, for example sub-7
   reference: "{night}/eeg/{night}_task-Sleep_acq-psg_eeg.edf"
@@ -32,6 +33,7 @@ sides:  # neighbours on the same side inside the sleep lab's recording; they sho
 scores:
   column: stage_hum
   epoch: 30
+  later: false           # true: recordings may arrive before their scores
   codes: {0: W, 1: N1, 2: N2, 3: N3, 4: REM, 8: PSG disconnected}
 
 people:

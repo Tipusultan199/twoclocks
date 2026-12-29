@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+from scipy import stats
 
 from .scores import STAGES
 
@@ -43,6 +44,24 @@ def night_measures(stages: np.ndarray) -> list[float]:
     return [len(asleep) / 2, 100 * len(asleep) / scored, first / 2, np.sum(stages[first:] == 0) / 2, (rem[0] - first) / 2 if len(rem) else float("nan"), *(np.sum(stages == k) / 2 for k in (1, 2, 3, 4))]
 
 
+def planning(each: np.ndarray, sizes=(10, 20, 30, 40, 60, 80, 120), studies: int = 1000) -> dict[int, dict[str, float]]:
+    """How often would a study with so many people meet each criterion, if its people were like these? (``each``: one table per person)
+
+    Every imagined study draws its people from the real ones. Its interval comes from leaving out one person after the other.
+    """
+    names = ["kappa", *CRITERIA["which"]]
+    place, limit = [0, *(2 + STAGES.index(s) for s in CRITERIA["which"])], np.array([CRITERIA["kappa"], *[CRITERIA["stages"]] * len(CRITERIA["which"])])
+    rng, out = np.random.default_rng(2), {}
+    for n in sizes:
+        people = each[rng.integers(len(each), size=(studies, n))]
+        total = people.sum(1)
+        without = rates(total[:, None] - people)[..., place]
+        error = np.sqrt((n - 1) / n * ((without - without.mean(1, keepdims=True)) ** 2).sum(1))
+        met = rates(total)[..., place] - stats.t.ppf(0.975, n - 1) * error >= limit
+        out[n] = {**dict(zip(names, met.mean(0).tolist(), strict=True)), "all": float(met.all(1).mean())}
+    return out
+
+
 MEASURES = ("total sleep time (min)", "sleep efficiency (%)", "time until asleep (min)", "awake after falling asleep (min)", "time until REM (min)", "N1 (min)", "N2 (min)", "N3 (min)", "REM (min)")
 
 
@@ -67,7 +86,7 @@ def summary(nights: list[dict]) -> dict:
         gap = (b - a)[ok, i]
         out["measures"][k] = {"nights": int(ok.sum()), "human": float(a[ok, i].mean()), "device": float(b[ok, i].mean()), "difference": float(gap.mean()), "limits": [float(gap.mean() - 1.96 * gap.std(ddof=1)), float(gap.mean() + 1.96 * gap.std(ddof=1))] if len(gap) > 1 else None}
     met = {"kappa": bool(low[0] >= CRITERIA["kappa"]), **{s: bool(low[2 + STAGES.index(s)] >= CRITERIA["stages"]) for s in CRITERIA["which"]}}
-    return out | {"met": met}
+    return out | {"met": met, "planning": {str(n): v for n, v in planning(each).items()}}
 
 
 def document(v: dict) -> str:
@@ -90,5 +109,12 @@ def document(v: dict) -> str:
     out += [f"| {STAGES[i]} | " + " | ".join(f"{100 * x / max(sum(row), 1):.0f} %" for x in row) + " |" for i, row in enumerate(v["table"])]
     out += ["", "## Measures of the whole night", "", "| | experts | device | mean difference | 95 % of the nights lie between |", "|---|---|---|---|---|"]
     out += [f"| {k} | {m['human']:.0f} | {m['device']:.0f} | {m['difference']:+.1f} | " + (f"{m['limits'][0]:+.0f} and {m['limits'][1]:+.0f} |" if m["limits"] else "|") for k, m in v["measures"].items()]
+    names, plan = list(v["met"]), v["planning"]
+    hopeless = [k for k in names if (r["kappa"][0] < CRITERIA["kappa"] if k == "kappa" else r[f"{k} positive"][0] < CRITERIA["stages"])]
+    enough = next((n for n, p in plan.items() if all(p[k] >= 0.9 for k in names if k not in hopeless)), None)
+    out += ["", "## How many people would the next study need?", "", "This part was added after the plan and has no criterion. If the people of the next study were like these, a study would meet each criterion with this chance:", ""]
+    out += ["| people | " + " | ".join(k if k == "kappa" else f"{k}, PPA" for k in names) + " | all together |", "|---|" + "---|" * (len(names) + 1)]
+    out += [f"| {n} | " + " | ".join(f"{p[k]:.0%}" for k in names) + f" | {p['all']:.0%} |" for n, p in plan.items()]
+    out += ["", (f"About {enough} people give a chance of 90 % for each criterion" if enough else "Even the largest study in this table has less than a 90 % chance for one of the criteria") + (f" except {' and '.join(hopeless)}. There, more people do not help: the value itself is below the limit, so the device has to get better first." if hopeless else ".")]
     out += ["", "## Limits", "", "- One headband, one group of researchers, people without severe illness. A study for a medical claim needs the people for whom the device is meant.", "- The experts' consensus is the reference, but experts disagree, too. In the Dreem data of this repository two experts agree with a kappa of about 0.7.", "- The analysis software would have to be validated itself (IEC 62304, ISO 13485); [REQUIREMENTS.md](REQUIREMENTS.md) shows how each requirement is linked to its tests.", ""]
     return "\n".join(out)

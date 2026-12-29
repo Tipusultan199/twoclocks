@@ -1,7 +1,7 @@
 """Saves aligned recordings in the Onda format (Apache Arrow tables plus plain sample files).
 
 The format is defined at https://github.com/beacon-biosignals/Onda.jl (onda.signal@2 and onda.annotation@1).
-.github/workflows/onda.yml reads a data set written here with the original Julia package.
+On GitHub, .github/workflows/onda.yml reads a data set written here with the original Julia package.
 """
 
 from __future__ import annotations
@@ -45,6 +45,11 @@ def night_id(name: str) -> uuid.UUID:
     return uuid.uuid5(SPACE, name)
 
 
+def stored(identifier: uuid.UUID) -> bytes:
+    """Arrow.jl keeps the 16 bytes of an identifier in the order of the processor, not in the order in which they are written."""
+    return identifier.int.to_bytes(16, "little")
+
+
 def store(folder: Path, night: str, label: str, kind: str, channels: dict[str, Channel], step: float = 0.1) -> dict:
     """Writes the samples of one device (all channels with the same rate and length) -> row for the table of signals."""
     parts = list(channels.values())
@@ -54,12 +59,12 @@ def store(folder: Path, night: str, label: str, kind: str, channels: dict[str, C
     path = Path("samples") / snake(night) / f"{snake(label)}.lpcm.zst"
     (folder / path).parent.mkdir(parents=True, exist_ok=True)
     (folder / path).write_bytes(pa.compress(whole.tobytes(), codec="zstd", asbytes=True))
-    return {"recording": night_id(night).bytes, "span": {"start": 0, "stop": round(n / parts[0].rate * 1e9)}, "sensor_type": snake(kind), "sensor_label": snake(label), "channels": [snake(c) for c in channels], "sample_unit": "microvolt", "sample_resolution_in_unit": step, "sample_offset_in_unit": 0.0, "sample_type": "int16", "sample_rate": float(parts[0].rate), "file_path": path.as_posix(), "file_format": "lpcm.zst"}
+    return {"recording": stored(night_id(night)), "span": {"start": 0, "stop": round(n / parts[0].rate * 1e9)}, "sensor_type": snake(kind), "sensor_label": snake(label), "channels": [snake(c) for c in channels], "sample_unit": "microvolt", "sample_resolution_in_unit": step, "sample_offset_in_unit": 0.0, "sample_type": "int16", "sample_rate": float(parts[0].rate), "file_path": path.as_posix(), "file_format": "lpcm.zst"}
 
 
 def note(night: str, start: float, stop: float, kind: str, value: str) -> dict:
     """One annotation: something that is true for a stretch of a night."""
-    return {"recording": night_id(night).bytes, "id": uuid.uuid5(night_id(night), f"{kind} {value} {start:.3f} {stop:.3f}").bytes, "span": {"start": round(start * 1e9), "stop": round(stop * 1e9)}, "kind": kind, "value": value}
+    return {"recording": stored(night_id(night)), "id": stored(uuid.uuid5(night_id(night), f"{kind} {value} {start:.3f} {stop:.3f}")), "span": {"start": round(start * 1e9), "stop": round(stop * 1e9)}, "kind": kind, "value": value}
 
 
 def _table(rows: list[dict], columns: list[tuple[str, pa.DataType]], ids: list[str], schema: str) -> pa.Table:
@@ -80,7 +85,7 @@ def load(folder: Path, night: str, label: str) -> dict[str, Channel]:
     with pa.memory_map(str(folder / "onda.signals.arrow")) as f:
         rows = pa.ipc.open_file(f).read_all()
     ids = [v.as_py() if not hasattr(v, "value") else v.value.as_py() for v in rows["recording"]]
-    row = next({c: rows[c][i].as_py() for c in rows.column_names if c != "recording"} for i, r in enumerate(ids) if r == night_id(night).bytes and rows["sensor_label"][i].as_py() == snake(label))
+    row = next({c: rows[c][i].as_py() for c in rows.column_names if c != "recording"} for i, r in enumerate(ids) if r == stored(night_id(night)) and rows["sensor_label"][i].as_py() == snake(label))
     span = [int(v / np.timedelta64(1, "ns")) if isinstance(v, np.timedelta64) else round(v.total_seconds() * 1e9) for v in (row["span"]["start"], row["span"]["stop"])]
     k = len(row["channels"])
     n = round((span[1] - span[0]) / 1e9 * row["sample_rate"])

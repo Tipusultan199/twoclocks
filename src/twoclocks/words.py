@@ -136,7 +136,8 @@ def results(n: dict, rehearsal: bool = False) -> str:
         out += [f"| {k} | {x['cost']:.2f} | {x['kappa']:.3f} | {between(x['ci'], '.3f')} |" for k, x in q8["table"].items()]
         out += ["", "Differences in kappa, second look where the computer disagrees minus the other way:", ""]
         out += [f"- {k}: {q8[k]['difference']:+.3f} ({between(q8[k]['ci'], '+.3f')})" for k in ("against one", "against random places", "against two and a third", "against three")]
-        out += ["", "## Q9. Odd score files", "", f"Files that were moved by 2 to 40 epochs: found with the exact number of epochs in {share(*q9['moved'])}, noticed in {q9['moved noticed']}. Files of another night: found in {share(*q9['other night'])}.", "", f"Of the {q9['files']} untouched files, {len(q9['odd'])} do not fit the other four:", ""]
+        out += ["", "Two things to keep in mind: the computer program (SimpleSleepNet) learned from other nights of the same five experts, so it knows their style, and it was made for these recordings. With new experts or a new device it will disagree more often, and the second look will cost more.", ""]
+        out += ["## Q9. Odd score files", "", f"Files that were moved by 2 to 40 epochs: found with the exact number of epochs in {share(*q9['moved'])}, noticed in {q9['moved noticed']}. Files of another night: found in {share(*q9['other night'])}.", "", f"Of the {q9['files']} untouched files, {len(q9['odd'])} do not fit the other four:", ""]
         if q9["odd"]:
             out += ["| night | file | kappa with the others | what it looks like |", "|---|---|---|---|"]
             out += [f"| {o['night']} | {o['file']} | {o['kappa']:.2f} | {o['word']}" + (f", {o['late']:+d} epochs" if o["late"] else "") + " |" for o in q9["odd"]]

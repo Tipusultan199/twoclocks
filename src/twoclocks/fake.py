@@ -87,7 +87,7 @@ def write(folder: Path, name: str, spec: dict, channels: dict[str, dict[str, Cha
 def agreement(spec: dict) -> dict:
     """The agreement for real nights, changed to the shorter made-up ones."""
     sides = {k: {**spec[k], "rate": RATE, "device": f"made-up {what}"} for k, what in (("reference", "sleep lab"), ("device", "headband"))}
-    return {**spec, "name": "Demo with made-up nights", "purpose": "Twelve made-up nights, seven of them with a mistake that happens in real studies.", **sides, "limits": {**spec["limits"], "shortest_night": 1.5}}
+    return {**spec, "name": "Demo with made-up nights", "purpose": "Twelve made-up nights, seven of them with a mistake that happens in real studies.", "planned": 20, **sides, "limits": {**spec["limits"], "shortest_night": 1.5}}
 
 
 def site(folder: Path, spec: dict, epochs: int = 240, seed: int = 7) -> dict[str, str]:

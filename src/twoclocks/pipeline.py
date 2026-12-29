@@ -60,7 +60,7 @@ def one(folder: Path, name: str, spec: dict, out: Path) -> dict:
     n = delivery.read_night(folder, name, spec)
     findings = delivery.inspect(n)
     worst = min((list(delivery.LEVELS).index(f.level) for f in findings), default=2)
-    row: dict = {"night": name, "status": STATUS[list(delivery.LEVELS)[worst]], "findings": [f.__dict__ for f in findings], "files": n.marks, "marks": delivery.fingerprints(n), "start": str(n.start.get("reference") or ""), "person": n.person, "signals": [], "notes": []}
+    row: dict = {"night": name, "status": STATUS[list(delivery.LEVELS)[worst]], "findings": [f.__dict__ for f in findings], "files": n.marks, "marks": delivery.fingerprints(n), "start": str(n.start.get("reference") or ""), "person": n.person, "scored": bool(n.stages), "signals": [], "notes": []}
     if not (n.map and n.map.same) or row["status"] == "stopped":
         return row
     m, seconds = n.map, max(len(c.data) / c.rate for c in n.channels["reference"].values())
@@ -84,7 +84,7 @@ def one(folder: Path, name: str, spec: dict, out: Path) -> dict:
     used = m.curve[m.curve[:, 3] > 0]
     row |= {
         "hours": seconds / 3600,
-        "map": {"pieces": [p.__dict__ for p in m.pieces], "jumps": [j.__dict__ for j in m.jumps], "ratio": m.ratio, "signs": m.signs, "anchors": m.anchors, "used": float(m.curve[:, 3].mean()), "noise": m.noise},
+        "map": {"pieces": [p.__dict__ for p in m.pieces], "jumps": [j.__dict__ for j in m.jumps], "ratio": m.ratio, "rate": next(iter(n.channels["device"].values())).rate * m.ratio, "signs": m.signs, "anchors": m.anchors, "used": float(m.curve[:, 3].mean()), "noise": m.noise},
         "clock": {"start": float(total[0]), "drift": float(np.median([p.drift for p in m.pieces]) * 1e6), "largest": float(np.abs(used[:, 1]).max())},
         "curve": np.round(np.column_stack([used[::3, 0] / 3600, used[::3, 1] * 1000]), 4).tolist(),
         "line": np.round([[t / 3600, 1000 * float(m.to_reference(t) - t)] for p in m.pieces for t in (p.start, p.stop - 1e-6)], 4).tolist(),
@@ -104,6 +104,17 @@ def same_shape(parts: dict[str, edf.Channel]) -> list[dict[str, edf.Channel]]:
     return list(groups.values())
 
 
+def clocks(rows: list[dict]) -> str:
+    """One line for every straight piece of a clock, for people who want to correct the original files on their own."""
+    out = [["night", "rate", "start_s", "stop_s", "shift_ms", "drift_ppm", "jump_ms", "silent", "silent_s"]]
+    for r in rows:
+        jumps = {j["at"]: j for j in r.get("map", {}).get("jumps", [])}
+        for p in r.get("map", {}).get("pieces", []):
+            j = jumps.get(p["start"])
+            out.append([r["night"], f"{r['map']['rate']:.6g}", f"{p['start']:.3f}", f"{p['stop']:.3f}", f"{1000 * p['shift']:.2f}", f"{1e6 * p['drift']:.3f}"] + ([f"{1000 * j['size']:.2f}", j["who"], f"{j['silent']:.0f}"] if j else ["", "", ""]))
+    return "\n".join("\t".join(v) for v in out) + "\n"
+
+
 def letters(rows: list[dict], spec: dict) -> str:
     """What the site has to know, night by night. Written for people who place electrodes, not for programmers."""
     out = [f"# Your nights: {spec['name']}", ""]
@@ -118,14 +129,18 @@ def letters(rows: list[dict], spec: dict) -> str:
     return "\n".join(out)
 
 
+def all_names(folder: Path, spec: dict) -> list[str]:
+    """Nights in the list of people whose recording has arrived."""
+    with (Path(folder) / spec["files"]["people"]).open(newline="", encoding="utf-8") as f:
+        names = [r[spec["people"]["name"]] for r in csv.DictReader(f, delimiter="\t")]
+    return [n for n in names if (Path(folder) / spec["files"]["reference"].format(night=n)).exists()]
+
+
 def curate(folder: Path, spec_path: Path, names: list[str], out: Path, workers: int = 4, say=print) -> list[dict]:
-    """All nights: data set in ``out`` (Onda format), register.json with the record of every night, letters.md for the site, dashboard.html."""
+    """All nights: data set in ``out`` (Onda format), register.json with the record of every night, clocks.tsv, letters.md for the site, dashboard.html."""
     spec, out = delivery.load_spec(spec_path), Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    if not names:
-        with (Path(folder) / spec["files"]["people"]).open(newline="", encoding="utf-8") as f:
-            names = [r[spec["people"]["name"]] for r in csv.DictReader(f, delimiter="\t")]
-        names = [n for n in names if (Path(folder) / spec["files"]["reference"].format(night=n)).exists()]
+    names = names or all_names(folder, spec)
     stamp = {"code": code_version(), "spec": spec["version"], "spec file": hashlib.sha256(Path(spec_path).read_bytes()).hexdigest()[:16], "time": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     rows, known = [], {}
     with ProcessPoolExecutor(workers, multiprocessing.get_context("spawn")) as pool:
@@ -144,7 +159,8 @@ def curate(folder: Path, spec_path: Path, names: list[str], out: Path, workers: 
     for r in rows:
         del r["signals"], r["notes"]
     (out / "register.json").write_text(json.dumps({"name": spec["name"], "record": stamp, "nights": rows}, default=float), encoding="utf-8")
+    (out / "clocks.tsv").write_text(clocks(rows), encoding="utf-8", newline="\n")
     (out / "letters.md").write_text(letters(rows, spec), encoding="utf-8", newline="\n")
     (out / "dashboard.html").write_text(dashboard.page(rows, spec), encoding="utf-8", newline="\n")
-    say(f"{len(good)} of {len(rows)} nights stored in {out}. Register, letters and dashboard are next to them.")
+    say(f"{len(good)} of {len(rows)} nights stored in {out}. Register, clock table, letters and dashboard are next to them.")
     return rows

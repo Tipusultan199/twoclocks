@@ -125,6 +125,19 @@ def test_agreement_rates_by_hand():
     assert np.allclose(validate.rates(np.stack([m, m])), r)
 
 
+def test_planning_the_next_study():
+    rng = np.random.default_rng(3)
+    each = np.stack([rng.multinomial(160, p, 1)[0] for _ in range(50) for p in [np.full(5, 0.05) + 0.75 * np.eye(5)[k] for k in range(5)]]).reshape(50, 5, 5).astype(float)
+    good = validate.planning(each, (10, 40), 200)
+    assert good[10]["all"] > 0.95 and good[40]["all"] == 1
+    each[:, 3] = each[:, 3] @ np.array([[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0.2, 0.8, 0], [0, 0, 0, 0, 1.0]])  # one fifth of N3 becomes N2: 64 % are right
+    bad = validate.planning(each, (10, 40), 200)
+    assert bad[40]["N3"] == 0 and bad[40]["all"] == 0 and bad[40]["kappa"] == 1 and bad[40]["N2"] > 0.95
+    noisy = np.stack([rng.multinomial(160, 0.6 * p + 0.4 * rng.dirichlet(np.ones(5)), 1)[0] for _ in range(60) for p in np.eye(5)]).reshape(60, 5, 5).astype(float)
+    chance = [validate.planning(noisy, (n,), 400)[n]["W"] for n in (10, 40)]  # 68 % are right: hopeless, but never by chance either
+    assert max(chance) <= 0.05
+
+
 def test_measures_of_a_night():
     night = np.array([0] * 10 + [1] * 2 + [2] * 20 + [0] * 4 + [3] * 10 + [4] * 6 + [-1] * 3)
     asleep, efficiency, until, awake, rem, *parts = validate.night_measures(night)

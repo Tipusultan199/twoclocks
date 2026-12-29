@@ -6,8 +6,9 @@ import re
 import numpy as np
 import pytest
 import yaml
+from conftest import ROOT
 
-from twoclocks import cli, delivery, onda, pipeline
+from twoclocks import cli, clock, delivery, onda, pipeline
 
 EXPECTED = {
     "night-01": ("ready", set()), "night-02": ("ready", set()), "night-03": ("ready", {"F9"}), "night-04": ("question", {"F7"}), "night-05": ("ready", set()),
@@ -54,6 +55,19 @@ def test_the_record_shows_where_everything_comes_from(curated, site):
     good = next(r for r in register["nights"] if r["night"] == "night-03")
     (jump,) = good["map"]["jumps"]
     assert jump["who"] == "device" and 0.17 < jump["size"] < 0.19
+
+
+def test_the_clock_table_can_be_used_without_this_package(curated):
+    """The example in corrections/README.md gives the same time map as the program."""
+    code = re.search(r"```python\n(.*?)```", (ROOT / "corrections" / "README.md").read_text(encoding="utf-8"), re.S)[1]
+    space: dict = {}
+    exec(code, space)
+    out, register, _ = curated
+    for r in (r for r in register["nights"] if "map" in r):
+        m = clock.Alignment(True, [clock.Piece(**p) for p in r["map"]["pieces"]])
+        samples = np.arange(0, int(m.pieces[-1].stop * r["map"]["rate"]), 997)
+        got = space["lab_time"](out / "clocks.tsv", r["night"], samples)
+        assert np.abs(got - m.to_reference(samples / r["map"]["rate"])).max() < 1e-4, r["night"]
 
 
 def test_letters_are_for_people(curated):
