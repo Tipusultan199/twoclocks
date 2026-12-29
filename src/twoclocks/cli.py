@@ -54,6 +54,12 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--part", choices=("design", "test"), default="test")
     p.add_argument("--workers", type=int, default=cores)
 
+    p = commands.add_parser("pulse", help="after a study: do the pulse sensors of both devices show the same clock jumps?")
+    p.add_argument("--run", type=Path, default=Path("runs/main/test"))
+    p.add_argument("--data", type=Path, default=Path("data"))
+    p.add_argument("--spec", type=Path, default=Path("specs/boas.yaml"))
+    p.add_argument("--workers", type=int, default=cores)
+
     p = commands.add_parser("report", help="write tables and figures from a finished study")
     p.add_argument("--run", type=Path, default=Path("runs/main/test"))
     p.add_argument("--out", type=Path, default=Path("docs"))
@@ -120,6 +126,11 @@ def main(argv: list[str] | None = None) -> None:
         from . import study
 
         study.run(a.config, a.data, a.out, a.part, a.workers)
+    elif a.command == "pulse":
+        from . import delivery, pulse
+
+        rows = pulse.run(a.run, a.data / "boas", delivery.load_spec(a.spec), a.workers)
+        print(f"Written: {a.run / 'pulse.json'} ({sum(r['pulse'] for r in rows)} of {len(rows)} nights have both pulse sensors)")
     elif a.command == "report":
         from . import report
 

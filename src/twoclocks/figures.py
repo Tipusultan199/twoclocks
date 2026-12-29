@@ -194,6 +194,25 @@ def budget(q8: dict, folder: Path) -> None:
     save(fig, folder, "budget")
 
 
+def pulse(p: dict, folder: Path) -> None:
+    """Every clock jump twice: as the brain signals show it, and as the pulse shows it."""
+    a, b = (np.array([j[k] for j in p["jumps"]]) for k in ("eeg", "pulse"))
+    fig = figure(8.6, 3.7, "The pulse shows the same clock jumps", "Two other sensors of the same devices: light at the forehead and at the finger. Each blue dot is one jump (ms).", [dot(BLUE, f"clock jump found in the EEG ({len(a)})"), dot(PALE, f"for comparison: a place without a jump ({len(p['quiet'])})")])
+    ax, rng = fig.subplots(), np.random.default_rng(4)
+    low, high = min(a.min(), b.min(), -50) - 40, max(a.max(), b.max(), 50) + 40
+    ax.plot([low, high], [low, high], color=AXIS, lw=1)
+    ax.axhline(0, color=AXIS, lw=0.8)
+    ax.axvline(0, color=AXIS, lw=0.8)
+    ax.scatter(rng.uniform(-6, 6, len(p["quiet"])), p["quiet"], s=22, color=PALE, edgecolor="white", linewidth=0.5, alpha=0.8, zorder=2)
+    ax.scatter(a, b, s=46, color=BLUE, edgecolor="white", linewidth=0.8, zorder=3)
+    ax.set_xlim(low, high)
+    ax.set_ylim(low, high)
+    ax.set_xlabel("jump in the EEG")
+    ax.set_ylabel("jump in the pulse")
+    ax.text(0.985, 0.05, "on the gray line: same size in both", transform=ax.transAxes, ha="right", fontsize=8.5, color=MUTED)
+    save(fig, folder, "pulse")
+
+
 def draw(n: dict, run: Path, folder: Path) -> None:
     """All figures. The night of the first one is chosen by a rule: the largest jump of the clock that is smaller than half a second."""
     from .report import PLAIN, load
@@ -208,6 +227,8 @@ def draw(n: dict, run: Path, folder: Path) -> None:
     all_clocks(nights, folder)
     errors(n["q1"], folder, PLAIN)
     use(n["q7"], folder)
+    if n.get("pulse", {}).get("jumps"):
+        pulse(n["pulse"], folder)
     if "q8" in n:
         budget(n["q8"], folder)
 

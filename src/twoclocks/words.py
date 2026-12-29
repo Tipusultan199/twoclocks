@@ -90,6 +90,11 @@ def results(n: dict, rehearsal: bool = False) -> str:
             out.append(f"| {j['night']} | {j['hour']:.2f} | {j['ms']:+.0f} | " + " | ".join("not seen" if j[s] is None else f"{j[s]:+.0f}" for s in ("left", "right")) + f" | {why} |")
         out.append("")
 
+    if n.get("pulse", {}).get("jumps"):
+        p = n["pulse"]
+        out += ["### An independent witness: the pulse", "", "*Added after the plan, without a criterion. Its settings were fixed on the design nights before the test nights were opened.*", "", "![Jumps in the EEG and in the pulse](figures/pulse.png)", ""]
+        out += [f"Both devices also measure the pulse, with light at the forehead and at the finger. This needs no electrode and no brain signal. For {len(p['jumps'])} of the {len(q1['jumps'])} jumps, both pulse sensors exist and have a usable signal before and after it. In {share(p['same direction'], len(p['jumps']))} of them the pulse waves jump in the same direction as the EEG, and the size differs by {p['difference']:.0f} ms (median)." + (f" The correlation is {p['correlation']:.2f}." if p["correlation"] is not None else "") + (f" At {len(p['quiet'])} places without a clock jump, the pulse changes by {p['quiet size']:.0f} ms (median): the time from the heart to the finger depends on the position of the body, so the pulse can confirm a jump, but it cannot measure it as well as the EEG." if p["quiet"] else ""), ""]
+
     out += ["## Q2. Clock errors that are known exactly", "", f"{q2['breaks']} breaks were built into {q2['nights']} nights. {q2['visible']} of them have enough signal on both sides to be seen, {q2['found without trace'][1]} without any trace in the file. Found: {share(q2['found'], q2['visible'])}, without a trace: {share(*q2['found without trace'])}."]
     if q2["late"] is not None:
         out.append(f"The place is off by {q2['late']:.1f} s and the size by {q2['wrong ms']:.1f} ms (medians). The smallest break was {1000 * q2['smallest']:.0f} ms.")

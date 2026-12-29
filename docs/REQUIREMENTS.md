@@ -6,7 +6,7 @@ A test makes sure that every test named here exists. "Q" numbers are questions i
 | | requirement | what goes wrong without it | tests | evidence |
 |---|---|---|---|---|
 | R1 | Two recordings are aligned without trusting their time stamps. | Wrong start times stay in the data. | `test_start_drift_and_jumps`, `test_nothing_is_wrong` | Q1, Q2, Q4 |
-| R2 | Jumps of a clock are found, placed and removed. | Half a night is shifted, and nobody sees it. | `test_start_drift_and_jumps`, `test_a_silent_reference`, `test_fewest_lines` | Q1, Q2 |
+| R2 | Jumps of a clock are found, placed and removed. | Half a night is shifted, and nobody sees it. | `test_start_drift_and_jumps`, `test_a_silent_reference`, `test_fewest_lines`, `test_a_clock_jump_shows_in_the_pulse` | Q1 (also with the pulse), Q2 |
 | R3 | Recordings that do not belong together are refused. | Signals of one person get the sleep stages of another. | `test_another_night_is_refused`, `test_no_signal_is_refused` | Q3 |
 | R4 | A wrong sampling rate in a header is found and corrected. | All frequencies are wrong by some percent. | `test_wrong_sampling_rate_in_the_header`, `test_four_devices` | Q2, Q4 |
 | R5 | Left and right are checked. They are never exchanged without an answer of the site. | A model learns the wrong side of the head. | `test_which_device_has_the_sides_exchanged` | Q5 |

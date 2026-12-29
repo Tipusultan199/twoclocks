@@ -167,11 +167,21 @@ def q9(d: dict) -> dict:
     return {"odd": d["odd files"], "files": 5 * d["nights"], "moved": [sum(v["found"] == v["late"] for v in moved), len(moved)], "moved noticed": sum(v["word"] != "fits" for v in moved), "other night": [sum(v["word"] != "fits" for v in alien), len(alien)]}
 
 
+def pulse(rows: list[dict]) -> dict:
+    """Clock jumps as the EEG and as the pulse show them, and how much the pulse changes where no clock jumped."""
+    jumps = [{"night": r["night"], "eeg": j["eeg"], "pulse": j["pulse"]["ms"]} for r in rows for j in r.get("jumps", []) if j["pulse"]]
+    quiet = [r["quiet"]["ms"] for r in rows if r.get("quiet")]
+    a, b = (np.array([j[k] for j in jumps]) for k in ("eeg", "pulse"))
+    return {"nights": sum(r["pulse"] for r in rows), "jumps": jumps, "same direction": int((a * b > 0).sum()), "difference": float(np.median(np.abs(a - b))) if jumps else None, "correlation": float(np.corrcoef(a, b)[0, 1]) if len(jumps) > 2 else None, "size": float(np.median(np.abs(b))) if jumps else None, "quiet": quiet, "quiet size": float(np.median(np.abs(quiet))) if quiet else None}
+
+
 def numbers(run: Path) -> dict:
     nights, people, dreem = load(run)
     out = {"q1": q1(nights), "q2": q2(nights), "q3": q3(nights), "q5": q5(nights), "q6": q6(nights), "q7": q7(nights, run), "q10": validate.summary(nights), "about": json.loads((run / "about.json").read_text(encoding="utf-8")) if (run / "about.json").exists() else {}, "hours": float(sum(n["hours"] for n in nights)), "seconds per night": float(np.mean([n["seconds"] for n in nights]))}
     if people:
         out["q4"] = q4(people)
+    if (run / "pulse.json").exists():
+        out["pulse"] = pulse(json.loads((run / "pulse.json").read_text(encoding="utf-8")))
     if dreem:
         out |= {"q8": q8(dreem), "q9": q9(dreem)}
     return out

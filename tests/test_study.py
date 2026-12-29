@@ -36,12 +36,14 @@ def test_the_report(run, tmp_path):
     for p in run.glob("night-*"):  # the report expects the names of BOAS
         (tmp_path / p.name.replace("night-0", "sub-")).write_bytes(p.read_bytes().replace(b'"night": "night-0', b'"night": "sub-') if p.suffix == ".json" else p.read_bytes())
     (tmp_path / "README.md").write_text(f"before\n{report.MARKS[0]}\nold\n{report.MARKS[1]}\nafter\n", encoding="utf-8")
+    (tmp_path / "pulse.json").write_text(json.dumps([{"night": "sub-1", "pulse": False}, {"night": "sub-3", "pulse": True, "jumps": [{"at": 1, "eeg": 180.0, "pulse": {"ms": 170.0, "windows": [20, 20]}}], "quiet": {"ms": -4.0, "windows": [20, 20]}}]), encoding="utf-8")
     report.write(tmp_path, tmp_path / "docs")
     text = (tmp_path / "docs" / "RESULTS.md").read_text(encoding="utf-8")
+    assert "For 1 of the 1 jumps" in text and "differs by 10 ms" in text
     assert all(f"## Q{k}." in text for k in (1, 2, 3, 5, 6, 7, 10)) and "nan" not in text.lower()
     readme = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert readme.startswith("before\n") and readme.endswith("\nafter\n") and "old" not in readme and "TwoClocks" in readme
-    assert {p.name for p in (tmp_path / "docs" / "figures").glob("*.png")} == {"night.png", "clocks.png", "errors.png", "use.png"}
+    assert {p.name for p in (tmp_path / "docs" / "figures").glob("*.png")} == {"night.png", "clocks.png", "errors.png", "pulse.png", "use.png"}
     numbers = json.loads((tmp_path / "docs" / "results.json").read_text(encoding="utf-8"))
     assert numbers["q1"]["aligned"] == 2 and numbers["q1"]["with jumps"] == 1 and len(words.verdicts(numbers)) == 8
 
